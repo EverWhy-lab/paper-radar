@@ -1,0 +1,1627 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T12:10:17+08:00",
+  "mode": "incremental",
+  "candidate_count": 4347,
+  "historical_candidate_count": 848,
+  "recommendation_count": 5,
+  "category_counts": {
+    "frontier_recent": 1,
+    "high_impact_historical": 0,
+    "journal_recent": 1,
+    "model_based_recent": 1,
+    "review_knowledge_map": 1,
+    "rising_recent": 1
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.00916",
+      "title": "DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation",
+      "takeaway": "DexLaWAM targets language-conditioned bimanual dexterous manipulation, where coarse latent world-model features struggle to capture fine hand-object interaction detail. Built on a pretrained latent action model, the policy predicts future visual features from observation and instruction, aggregates them through a joint interaction encoder with learnable queries, and feeds the resulting tokens plus predicted world states and VLM semantics to an object-aware action expert; future object poses and end-effector relations supervise token grounding, so no explicit pose input is needed at inference. On DexJoCo bimanual tasks it reports 42.7% overall task performance, surpassing π_{0.5}, GR00T-N1.5, and LaWAM. Inspect how geometric supervision shapes the learned tokens and whether the reported margin holds across individual tasks.",
+      "generated_at": "2026-12-03T04:17:25",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7223082020",
+      "title": "SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation",
+      "takeaway": "SpinSoft addresses continuous, closed-loop, highly dynamic manipulation of deformable cloth, specifically keeping a handkerchief aloft and spinning via visual feedback with a 6-DOF arm. Its two-phase reinforcement learning framework first learns a cyclic base policy by motion imitation of an expert reference trajectory in rigid-body simulation, then freezes it and trains a bounded residual policy in deformable-cloth simulation using PointNet-encoded point clouds and an asymmetric actor-critic with privileged state; actuator delays, observation noise, and cloth material randomization support sim-to-real transfer. Deployed on a real Piper arm without fine-tuning, it raises trials sustaining spinning at least 7 s from 30.3% (Mimic Only) to 63.6%, reaches 22.7 s mean partial spinning duration, and transfers zero-shot across handkerchiefs. Inspect the residual bounding and randomization choices.",
+      "generated_at": "2026-12-03T04:17:25",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.00188",
+      "title": "Towards Adaptive Whole-Body Control for Humanoid Loco-Manipulation of Coupled Loads",
+      "takeaway": "This simulation study examines humanoid loco-manipulation when the hands grasp a load, so the arms hold a posture the locomotion policy may not have seen and the object exerts motion-dependent forces. Keeping the Fauna Sprout humanoid, policy family, and frame geometry fixed, it varies one ingredient at a time while the robot walks backward pulling a wheeled frame: fine-tuning for the grasp posture recovers 87% of commanded speed, pulling a 2.5 kg frame lowers this to 75%, and a 10 kg frame stalls the robot, while drag-like opposing forces slow it and randomly directed forces do not. Training with drag loads raises speed with a rigidly grasped 5 kg frame from 51% to 85%, and a velocity-command feedback loop restores speed and heading on light frames. Inspect how grasp modeling affects the reported gains.",
+      "generated_at": "2026-12-03T04:17:25",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7123340428",
+      "title": "PointVLA: Injecting the 3D World Into Vision-Language-Action Models",
+      "takeaway": "PointVLA asks how to give pre-trained RGB-based VLA models 3D spatial reasoning without prohibitive retraining or discarding existing 2D data. It freezes the vanilla action expert and injects point cloud features through a lightweight modular block, using a skip-block analysis to identify less useful action-expert blocks and inject 3D features only there to limit disruption to pre-trained representations. The abstract reports outperforming 2D imitation baselines OpenVLA, Diffusion Policy, and DexVLA in simulation and real-world tasks, with four tasks learned from 20 demonstrations each, real-versus-photo discrimination, adaptation to unseen table heights, and long-horizon picking and packing from a moving conveyor belt. Inspect the skip-block selection criterion and how 3D features enter the frozen expert.",
+      "generated_at": "2026-12-03T04:17:25",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7160063469",
+      "title": "World model for robot learning: A comprehensive survey",
+      "takeaway": "This survey reviews world models, predictive representations of how environments evolve under actions, from a robot-learning perspective, motivated by literature fragmented across architectures, functional roles, and embodied domains. It examines how world models couple with robot policies, serve as learned simulators for reinforcement learning and evaluation, and how robotic video world models have moved from imagination-based generation toward controllable, structured, foundation-scale formulations, and it summarizes representative datasets, benchmarks, and evaluation protocols. It is useful as a knowledge map for locating work on policy coupling, simulation, and video-based prediction, with an accompanying GitHub repository intended to be updated as new works and benchmarks appear. Inspect how the taxonomy separates functional roles from architectures.",
+      "generated_at": "2026-12-03T04:17:25",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 94 ≥ 40",
+        "Core topics matched: vla_robot_foundation, world_model_embodied_reasoning, dexterous_multimodal_manipulation",
+        "Specific keywords matched: action expert, world action model, dexterous manipulation",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: world_action_model, dexterous_manipulation",
+        "Personal domain affinity: preferred (+6; matched dexterous manipulation)",
+        "Subtopic: dexterous_manipulation, world_action_model",
+        "Recently recommended: 7 days ago",
+        "Redundancy penalty: -12",
+        "recommendation_utility 88.0 = base 94.0 + affinity +6 + redundancy -12"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.00916",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "world_model_embodied_reasoning",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "world_action_model",
+        "dexterous_manipulation"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -12.0,
+      "recommendation_base_score": 94.0,
+      "recommendation_utility": 88.0,
+      "days_since_same_subtopic": 7,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.00916v1",
+        "base_id": "2612.00916",
+        "version": 1,
+        "title": "DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation",
+        "authors": [
+          "Yuheng Zhao",
+          "Jianshu Hu",
+          "Zhiyuan Guan",
+          "Shujia Li",
+          "Yutong Ban"
+        ],
+        "published": "2026-12-01T04:21:58Z",
+        "updated": "2026-12-01T04:21:58Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Latent world models have manifested great potential in enhancing policies' performance on various kinds of gripper-based manipulation tasks with world dynamic priors gained through pretraining over colossal egocentric data, but extending their success to dexterous manipulation tasks remains challenging because the coarse-grained nature of latent feature representations makes it difficult to fully model the fine details of interactions between dexterous hands and objects. To better incorporate object-awareness into action generation, we introduce DexLaWAM, a geometry-supervised latent world-action framework for language-conditioned bimanual dexterous manipulation. Building on a pretrained latent action model, the policy predicts future visual features from the current observation and instruction. A joint interaction encoder aggregates the predicted future features into compact tokens via learnable queries, which are then applied to the action expert. During policy training, future object poses and their relation with end-effectors are used as supervision for grounding the generation of tokens with geometric knowledge. Conditioned on the combination of generated visual tokens, predicted world states, and semantics from VLM, an object-aware action expert would be able to generate action chunks without explicit object pose inputs at inference time. On the bimanual tasks of DexJoCo, DexLaWAM reaches 42.7$\\%$ in terms of overall task performance, significantly surpassing $π_{0.5}$, GR00T-N1.5, and LaWAM.",
+        "abs_url": "https://arxiv.org/abs/2612.00916v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.00916v1",
+        "research_fit": 94,
+        "video_potential": 42,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "world_model_embodied_reasoning",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "action expert",
+          "world action model",
+          "dexterous manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "action expert"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "world action model"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "dexterous manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "manipulation",
+              "dexterous manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "manipulation",
+              "dexterous manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: manipulation, dexterous manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 23.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation",
+              "dexterous"
+            ],
+            "location": "title",
+            "points": 18.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: IEEE Robotics and Automation Letters",
+        "research_fit 43 ≥ 35",
+        "Core topics matched: humanoid_loco_manipulation, robot_data_scaling_sim2real",
+        "Specific keywords matched: motion imitation",
+        "Detected subtopics: sim_to_real",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 43.0 = base 43.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7223082020",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7223082020",
+        "openalex_id": "W7223082020",
+        "base_arxiv_id": null,
+        "doi": "10.1109/lra.2026.3746034",
+        "title": "SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation",
+        "authors": [
+          "Zhengjie Shu",
+          "Tongye Xu",
+          "Haoran Wang",
+          "Yitong Li",
+          "Wenkang Hu",
+          "Lai Jiang",
+          "Xincheng Tang",
+          "Wei Li",
+          "Jia Pan",
+          "Ruigang Yang"
+        ],
+        "abstract": "Continuous, highly dynamic, closed-loop manipulation of deformable objects has received limited attention; prior work has focused mainly on folding and smoothing, while dynamic approaches often use short, open-loop actions such as flinging. We study handkerchief spinning, where a 6-DOF arm keeps cloth aloft, spread, and rotating at high angular velocity over extended periods using visual feedback. We present SpinSoft, a two-phase reinforcement learning framework that decouples the problem into a proprioceptive motion prior and a vision-conditioned residual correction. Phase 1 learns a cyclic base policy from an expert-demonstrated reference trajectory in rigid-body simulation via motion imitation. Phase 2 freezes this cyclic base policy and trains a bounded residual policy in deformable-cloth simulation, using PointNet-encoded point clouds and an asymmetric actor-critic with privileged simulation state. To improve sim-to-real transfer, we model actuator delays, add noise to the observations, and randomize cloth material properties during training. When deployed on a real Piper arm without real-world fine-tuning, SpinSoft increases the fraction of trials sustaining spinning for at least 7 s from 30.3% under Mimic Only to 63.6%, achieves a mean partial spinning duration of 22.7 s, and transfers zero-shot across handkerchiefs of varying material and geometry.",
+        "publication_date": "2026-10-21",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.9110999703407288
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.08649999648332596
+          },
+          {
+            "id": "https://openalex.org/T10868",
+            "display_name": "Soft Robotics and Applications",
+            "score": 0.0008999999845400453
+          }
+        ],
+        "cited_by_count": 0,
+        "counts_by_year": [],
+        "fwci": 0.0,
+        "citation_normalized_percentile": 0.0,
+        "referenced_works": [
+          "W2605102758",
+          "W2736601468",
+          "W2796290181",
+          "W2808844346",
+          "W2904746163",
+          "W2905364877",
+          "W2950642167",
+          "W2982652729",
+          "W3040477237",
+          "W3105162718",
+          "W3137211359",
+          "W3147968035",
+          "W3163951069",
+          "W3171801597",
+          "W3201276701",
+          "W3209769444",
+          "W4223476016",
+          "W4307317014",
+          "W4312610897",
+          "W4383109001",
+          "W4386523821",
+          "W4389665967",
+          "W4401417287",
+          "W4404526366",
+          "W4415086957",
+          "W4416241902",
+          "W7104607800",
+          "W7138325788",
+          "W7164931679"
+        ],
+        "related_works": [
+          "W2809799148",
+          "W2964091363",
+          "W3045788060",
+          "W3045940213",
+          "W3199297537",
+          "W4312901240",
+          "W4401024619",
+          "W4416078148",
+          "W7206180988",
+          "W7214210014",
+          "W7220852085"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-16T10:03:40",
+        "last_considered_at": "2026-12-03T12:10:17+08:00",
+        "recommended_at": "2026-12-03T12:10:17+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-11-30T12:06:02",
+        "openalex_url": "https://openalex.org/W7223082020",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3746034",
+        "open_access_url": "https://doi.org/10.1109/lra.2026.3746034",
+        "pdf_url": null,
+        "research_fit": 43,
+        "video_potential": 43,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "motion imitation",
+          "sim-to-real"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "motion imitation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "sim-to-real"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "sim-to-real"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "sim-to-real"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, sim-to-real"
+          }
+        ],
+        "historical_value_score": 46.5,
+        "historical_score_components": {
+          "research_relevance": 43.0,
+          "recency": 100.0,
+          "normalized_citation": 0.0,
+          "fwci": 0.0,
+          "citation_momentum": null,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 100.0%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 0.00",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "humanoid_loco_manipulation",
+        "robot_data_scaling_sim2real"
+      ],
+      "subtopics": [
+        "sim_to_real"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 43.0,
+      "recommendation_utility": 43.0,
+      "days_since_same_subtopic": 9,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7223082020",
+        "base_id": "openalex:W7223082020",
+        "version": 1,
+        "title": "SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation",
+        "authors": [
+          "Zhengjie Shu",
+          "Tongye Xu",
+          "Haoran Wang",
+          "Yitong Li",
+          "Wenkang Hu",
+          "Lai Jiang",
+          "Xincheng Tang",
+          "Wei Li",
+          "Jia Pan",
+          "Ruigang Yang"
+        ],
+        "published": "2026-10-21T00:00:00Z",
+        "updated": "2026-10-21T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Continuous, highly dynamic, closed-loop manipulation of deformable objects has received limited attention; prior work has focused mainly on folding and smoothing, while dynamic approaches often use short, open-loop actions such as flinging. We study handkerchief spinning, where a 6-DOF arm keeps cloth aloft, spread, and rotating at high angular velocity over extended periods using visual feedback. We present SpinSoft, a two-phase reinforcement learning framework that decouples the problem into a proprioceptive motion prior and a vision-conditioned residual correction. Phase 1 learns a cyclic base policy from an expert-demonstrated reference trajectory in rigid-body simulation via motion imitation. Phase 2 freezes this cyclic base policy and trains a bounded residual policy in deformable-cloth simulation, using PointNet-encoded point clouds and an asymmetric actor-critic with privileged simulation state. To improve sim-to-real transfer, we model actuator delays, add noise to the observations, and randomize cloth material properties during training. When deployed on a real Piper arm without real-world fine-tuning, SpinSoft increases the fraction of trials sustaining spinning for at least 7 s from 30.3% under Mimic Only to 63.6%, achieves a mean partial spinning duration of 22.7 s, and transfers zero-shot across handkerchiefs of varying material and geometry.",
+        "abs_url": "https://doi.org/10.1109/lra.2026.3746034",
+        "pdf_url": "",
+        "research_fit": 43,
+        "video_potential": 43,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "motion imitation",
+          "sim-to-real"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "motion imitation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "sim-to-real"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "sim-to-real"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "sim-to-real"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, sim-to-real"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "model_based_recent",
+      "reasons": [
+        "Recent model-based robotics paper: published within 14 days",
+        "Robotics context: robot, manipulation, humanoid, loco-manipulation",
+        "Strong method signals: whole_body_control",
+        "research_fit 62 ≥ 28",
+        "Detected subtopics: loco_manipulation, whole_body_control",
+        "Personal domain affinity: preferred (+6; matched humanoid, loco-manipulation)",
+        "recommendation_utility 68.0 = base 62.0 + affinity +6 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.00188",
+      "historical_paper": null,
+      "core_topics": [
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [
+        "loco_manipulation",
+        "whole_body_control"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 62.0,
+      "recommendation_utility": 68.0,
+      "days_since_same_subtopic": 9,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.00188v1",
+        "base_id": "2612.00188",
+        "version": 1,
+        "title": "Towards Adaptive Whole-Body Control for Humanoid Loco-Manipulation of Coupled Loads",
+        "authors": [
+          "Sri Aditya Deevi",
+          "Guillem Casadesus Vila",
+          "Grace X. Gao"
+        ],
+        "published": "2026-11-30T19:02:46Z",
+        "updated": "2026-11-30T19:02:46Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Humanoids sent to disaster sites, remote facilities, or space habitats will need to move equipment and clear paths. This can mean walking while pushing or pulling an object such as a cart, a trolley, or a chair. A common design pairs a learned locomotion policy with a separate upper-body controller, which is convenient as long as the hands carry nothing. Once the hands close on such an object, the arms stay in a posture the locomotion policy may never have seen, and the object pushes back with forces that depend on how the robot moves. We study this coupling in simulation on the Fauna Sprout humanoid, which pulls a wheeled frame while walking backward. We keep the robot, the policy family, and the frame's geometry fixed and change one ingredient at a time. A velocity policy that tracks backward commands well with its arms free stops walking backward when its arms are held in the grasp pose. Fine-tuning it for the grasp posture recovers 87% of the commanded speed. Pulling a 2.5 kg frame lowers this to 75%, and a 10 kg frame on the same floor stalls the robot. Forces that oppose the hands' motion slow the robot toward a stall, as the frame does, while randomly directed forces do not slow it. Training with such drag loads raises the speed with a rigidly grasped 5 kg frame from 51% to 85% of the command, although the gain depends on how the grasp is modeled. A feedback loop on the velocity command then restores speed and heading on light frames for every policy. On the rigidly grasped 10 kg frame that stalled the robot, the loop brings the policies trained with hand loads to the commanded speed, but the one trained without loads to only 41% of it.",
+        "abs_url": "https://arxiv.org/abs/2612.00188v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.00188v1",
+        "research_fit": 62,
+        "video_potential": 54,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "loco-manipulation",
+          "whole-body control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "loco-manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "whole-body control"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation, humanoid, loco-manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 15.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Visually distinctive platform",
+            "keywords": [
+              "humanoid"
+            ],
+            "location": "title",
+            "points": 20.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation",
+              "whole-body",
+              "locomotion"
+            ],
+            "location": "title",
+            "points": 18.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "rising_recent",
+      "reasons": [
+        "rising_score 89.0 ≥ 55.0",
+        "Robotics context: robot, robots, robotic, robotics, manipulation, vision-language-action",
+        "research_fit 45 ≥ 12",
+        "Source restricted to robotics_core (S4210169774)",
+        "Publication age 322 days",
+        "Paper age 322 days; citation velocity uses a 90-day floor",
+        "Smoothed citation velocity 17.49 citations/month",
+        "Field/year normalized citation percentile 1.000",
+        "OpenAlex FWCI 177.30",
+        "Observed snapshot growth 3.083 citations/day",
+        "Detected subtopics: diffusion_flow_policy",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 89.0 = base 89.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7123340428",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7123340428",
+        "openalex_id": "W7123340428",
+        "base_arxiv_id": "2503.07511",
+        "doi": "10.1109/lra.2026.3653303",
+        "title": "PointVLA: Injecting the 3D World Into Vision-Language-Action Models",
+        "authors": [
+          "Chengmeng Li",
+          "Junjie Wen",
+          "Yaxin Peng",
+          "Yan Peng",
+          "Yichen Zhu"
+        ],
+        "abstract": "Vision-Language-Action (VLA) models excel at robotic tasks by leveraging large-scale 2D vision-language pretraining, but their reliance on RGB images limits spatial reasoning critical for real-world interaction. Retraining these models with 3D data is computationally prohibitive, while discarding existing 2D datasets wastes valuable resources. To bridge this gap, we propose PointVLA, a framework that enhances pre-trained VLAs with point cloud inputs without requiring retraining. Our method freezes the vanilla action expert and injects 3D features via alightweight modular block. To identify the most effective way of integrating point cloud representations, we conduct a skip-block analysis to pinpoint less useful blocks in the vanilla action expert, ensuring that 3D features are injected only into these blocks—minimizing disruption to pre-trained representations. Extensive experiments demonstrate that PointVLA outperforms state-of-the-art 2D imitation learning methods, such as OpenVLA, Diffusion Policy and DexVLA, across both simulated and real-world robotic tasks. Specifically, we highlight several key advantages of PointVLA enabled by point cloud integration: (1)Few-shotmulti-tasking, where PointVLA successfully performs four different tasks using only 20 demonstrations each; (2)Real-vs-photo discrimination, where PointVLA distinguishes real objects from their images, leveraging 3D world knowledge to improve safety and reliability; (3)Height adaptability, where unlike conventional 2D imitation learning methods, PointVLA enables robots to adapt to objects at varying table heights that were unseen in training data. Furthermore, PointVLA achieves strong performance in long-horizon tasks, such as picking and packing objects from a moving conveyor belt, showcasing its ability to generalize across complex, dynamic environments.",
+        "publication_date": "2026-01-12",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9634000062942505
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.032600000500679016
+          },
+          {
+            "id": "https://openalex.org/T11714",
+            "display_name": "Multimodal Machine Learning Applications",
+            "score": 0.0012000000569969416
+          }
+        ],
+        "cited_by_count": 185,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 151
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 34
+          }
+        ],
+        "fwci": 177.2982,
+        "citation_normalized_percentile": 0.99996637,
+        "referenced_works": [
+          "W3012330110",
+          "W3212960520",
+          "W4226073959",
+          "W4382334328",
+          "W4385403811",
+          "W4385473486",
+          "W4386384908",
+          "W4388964408",
+          "W4391801217",
+          "W4391949089",
+          "W4392678661",
+          "W4395474395",
+          "W4398192846",
+          "W4399695759",
+          "W4399795511",
+          "W4400601172",
+          "W4400612090",
+          "W4401415042",
+          "W4401415287",
+          "W4402353985",
+          "W4402354045",
+          "W4402354047",
+          "W4402354093",
+          "W4402702968",
+          "W4402713111",
+          "W4402727764",
+          "W4403337227",
+          "W4403365507",
+          "W4403793633",
+          "W4403853618",
+          "W4403878347",
+          "W4404307047",
+          "W4404390499",
+          "W4404783087",
+          "W4405785353",
+          "W4407385957",
+          "W4407764312",
+          "W4407794264",
+          "W4407806842",
+          "W4407814980",
+          "W4407874080",
+          "W4409365576",
+          "W4409365821",
+          "W4410706720",
+          "W4411640009",
+          "W4413144615",
+          "W4413145792",
+          "W4413917998",
+          "W4413925080",
+          "W4413926128",
+          "W4413944794",
+          "W4414050589",
+          "W4414051084",
+          "W4414051092",
+          "W4414079054",
+          "W4415101220",
+          "W4415247706",
+          "W4416748905",
+          "W4416749759",
+          "W6947868347",
+          "W6948279226",
+          "W7133193597",
+          "W7160152850",
+          "W7160158679"
+        ],
+        "related_works": [
+          "W7161962289",
+          "W7167675971",
+          "W7127281976",
+          "W4417094684",
+          "W6910626880",
+          "W7102060555",
+          "W4415269881",
+          "W7168294455",
+          "W4417085281",
+          "W7128707216"
+        ],
+        "discovery_source": [
+          "rising_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-08-31T08:51:48",
+        "last_considered_at": "2026-12-03T12:10:17+08:00",
+        "recommended_at": "2026-12-03T12:10:17+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-11-30T12:07:01",
+        "openalex_url": "https://openalex.org/W7123340428",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3653303",
+        "open_access_url": "http://arxiv.org/abs/2503.07511",
+        "pdf_url": "https://arxiv.org/pdf/2503.07511",
+        "research_fit": 45,
+        "video_potential": 32,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "action expert",
+          "imitation learning",
+          "diffusion policy"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA",
+              "action expert"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning",
+              "diffusion policy"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotic, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "historical_value_score": 79.6,
+        "historical_score_components": {
+          "research_relevance": 45.0,
+          "recency": 100.0,
+          "normalized_citation": 100.0,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.1%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 177.30",
+          "近年年均 OpenAlex 引用 92.5（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": 89.0,
+        "rising_score_components": {
+          "research_relevance": 45.0,
+          "citation_velocity": 100.0,
+          "normalized_citation": 100.0,
+          "fwci": 100.0,
+          "observed_growth": 100.0
+        },
+        "rising_score_reasons": [
+          "Robotics context: robot, robots, robotic, robotics, manipulation, vision-language-action",
+          "research_fit 45 ≥ 12",
+          "Source restricted to robotics_core (S4210169774)",
+          "Publication age 322 days",
+          "Paper age 322 days; citation velocity uses a 90-day floor",
+          "Smoothed citation velocity 17.49 citations/month",
+          "Field/year normalized citation percentile 1.000",
+          "OpenAlex FWCI 177.30",
+          "Observed snapshot growth 3.083 citations/day"
+        ],
+        "rising_updated_at": "2026-11-30T20:06:37+08:00",
+        "rising_age_days": 322,
+        "rising_citation_velocity": 17.487,
+        "rising_observed_growth": {
+          "recent": {
+            "prior_captured_at": "2026-11-23T19:05:00+08:00",
+            "elapsed_days": 7.04,
+            "citation_delta": 11,
+            "citations_per_day": 1.5619
+          },
+          "approximately_28_day": {
+            "prior_captured_at": "2026-11-02T17:50:40+08:00",
+            "elapsed_days": 28.09,
+            "citation_delta": 166,
+            "citations_per_day": 5.9086
+          },
+          "blended_citations_per_day": 3.0832
+        }
+      },
+      "core_topics": [
+        "vla_robot_foundation",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [
+        "diffusion_flow_policy"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 89.0,
+      "recommendation_utility": 89.0,
+      "days_since_same_subtopic": 8,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2503.07511",
+        "base_id": "2503.07511",
+        "version": 1,
+        "title": "PointVLA: Injecting the 3D World Into Vision-Language-Action Models",
+        "authors": [
+          "Chengmeng Li",
+          "Junjie Wen",
+          "Yaxin Peng",
+          "Yan Peng",
+          "Yichen Zhu"
+        ],
+        "published": "2026-01-12T00:00:00Z",
+        "updated": "2026-01-12T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Vision-Language-Action (VLA) models excel at robotic tasks by leveraging large-scale 2D vision-language pretraining, but their reliance on RGB images limits spatial reasoning critical for real-world interaction. Retraining these models with 3D data is computationally prohibitive, while discarding existing 2D datasets wastes valuable resources. To bridge this gap, we propose PointVLA, a framework that enhances pre-trained VLAs with point cloud inputs without requiring retraining. Our method freezes the vanilla action expert and injects 3D features via alightweight modular block. To identify the most effective way of integrating point cloud representations, we conduct a skip-block analysis to pinpoint less useful blocks in the vanilla action expert, ensuring that 3D features are injected only into these blocks—minimizing disruption to pre-trained representations. Extensive experiments demonstrate that PointVLA outperforms state-of-the-art 2D imitation learning methods, such as OpenVLA, Diffusion Policy and DexVLA, across both simulated and real-world robotic tasks. Specifically, we highlight several key advantages of PointVLA enabled by point cloud integration: (1)Few-shotmulti-tasking, where PointVLA successfully performs four different tasks using only 20 demonstrations each; (2)Real-vs-photo discrimination, where PointVLA distinguishes real objects from their images, leveraging 3D world knowledge to improve safety and reliability; (3)Height adaptability, where unlike conventional 2D imitation learning methods, PointVLA enables robots to adapt to objects at varying table heights that were unseen in training data. Furthermore, PointVLA achieves strong performance in long-horizon tasks, such as picking and packing objects from a moving conveyor belt, showcasing its ability to generalize across complex, dynamic environments.",
+        "abs_url": "https://arxiv.org/abs/2503.07511",
+        "pdf_url": "https://arxiv.org/pdf/2503.07511",
+        "research_fit": 45,
+        "video_potential": 32,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "action expert",
+          "imitation learning",
+          "diffusion policy"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA",
+              "action expert"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning",
+              "diffusion policy"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotic, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "review_knowledge_map",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics, manipulation, robot learning",
+        "research_fit 58 ≥ 18",
+        "核心方向：world_model_embodied_reasoning, robot_learning_posttraining",
+        "特定关键词：world model for robot learning, world model for robotics",
+        "historical_value_score 85.8 ≥ 50.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 0.1%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 77.24",
+        "近年年均 OpenAlex 引用 83.0（无更早窗口可比较）",
+        "标题、类型或主题元数据命中综述/教程/知识地图规则",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-11-23T11:04:25",
+        "Detected subtopics: robot_world_model",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 85.8 = base 85.8 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7160063469",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7160063469",
+        "openalex_id": "W7160063469",
+        "base_arxiv_id": "2605.00080",
+        "doi": "10.1177/02783649261488980",
+        "title": "World model for robot learning: A comprehensive survey",
+        "authors": [
+          "Bohan Hou",
+          "Gen K. Li",
+          "Jindou Jia",
+          "Tuo An",
+          "Xinying Guo",
+          "Sicong Leng",
+          "Haoran Geng",
+          "Yanjie Ze",
+          "Tatsuya Harada",
+          "Philip H. S. Torr",
+          "Oier Mees",
+          "Marc Pollefeys",
+          "Zhuang Liu",
+          "Jiajun Wu",
+          "Pieter Abbeel",
+          "Jitendra Malik",
+          "Yilun Du",
+          "Jianfei Yang"
+        ],
+        "abstract": "World models, which are predictive representations of how environments evolve under actions, have become a central component of robot learning. They support policy learning, planning, simulation, evaluation, data generation, and have advanced rapidly with the rise of foundation models and large-scale video generation. However, the literature remains fragmented across architectures, functional roles, and embodied application domains. To address this gap, we present a comprehensive review of world models from a robot-learning perspective. We examine how world models are coupled with robot policies, how they serve as learned simulators for reinforcement learning and evaluation, and how robotic video world models have progressed from imagination-based generation to controllable, structured, and foundation-scale formulations. We further summarize representative datasets, benchmarks, and evaluation protocols. Overall, this survey systematically reviews the rapidly growing literature on world models for robot learning, clarifies key paradigms and applications, and highlights major challenges and future directions for predictive modeling in embodied agents. To facilitate continued access to newly emerging works, benchmarks, and resources, we will maintain and regularly update the accompanying GitHub repository on https://github.com/NTUMARS/Awesome-World-Model-for-Robotics-Policy alongside this survey.",
+        "publication_date": "2026-09-28",
+        "publication_year": 2026,
+        "source_name": "The International Journal of Robotics Research",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.9984999895095825
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.0008999999845400453
+          },
+          {
+            "id": "https://openalex.org/T10906",
+            "display_name": "AI-based Problem Solving and Planning",
+            "score": 9.999999747378752e-05
+          }
+        ],
+        "cited_by_count": 83,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 83
+          }
+        ],
+        "fwci": 77.2393,
+        "citation_normalized_percentile": 0.99921763,
+        "referenced_works": [
+          "W1492106702",
+          "W1972586294",
+          "W1997543377",
+          "W2002096058",
+          "W2023722569",
+          "W2174803659",
+          "W2805762288",
+          "W3046844194",
+          "W3101780148",
+          "W3134487742",
+          "W3159481202",
+          "W3162235419",
+          "W4226073959",
+          "W4237718205",
+          "W4252387763",
+          "W4298183953",
+          "W4385403811",
+          "W4385430674",
+          "W4386076428",
+          "W4386185624",
+          "W4386722101",
+          "W4387294122",
+          "W4387725599",
+          "W4387964172",
+          "W4399198311",
+          "W4400024954",
+          "W4401415042",
+          "W4401415287",
+          "W4402353985",
+          "W4402354047",
+          "W4402354127",
+          "W4402387301",
+          "W4402778069",
+          "W4402954341",
+          "W4403337227",
+          "W4403771534",
+          "W4404722496",
+          "W4405418993",
+          "W4405639254",
+          "W4407093073",
+          "W4409092337",
+          "W4410454689",
+          "W4412944525",
+          "W4413144616",
+          "W4413147084",
+          "W4413917998",
+          "W4413925561",
+          "W4413945195",
+          "W4414050443",
+          "W4414050589",
+          "W4414050712",
+          "W4414050936",
+          "W4414051084",
+          "W4414079054",
+          "W4414285669",
+          "W4414581984",
+          "W4414674749",
+          "W4414685219",
+          "W4414690772",
+          "W4414806737",
+          "W4414817938",
+          "W4414898980",
+          "W4414970058",
+          "W4415065902",
+          "W4415273528",
+          "W4415276858",
+          "W4415310600",
+          "W4415318674",
+          "W4415329187",
+          "W4415330367",
+          "W4415332750",
+          "W4415337442",
+          "W4415346794",
+          "W4415935378",
+          "W4415946585",
+          "W4416055186",
+          "W4416064191",
+          "W4416075297",
+          "W4416254450",
+          "W4416258440",
+          "W4416552080",
+          "W4416684441",
+          "W4416716729",
+          "W4416748446",
+          "W4416748744",
+          "W4416749631",
+          "W4416986430",
+          "W4417011628",
+          "W4417078015",
+          "W4417086207",
+          "W4417087007",
+          "W4417095161",
+          "W4417117116",
+          "W4417172999",
+          "W4417261359",
+          "W4417296640",
+          "W4417299389",
+          "W4417299473",
+          "W4417453644",
+          "W4417492598",
+          "W4417534140",
+          "W6891880646",
+          "W6910493287",
+          "W6910795718",
+          "W6929480010",
+          "W6947868347",
+          "W6948279226",
+          "W7083695050",
+          "W7083814039",
+          "W7087578502",
+          "W7102605627",
+          "W7103754590",
+          "W7103984447",
+          "W7104937685",
+          "W7106217043",
+          "W7106821853",
+          "W7111374841",
+          "W7116084174",
+          "W7117861299",
+          "W7117963012",
+          "W7118852108",
+          "W7119114229",
+          "W7119526458",
+          "W7119651606",
+          "W7119748511",
+          "W7124423201",
+          "W7125276686",
+          "W7125389479",
+          "W7125426761",
+          "W7125496427",
+          "W7125795179",
+          "W7125832496",
+          "W7126180855",
+          "W7127938716",
+          "W7128055863",
+          "W7128356427",
+          "W7128357184",
+          "W7128388565",
+          "W7128399162",
+          "W7128495522",
+          "W7128505029",
+          "W7128544995",
+          "W7128545566",
+          "W7128607668",
+          "W7128621118",
+          "W7128694070",
+          "W7128713332",
+          "W7128767882",
+          "W7128802879",
+          "W7128804563",
+          "W7128807842",
+          "W7129399271",
+          "W7129725900",
+          "W7130552073",
+          "W7130699384",
+          "W7131308746",
+          "W7131395989",
+          "W7131686095",
+          "W7133218611",
+          "W7133220882",
+          "W7133231380",
+          "W7133567391",
+          "W7133861738",
+          "W7134832903",
+          "W7134848822",
+          "W7134888378",
+          "W7135125976",
+          "W7135191656",
+          "W7137837393",
+          "W7138515899",
+          "W7138880974",
+          "W7138881487",
+          "W7138920341",
+          "W7138923929",
+          "W7139013557",
+          "W7139961659",
+          "W7140141371",
+          "W7140194307",
+          "W7140327895",
+          "W7147055570",
+          "W7150944031",
+          "W7151891790",
+          "W7153049242",
+          "W7154015547",
+          "W7154235139",
+          "W7154705800",
+          "W7155061963",
+          "W7155213635",
+          "W7155401309",
+          "W7156160916",
+          "W7158872371",
+          "W7159122315",
+          "W7159585712",
+          "W7160046344",
+          "W7160076956",
+          "W7160621105",
+          "W7160625629",
+          "W7160641660",
+          "W7160658080",
+          "W7167068969",
+          "W7167688301",
+          "W7169831055",
+          "W7171538158",
+          "W7196952124",
+          "W7202183441",
+          "W7204808299",
+          "W7204818344"
+        ],
+        "related_works": [
+          "W6910795718",
+          "W7151796783",
+          "W7161600318",
+          "W7163155583",
+          "W7167068969",
+          "W7167637917",
+          "W7167691387",
+          "W7171628067",
+          "W7213415795",
+          "W7214285830"
+        ],
+        "discovery_source": [
+          "journal_search:The International Journal of Robotics Research",
+          "knowledge_map_search:robot data scaling survey",
+          "knowledge_map_search:tactile robot learning survey",
+          "knowledge_map_search:world model robot learning survey",
+          "topic_search:robot data scaling survey",
+          "topic_search:tactile robot learning survey",
+          "topic_search:world model robot learning survey",
+          "topic_search:world models for robot learning"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-10-05T09:30:35",
+        "last_considered_at": "2026-12-03T12:10:17+08:00",
+        "recommended_at": "2026-12-03T12:10:17+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-11-23T11:04:25",
+        "openalex_url": "https://openalex.org/W7160063469",
+        "landing_page_url": "https://doi.org/10.1177/02783649261488980",
+        "open_access_url": "https://doi.org/10.1177/02783649261488980",
+        "pdf_url": "https://journals.sagepub.com/doi/pdf/10.1177/02783649261488980?download=true",
+        "research_fit": 58,
+        "video_potential": 42,
+        "matched_topics": [
+          "world_model_embodied_reasoning",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "world model for robot learning",
+          "world model for robotics",
+          "robot learning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "world model for robot learning",
+              "world model for robotics"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "robot learning"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "robot learning"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, robot learning"
+          }
+        ],
+        "historical_value_score": 85.8,
+        "historical_score_components": {
+          "research_relevance": 58.0,
+          "recency": 100.0,
+          "normalized_citation": 99.9,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 100.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.1%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 77.24",
+          "近年年均 OpenAlex 引用 83.0（无更早窗口可比较）",
+          "标题、类型或主题元数据命中综述/教程/知识地图规则",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": true,
+        "source_id": "S73484101",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "world_model_embodied_reasoning",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [
+        "robot_world_model"
+      ],
+      "document_type": "survey",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 85.8,
+      "recommendation_utility": 85.8,
+      "days_since_same_subtopic": 30,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2605.00080",
+        "base_id": "2605.00080",
+        "version": 1,
+        "title": "World model for robot learning: A comprehensive survey",
+        "authors": [
+          "Bohan Hou",
+          "Gen K. Li",
+          "Jindou Jia",
+          "Tuo An",
+          "Xinying Guo",
+          "Sicong Leng",
+          "Haoran Geng",
+          "Yanjie Ze",
+          "Tatsuya Harada",
+          "Philip H. S. Torr",
+          "Oier Mees",
+          "Marc Pollefeys",
+          "Zhuang Liu",
+          "Jiajun Wu",
+          "Pieter Abbeel",
+          "Jitendra Malik",
+          "Yilun Du",
+          "Jianfei Yang"
+        ],
+        "published": "2026-09-28T00:00:00Z",
+        "updated": "2026-09-28T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "World models, which are predictive representations of how environments evolve under actions, have become a central component of robot learning. They support policy learning, planning, simulation, evaluation, data generation, and have advanced rapidly with the rise of foundation models and large-scale video generation. However, the literature remains fragmented across architectures, functional roles, and embodied application domains. To address this gap, we present a comprehensive review of world models from a robot-learning perspective. We examine how world models are coupled with robot policies, how they serve as learned simulators for reinforcement learning and evaluation, and how robotic video world models have progressed from imagination-based generation to controllable, structured, and foundation-scale formulations. We further summarize representative datasets, benchmarks, and evaluation protocols. Overall, this survey systematically reviews the rapidly growing literature on world models for robot learning, clarifies key paradigms and applications, and highlights major challenges and future directions for predictive modeling in embodied agents. To facilitate continued access to newly emerging works, benchmarks, and resources, we will maintain and regularly update the accompanying GitHub repository on https://github.com/NTUMARS/Awesome-World-Model-for-Robotics-Policy alongside this survey.",
+        "abs_url": "https://arxiv.org/abs/2605.00080",
+        "pdf_url": "https://journals.sagepub.com/doi/pdf/10.1177/02783649261488980?download=true",
+        "research_fit": 58,
+        "video_potential": 42,
+        "matched_topics": [
+          "world_model_embodied_reasoning",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "world model for robot learning",
+          "world model for robotics",
+          "robot learning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "world model for robot learning",
+              "world model for robotics"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "robot learning"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "robot learning"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, robot learning"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}

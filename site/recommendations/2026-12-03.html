@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
+  <title>Paper Radar — 2026-12-03</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/reader.css">
+</head>
+<body data-repo="EverWhy-lab/paper-radar">
+  <header class="site-header">
+    <div class="shell header-row">
+      <div class="title-block">
+        <h1>Paper Radar</h1>
+        <p class="header-updated">2026-12-03 12:10</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <div class="navigation-row">
+      <div class="nav-left">
+        <a class="favorites-link" href="../history.html">History</a>
+        <a class="favorites-link" href="../favorites.html">Favorites</a>
+        <button type="button" class="sync-button" id="sync-feedback" hidden>同步反馈</button>
+        <span class="dismiss-hint" id="sync-hint" role="status"></span>
+      </div>
+    </div>
+
+    <section class="recommendations" aria-label="Today's selected papers">
+      <article class="paper-card" id="arxiv:2612.00916" data-paper-id="arxiv:2612.00916" data-category="frontier_recent">
+        <div class="card-topline">
+          <span class="category category--frontier_recent">前沿新论文</span>
+          <span class="arxiv-id">2612.00916v1</span>
+        </div>
+        <h3>DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation</h3>
+        <p class="authors">Yuheng Zhao, Jianshu Hu, Zhiyuan Guan, Shujia Li, Yutong Ban</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-12-01 12:21 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO</span>
+<span><b>Reading focus</b> world_action_model, dexterous_manipulation</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>DexLaWAM targets language-conditioned bimanual dexterous manipulation, where coarse latent world-model features struggle to capture fine hand-object interaction detail. Built on a pretrained latent action model, the policy predicts future visual features from observation and instruction, aggregates them through a joint interaction encoder with learnable queries, and feeds the resulting tokens plus predicted world states and VLM semantics to an object-aware action expert; future object poses and end-effector relations supervise token grounding, so no explicit pose input is needed at inference. On DexJoCo bimanual tasks it reports 42.7% overall task performance, surpassing π_{0.5}, GR00T-N1.5, and LaWAM. Inspect how geometric supervision shapes the learned tokens and whether the reported margin holds across individual tasks.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 前沿新论文</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, World Models &amp; Embodied Reasoning, Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Subtopics</b> world_action_model, dexterous_manipulation</span><span><b>Utility</b> 88.0 (base 94.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+<span><b>Recent overlap</b> -12</span>          </div>
+          <ul>
+<li>research_fit 94 ≥ 40</li><li>Core topics matched: vla_robot_foundation, world_model_embodied_reasoning, dexterous_multimodal_manipulation</li><li>Specific keywords matched: action expert, world action model, dexterous manipulation</li><li>Diversity topic: vla_robot_foundation</li><li>Detected subtopics: world_action_model, dexterous_manipulation</li><li>Personal domain affinity: preferred (+6; matched dexterous manipulation)</li><li>Subtopic: dexterous_manipulation, world_action_model</li><li>Recently recommended: 7 days ago</li><li>Redundancy penalty: -12</li><li>recommendation_utility 88.0 = base 94.0 + affinity +6 + redundancy -12</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Latent world models have manifested great potential in enhancing policies&#39; performance on various kinds of gripper-based manipulation tasks with world dynamic priors gained through pretraining over colossal egocentric data, but extending their success to dexterous manipulation tasks remains challenging because the coarse-grained nature of latent feature representations makes it difficult to fully model the fine details of interactions between dexterous hands and objects. To better incorporate object-awareness into action generation, we introduce DexLaWAM, a geometry-supervised latent world-action framework for language-conditioned bimanual dexterous manipulation. Building on a pretrained latent action model, the policy predicts future visual features from the current observation and instruction. A joint interaction encoder aggregates the predicted future features into compact tokens via learnable queries, which are then applied to the action expert. During policy training, future object poses and their relation with end-effectors are used as supervision for grounding the generation of tokens with geometric knowledge. Conditioned on the combination of generated visual tokens, predicted world states, and semantics from VLM, an object-aware action expert would be able to generate action chunks without explicit object pose inputs at inference time. On the bimanual tasks of DexJoCo, DexLaWAM reaches 42.7$\%$ in terms of overall task performance, significantly surpassing $π_{0.5}$, GR00T-N1.5, and LaWAM.</p></details>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.00916v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.00916v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.00916" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.00916" data-title="DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.00916" data-title="DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7223082020" data-paper-id="openalex:W7223082020" data-category="journal_recent">
+        <div class="card-topline">
+          <span class="category category--journal_recent">期刊新论文</span>
+          <span class="arxiv-id">W7223082020</span>
+        </div>
+        <h3>SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation</h3>
+        <p class="authors">Zhengjie Shu, Tongye Xu, Haoran Wang, Yitong Li, Wenkang Hu, Lai Jiang, Xincheng Tang, Wei Li, Jia Pan, Ruigang Yang</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-10-21</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> sim_to_real</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>SpinSoft addresses continuous, closed-loop, highly dynamic manipulation of deformable cloth, specifically keeping a handkerchief aloft and spinning via visual feedback with a 6-DOF arm. Its two-phase reinforcement learning framework first learns a cyclic base policy by motion imitation of an expert reference trajectory in rigid-body simulation, then freezes it and trains a bounded residual policy in deformable-cloth simulation using PointNet-encoded point clouds and an asymmetric actor-critic with privileged state; actuator delays, observation noise, and cloth material randomization support sim-to-real transfer. Deployed on a real Piper arm without fine-tuning, it raises trials sustaining spinning at least 7 s from 30.3% (Mimic Only) to 63.6%, reaches 22.7 s mean partial spinning duration, and transfers zero-shot across handkerchiefs. Inspect the residual bounding and randomization choices.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 期刊新论文</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Data Scaling &amp; Sim-to-Real</span>
+<span><b>Subtopics</b> sim_to_real</span><span><b>Utility</b> 43.0 (base 43.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 0</span>          </div>
+          <ul>
+<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 43 ≥ 35</li><li>Core topics matched: humanoid_loco_manipulation, robot_data_scaling_sim2real</li><li>Specific keywords matched: motion imitation</li><li>Detected subtopics: sim_to_real</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 43.0 = base 43.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Continuous, highly dynamic, closed-loop manipulation of deformable objects has received limited attention; prior work has focused mainly on folding and smoothing, while dynamic approaches often use short, open-loop actions such as flinging. We study handkerchief spinning, where a 6-DOF arm keeps cloth aloft, spread, and rotating at high angular velocity over extended periods using visual feedback. We present SpinSoft, a two-phase reinforcement learning framework that decouples the problem into a proprioceptive motion prior and a vision-conditioned residual correction. Phase 1 learns a cyclic base policy from an expert-demonstrated reference trajectory in rigid-body simulation via motion imitation. Phase 2 freezes this cyclic base policy and trains a bounded residual policy in deformable-cloth simulation, using PointNet-encoded point clouds and an asymmetric actor-critic with privileged simulation state. To improve sim-to-real transfer, we model actuator delays, add noise to the observations, and randomize cloth material properties during training. When deployed on a real Piper arm without real-world fine-tuning, SpinSoft increases the fraction of trials sustaining spinning for at least 7 s from 30.3% under Mimic Only to 63.6%, achieves a mean partial spinning duration of 22.7 s, and transfers zero-shot across handkerchiefs of varying material and geometry.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7223082020" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3746034" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7223082020" data-title="SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7223082020" data-title="SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="arxiv:2612.00188" data-paper-id="arxiv:2612.00188" data-category="model_based_recent">
+        <div class="card-topline">
+          <span class="category category--model_based_recent">方法前沿</span>
+          <span class="arxiv-id">2612.00188v1</span>
+        </div>
+        <h3>Towards Adaptive Whole-Body Control for Humanoid Loco-Manipulation of Coupled Loads</h3>
+        <p class="authors">Sri Aditya Deevi, Guillem Casadesus Vila, Grace X. Gao</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-12-01 03:02 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO</span>
+<span><b>Reading focus</b> loco_manipulation, whole_body_control</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This simulation study examines humanoid loco-manipulation when the hands grasp a load, so the arms hold a posture the locomotion policy may not have seen and the object exerts motion-dependent forces. Keeping the Fauna Sprout humanoid, policy family, and frame geometry fixed, it varies one ingredient at a time while the robot walks backward pulling a wheeled frame: fine-tuning for the grasp posture recovers 87% of commanded speed, pulling a 2.5 kg frame lowers this to 75%, and a 10 kg frame stalls the robot, while drag-like opposing forces slow it and randomly directed forces do not. Training with drag loads raises speed with a rigidly grasped 5 kg frame from 51% to 85%, and a velocity-command feedback loop restores speed and heading on light frames. Inspect how grasp modeling affects the reported gains.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 方法前沿</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Subtopics</b> loco_manipulation, whole_body_control</span><span><b>Utility</b> 68.0 (base 62.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+          </div>
+          <ul>
+<li>Recent model-based robotics paper: published within 14 days</li><li>Robotics context: robot, manipulation, humanoid, loco-manipulation</li><li>Strong method signals: whole_body_control</li><li>research_fit 62 ≥ 28</li><li>Detected subtopics: loco_manipulation, whole_body_control</li><li>Personal domain affinity: preferred (+6; matched humanoid, loco-manipulation)</li><li>recommendation_utility 68.0 = base 62.0 + affinity +6 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Humanoids sent to disaster sites, remote facilities, or space habitats will need to move equipment and clear paths. This can mean walking while pushing or pulling an object such as a cart, a trolley, or a chair. A common design pairs a learned locomotion policy with a separate upper-body controller, which is convenient as long as the hands carry nothing. Once the hands close on such an object, the arms stay in a posture the locomotion policy may never have seen, and the object pushes back with forces that depend on how the robot moves. We study this coupling in simulation on the Fauna Sprout humanoid, which pulls a wheeled frame while walking backward. We keep the robot, the policy family, and the frame&#39;s geometry fixed and change one ingredient at a time. A velocity policy that tracks backward commands well with its arms free stops walking backward when its arms are held in the grasp pose. Fine-tuning it for the grasp posture recovers 87% of the commanded speed. Pulling a 2.5 kg frame lowers this to 75%, and a 10 kg frame on the same floor stalls the robot. Forces that oppose the hands&#39; motion slow the robot toward a stall, as the frame does, while randomly directed forces do not slow it. Training with such drag loads raises the speed with a rigidly grasped 5 kg frame from 51% to 85% of the command, although the gain depends on how the grasp is modeled. A feedback loop on the velocity command then restores speed and heading on light frames for every policy. On the rigidly grasped 10 kg frame that stalled the robot, the loop brings the policies trained with hand loads to the commanded speed, but the one trained without loads to only 41% of it.</p></details>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.00188v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.00188v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.00188" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.00188" data-title="Towards Adaptive Whole-Body Control for Humanoid Loco-Manipulation of Coupled Loads" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.00188" data-title="Towards Adaptive Whole-Body Control for Humanoid Loco-Manipulation of Coupled Loads" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7123340428" data-paper-id="openalex:W7123340428" data-category="rising_recent">
+        <div class="card-topline">
+          <span class="category category--rising_recent">近期升温</span>
+          <span class="arxiv-id">W7123340428</span>
+        </div>
+        <h3>PointVLA: Injecting the 3D World Into Vision-Language-Action Models</h3>
+        <p class="authors">Chengmeng Li, Junjie Wen, Yaxin Peng, Yan Peng, Yichen Zhu</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-01-12</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> diffusion_flow_policy</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>PointVLA asks how to give pre-trained RGB-based VLA models 3D spatial reasoning without prohibitive retraining or discarding existing 2D data. It freezes the vanilla action expert and injects point cloud features through a lightweight modular block, using a skip-block analysis to identify less useful action-expert blocks and inject 3D features only there to limit disruption to pre-trained representations. The abstract reports outperforming 2D imitation baselines OpenVLA, Diffusion Policy, and DexVLA in simulation and real-world tasks, with four tasks learned from 20 demonstrations each, real-versus-photo discrimination, adaptation to unseen table heights, and long-horizon picking and packing from a moving conveyor belt. Inspect the skip-block selection criterion and how 3D features enter the frozen expert.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 近期升温</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Robot Learning &amp; Policy Post-Training</span>
+<span><b>Subtopics</b> diffusion_flow_policy</span><span><b>Utility</b> 89.0 (base 89.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 185</span>            <span><b>Rising score</b> 89.0</span>
+            <span><b>Paper age</b> 322 days</span>
+            <span><b>Citation percentile</b> 1.000</span>
+            <span><b>FWCI</b> 177.30</span>
+            <span><b>Citation velocity</b> 17.49 citations/month</span>
+            <span><b>Observed growth</b> 3.083 citations/day</span>
+          </div>
+          <ul>
+<li>rising_score 89.0 ≥ 55.0</li><li>Robotics context: robot, robots, robotic, robotics, manipulation, vision-language-action</li><li>research_fit 45 ≥ 12</li><li>Source restricted to robotics_core (S4210169774)</li><li>Publication age 322 days</li><li>Paper age 322 days; citation velocity uses a 90-day floor</li><li>Smoothed citation velocity 17.49 citations/month</li><li>Field/year normalized citation percentile 1.000</li><li>OpenAlex FWCI 177.30</li><li>Observed snapshot growth 3.083 citations/day</li><li>Detected subtopics: diffusion_flow_policy</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 89.0 = base 89.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Vision-Language-Action (VLA) models excel at robotic tasks by leveraging large-scale 2D vision-language pretraining, but their reliance on RGB images limits spatial reasoning critical for real-world interaction. Retraining these models with 3D data is computationally prohibitive, while discarding existing 2D datasets wastes valuable resources. To bridge this gap, we propose PointVLA, a framework that enhances pre-trained VLAs with point cloud inputs without requiring retraining. Our method freezes the vanilla action expert and injects 3D features via alightweight modular block. To identify the most effective way of integrating point cloud representations, we conduct a skip-block analysis to pinpoint less useful blocks in the vanilla action expert, ensuring that 3D features are injected only into these blocks—minimizing disruption to pre-trained representations. Extensive experiments demonstrate that PointVLA outperforms state-of-the-art 2D imitation learning methods, such as OpenVLA, Diffusion Policy and DexVLA, across both simulated and real-world robotic tasks. Specifically, we highlight several key advantages of PointVLA enabled by point cloud integration: (1)Few-shotmulti-tasking, where PointVLA successfully performs four different tasks using only 20 demonstrations each; (2)Real-vs-photo discrimination, where PointVLA distinguishes real objects from their images, leveraging 3D world knowledge to improve safety and reliability; (3)Height adaptability, where unlike conventional 2D imitation learning methods, PointVLA enables robots to adapt to objects at varying table heights that were unseen in training data. Furthermore, PointVLA achieves strong performance in long-horizon tasks, such as picking and packing objects from a moving conveyor belt, showcasing its ability to generalize across complex, dynamic environments.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7123340428" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2503.07511" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2503.07511" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3653303" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2503.07511" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7123340428" data-title="PointVLA: Injecting the 3D World Into Vision-Language-Action Models" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7123340428" data-title="PointVLA: Injecting the 3D World Into Vision-Language-Action Models" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7160063469" data-paper-id="openalex:W7160063469" data-category="review_knowledge_map">
+        <div class="card-topline">
+          <span class="category category--review_knowledge_map">综述 / 知识地图</span>
+          <span class="arxiv-id">W7160063469</span>
+        </div>
+        <h3>World model for robot learning: A comprehensive survey</h3>
+        <p class="authors">Bohan Hou, Gen K. Li, Jindou Jia, Tuo An, Xinying Guo, Sicong Leng, Haoran Geng, Yanjie Ze, Tatsuya Harada, Philip H. S. Torr, Oier Mees, Marc Pollefeys, Zhuang Liu, Jiajun Wu, Pieter Abbeel, Jitendra Malik, Yilun Du, Jianfei Yang</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-09-28</span>
+<span><b>Source</b> The International Journal of Robotics Research</span><span><b>Reading focus</b> robot_world_model</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This survey reviews world models, predictive representations of how environments evolve under actions, from a robot-learning perspective, motivated by literature fragmented across architectures, functional roles, and embodied domains. It examines how world models couple with robot policies, serve as learned simulators for reinforcement learning and evaluation, and how robotic video world models have moved from imagination-based generation toward controllable, structured, foundation-scale formulations, and it summarizes representative datasets, benchmarks, and evaluation protocols. It is useful as a knowledge map for locating work on policy coupling, simulation, and video-based prediction, with an accompanying GitHub repository intended to be updated as new works and benchmarks appear. Inspect how the taxonomy separates functional roles from architectures.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 综述 / 知识地图</span>
+            <span><b>Core topics</b> World Models &amp; Embodied Reasoning, Robot Learning &amp; Policy Post-Training</span>
+<span><b>Subtopics</b> robot_world_model</span><span><b>Utility</b> 85.8 (base 85.8)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 83</span>          </div>
+          <ul>
+<li>机器人语境：robot, robotic, robotics, manipulation, robot learning</li><li>research_fit 58 ≥ 18</li><li>核心方向：world_model_embodied_reasoning, robot_learning_posttraining</li><li>特定关键词：world model for robot learning, world model for robotics</li><li>historical_value_score 85.8 ≥ 50.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 0.1%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 77.24</li><li>近年年均 OpenAlex 引用 83.0（无更早窗口可比较）</li><li>标题、类型或主题元数据命中综述/教程/知识地图规则</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-11-23T11:04:25</li><li>Detected subtopics: robot_world_model</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 85.8 = base 85.8 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>World models, which are predictive representations of how environments evolve under actions, have become a central component of robot learning. They support policy learning, planning, simulation, evaluation, data generation, and have advanced rapidly with the rise of foundation models and large-scale video generation. However, the literature remains fragmented across architectures, functional roles, and embodied application domains. To address this gap, we present a comprehensive review of world models from a robot-learning perspective. We examine how world models are coupled with robot policies, how they serve as learned simulators for reinforcement learning and evaluation, and how robotic video world models have progressed from imagination-based generation to controllable, structured, and foundation-scale formulations. We further summarize representative datasets, benchmarks, and evaluation protocols. Overall, this survey systematically reviews the rapidly growing literature on world models for robot learning, clarifies key paradigms and applications, and highlights major challenges and future directions for predictive modeling in embodied agents. To facilitate continued access to newly emerging works, benchmarks, and resources, we will maintain and regularly update the accompanying GitHub repository on https://github.com/NTUMARS/Awesome-World-Model-for-Robotics-Policy alongside this survey.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7160063469" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2605.00080" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://journals.sagepub.com/doi/pdf/10.1177/02783649261488980?download=true" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1177/02783649261488980" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2605.00080" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7160063469" data-title="World model for robot learning: A comprehensive survey" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7160063469" data-title="World model for robot learning: A comprehensive survey" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var repo = document.body.getAttribute("data-repo") || "";
+      function readList(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; }
+      }
+      function writeList(key, list) {
+        localStorage.setItem(key, JSON.stringify(list));
+      }
+      function pendingItems() {
+        return readList("paper-radar-pending");
+      }
+      function filledKey(type) {
+        return type === "favorite" ? "paper-radar-favorited" : "paper-radar-dismissed";
+      }
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".dismiss-button, .save-button"));
+      function markFilled(button) {
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+      }
+      function clearFilled(button) {
+        button.classList.remove("active");
+        button.setAttribute("aria-pressed", "false");
+      }
+      function showHint(hint, text) {
+        if (!hint) { return; }
+        hint.textContent = text;
+        hint.classList.add("show");
+        clearTimeout(hint._hintTimer);
+        hint._hintTimer = setTimeout(function () {
+          hint.classList.remove("show");
+        }, 2600);
+      }
+      var syncButton = document.getElementById("sync-feedback");
+      var syncHint = document.getElementById("sync-hint");
+      function refreshSync() {
+        var count = pendingItems().length;
+        if (syncButton) {
+          syncButton.hidden = count === 0;
+          syncButton.textContent = "同步反馈 (" + count + ")";
+        }
+      }
+      function typeOf(button) {
+        return button.classList.contains("save-button") ? "favorite" : "not-interested";
+      }
+      buttons.forEach(function (button) {
+        var type = typeOf(button);
+        var id = button.getAttribute("data-paper-id");
+        if (readList(filledKey(type)).indexOf(id) !== -1) {
+          markFilled(button);
+        }
+      });
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var type = typeOf(button);
+          var id = button.getAttribute("data-paper-id");
+          var title = button.getAttribute("data-title") || "";
+          var list = readList(filledKey(type));
+          var items = pendingItems();
+          var hint = button.parentElement.querySelector(".dismiss-hint");
+          if (button.classList.contains("active")) {
+            clearFilled(button);
+            var index = list.indexOf(id);
+            if (index !== -1) {
+              list.splice(index, 1);
+              writeList(filledKey(type), list);
+            }
+            items = items.filter(function (item) {
+              return !(item.id === id && item.type === type);
+            });
+            writeList("paper-radar-pending", items);
+            showHint(hint, "已撤销本设备标记");
+            refreshSync();
+            return;
+          }
+          markFilled(button);
+          if (list.indexOf(id) === -1) {
+            list.push(id);
+            writeList(filledKey(type), list);
+          }
+          if (!items.some(function (item) { return item.id === id && item.type === type; })) {
+            items.push({ id: id, type: type, title: title });
+            writeList("paper-radar-pending", items);
+          }
+          showHint(hint, type === "favorite" ? "已收藏 · 点击「同步反馈」后保存" : "已标记 · 点击「同步反馈」后提交");
+          refreshSync();
+        });
+      });
+      if (syncButton) {
+        syncButton.addEventListener("click", function () {
+          var items = pendingItems();
+          if (items.length === 0 || !repo) { return; }
+          var lines = items.map(function (item) {
+            return item.type + " " + item.id + " — " + item.title;
+          });
+          var url = "https://github.com/" + repo + "/issues/new?title=" +
+            encodeURIComponent("feedback: batch") +
+            "&body=" + encodeURIComponent(lines.join("\n") + "\n\nThis issue is created automatically by the paper page.");
+          writeList("paper-radar-pending", []);
+          refreshSync();
+          window.open(url, "_blank", "noopener");
+          showHint(syncHint, "已打开提交页面，提交后生效");
+        });
+      }
+      refreshSync();
+    })();
+  </script>
+</body>
+</html>
