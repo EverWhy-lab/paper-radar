@@ -1,0 +1,1028 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T13:30:08+08:00",
+  "mode": "incremental",
+  "candidate_count": 4499,
+  "historical_candidate_count": 848,
+  "recommendation_count": 4,
+  "category_counts": {
+    "frontier_recent": 2,
+    "high_impact_historical": 0,
+    "journal_recent": 0,
+    "model_based_recent": 1,
+    "review_knowledge_map": 1,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.05666",
+      "title": "Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors",
+      "takeaway": "Thor2 addresses contact-rich humanoid whole-body control when kinematic-only demonstrations lack synchronized force information and heuristic synthetic forces distort motion-force phase coupling. It records spatiotemporally aligned whole-body poses and bimanual 3-axis hand forces via VR motion capture, scales them to be dynamics-feasible, mixes them with open-source motions under random hand perturbations, and trains in four progressive stages with a bounded feature-space residual branch plus a state estimator that infers force-aware latents without deployment force sensors. On the Unitree G1, the abstract reports preserved unloaded tracking fidelity, 85.3% simulated loaded tracking success (7.2 points above the strongest baseline), zero-shot sim-to-real transfer, and up to 50 percentage points higher closed-loop VLA manipulation success in simulated cart pushing and pulling. Inspect how the residual branch limits interference during load adaptation and how the estimator infers force latents from observation history.",
+      "generated_at": "2026-12-04T05:37:39",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.06289",
+      "title": "SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning",
+      "takeaway": "SuGA targets multi-task post-training of robotic foundation models, where pooling task data can collapse precision skills and leave positive transfer unrealized. Its analysis reports that cross-task transfer flips sign across action-denoising noise levels and differs across vision, language, and action modules, with larger modules masking local clashes in the whole-model gradient. The online framework therefore schedules task probabilities and per-task noise distributions on the forward pass and applies module-wise gradient gating with task-routed LoRA on the backward pass, adding zero inference overhead and zero parameters. Across π_{0.5}, ABC-DiT, and 5B XR-1, the abstract reports closing 51%-95% of the simulation specialist gap on conflicting skills, up to 12.8 points over joint fine-tuning under visual randomization, and physical bimanual success rising from 20.0% to 55.0% on π_{0.5} and 55.0% to 66.7% on XR-1. Inspect how module-wise gating identifies and isolates clashing updates.",
+      "generated_at": "2026-12-04T05:37:39",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.06306",
+      "title": "DexNDF: Object-Aware Geometric Dexterous Hand Priors",
+      "takeaway": "DexNDF learns object-dependent dexterous hand configuration priors from sparse demonstrations and aims to generalize across embodiments. It represents revolute joints on a product of circles via TorusHand and learns a shared conditional neural distance field with embodiment-specific embeddings, object-aware grasp pooling, and negative sampling; the field is formulated as an energy-based model linking distance-field gradients to the Riemannian score, with stochastic tempered geodesic projection unifying denoising and sampling. Zero-shot transfer to unseen hands uses only a lightweight adapter trained from kinematic correspondences, requiring no target-hand interaction data. The abstract reports improved denoising and manipulation performance over six training embodiments and one unseen hand across pose denoising, pose generation, dexterous grasping, RL-based imitation learning, and model predictive control, without giving quantitative figures. Inspect how the score-direction supervision and geodesic projection interact during sampling.",
+      "generated_at": "2026-12-04T05:37:39",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W4414198610",
+      "title": "Vision-Language-Action Models for Robotics: A Review Towards Real-World Applications",
+      "takeaway": "This review surveys Vision-Language-Action models for robotics with an explicitly full-stack scope integrating software and hardware, rather than focusing narrowly on action representations or high-level architectures. It organizes the literature around strategy and architectural transition, architectures and building blocks, modality-specific processing techniques, and learning paradigms, then extends to robot platforms, data collection strategies, publicly available datasets, data augmentation methods, and evaluation benchmarks to support real-world deployment. References are categorized by training approach, evaluation method, modality, and dataset in a table on the project website. Read it as a knowledge map for locating VLA components, data resources, and evaluation options; the abstract states practical guidance as its aim rather than reporting comparative results.",
+      "generated_at": "2026-12-04T05:37:39",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 91 ≥ 40",
+        "Core topics matched: vla_robot_foundation, humanoid_loco_manipulation, robot_learning_posttraining",
+        "Specific keywords matched: vision-language-action, VLA, humanoid whole-body control, whole-body control",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: humanoid_whole_body, whole_body_control",
+        "Personal domain affinity: preferred (+6; matched humanoid)",
+        "Subtopic: whole_body_control",
+        "Recently recommended: 1 day ago",
+        "Subtopic cooldown bypassed: new secondary topic = humanoid_whole_body",
+        "Redundancy penalty: -2.8",
+        "recommendation_utility 94.2 = base 91.0 + affinity +6 + redundancy -2.8"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.05666",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "humanoid_loco_manipulation",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [
+        "humanoid_whole_body",
+        "whole_body_control"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -2.8,
+      "recommendation_base_score": 91.0,
+      "recommendation_utility": 94.2,
+      "days_since_same_subtopic": 1,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.05666v1",
+        "base_id": "2612.05666",
+        "version": 1,
+        "title": "Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors",
+        "authors": [
+          "Gangyang Li",
+          "Weitao Zhang",
+          "Hongwu Wang",
+          "Hongzhe Shi",
+          "Chenhao Yu",
+          "Zhongyuan Wang",
+          "Shaqi Luo"
+        ],
+        "published": "2026-12-03T13:19:14Z",
+        "updated": "2026-12-03T13:19:14Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "summary": "Humanoid robots performing contact-rich tasks must maintain motion tracking accuracy and whole-body balance under external loads. However, conventional imitation learning relies on kinematic-only demonstrations lacking synchronized forces, whereas heuristic synthetic forces in simulation fail to capture realistic motion-force phase coupling and often degrade unloaded tracking fidelity. We present Thor2, a force-aware whole-body control framework learned from synchronized motion-force demonstrations. Our portable acquisition system integrates VR motion capture with bimanual 3-axis force sensing to record spatiotemporally aligned whole-body poses and hand forces, which undergo dynamics-feasible scaling and are mixed with large-scale open-source motions under random hand perturbations. Through a four-stage progressive training paradigm, Thor2 introduces a bounded feature-space residual branch to mitigate representational interference during load adaptation, paired with a state estimator that implicitly infers force-aware latents from observation history without hand force sensors at deployment. On the Unitree G1, Thor2 preserves unloaded tracking fidelity while raising simulated loaded tracking success to 85.3% (7.2 percentage points above the strongest baseline), and transfers zero-shot from simulation to the real robot for diverse forceful tasks. Beneath high-level vision-language-action (VLA) policies, Thor2 further boosts closed-loop autonomous manipulation success in simulated dynamic cart pushing and pulling by up to 50 percentage points.",
+        "abs_url": "https://arxiv.org/abs/2612.05666v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.05666v1",
+        "research_fit": 91,
+        "video_potential": 85,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "humanoid_loco_manipulation",
+          "robot_learning_posttraining",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "humanoid whole-body control",
+          "imitation learning",
+          "whole-body control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "humanoid whole-body control"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "whole-body control"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "manipulation",
+              "humanoid",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "manipulation",
+              "humanoid",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, manipulation, humanoid, vision-language-action"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 22.8
+          },
+          {
+            "kind": "video_signal",
+            "label": "Physical robot demonstration",
+            "keywords": [
+              "real robot"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "video_signal",
+            "label": "Visually distinctive platform",
+            "keywords": [
+              "humanoid"
+            ],
+            "location": "title",
+            "points": 20.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "whole-body",
+              "manipulation"
+            ],
+            "location": "title",
+            "points": 18.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Learning policy",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 9.1
+          }
+        ]
+      }
+    },
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 61 ≥ 40",
+        "Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation",
+        "Specific keywords matched: contact-rich manipulation",
+        "Diversity topic: robot_learning_posttraining",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 61.0 = base 61.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.06289",
+      "historical_paper": null,
+      "core_topics": [
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 61.0,
+      "recommendation_utility": 61.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.06289v1",
+        "base_id": "2612.06289",
+        "version": 1,
+        "title": "SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning",
+        "authors": [
+          "Aditya Dutt",
+          "Rong Xue",
+          "Benjamin J Kolligs",
+          "Junjie Ye",
+          "Yuliang Guo"
+        ],
+        "published": "2026-12-03T18:55:48Z",
+        "updated": "2026-12-03T18:55:48Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.LG"
+        ],
+        "summary": "Robotic foundation models require post-training for contact-rich manipulation, ideally in one multi-task policy instead of per-task specialists. Yet simply pooling task data often collapses precision skills and leaves positive transfer unrealized. Analyzing how cross-task gradients interact during post-training reveals two properties. First, transfer flips sign across action-denoising noise levels: tasks that aid coarse motion at high noise can interfere with fine control at low noise. Second, transfer differs across vision, language, and action modules: tasks cooperating in one module can clash in another, while larger modules mask these local clashes in the whole-model gradient. Guided by these findings, we present SuGA (Surgical Gradient Alignment), an online post-training framework with zero inference overhead. On the forward pass, a constrained controller jointly schedules task probabilities and per-task noise distributions without degrading individual tasks. On the backward pass, module-wise gradient gating and task-routed LoRA damp conflicting trunk updates and isolate task-specific adaptations only where modules clash. Across $π_{0.5}$, ABC-DiT, and 5B XR-1, SuGA closes 51%-95% of the simulation specialist gap on conflicting skills and gains up to 12.8 points over joint fine-tuning under visual randomization with zero added parameters. On physical bimanual robots, SuGA raises success from 20.0% to 55.0% on $π_{0.5}$ and from 55.0% to 66.7% on XR-1, where it outperforms single-task specialists on every task.",
+        "abs_url": "https://arxiv.org/abs/2612.06289v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.06289v1",
+        "research_fit": 61,
+        "video_potential": 27,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "robot learning",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotic",
+              "manipulation",
+              "robot learning"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotic",
+              "manipulation",
+              "robot learning"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotic, manipulation, robot learning"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 15.2
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation"
+            ],
+            "location": "abstract",
+            "points": 11.7
+          }
+        ]
+      }
+    },
+    {
+      "category": "model_based_recent",
+      "reasons": [
+        "Recent model-based robotics paper: published within 14 days",
+        "Robotics context: robot, manipulation, dexterous manipulation",
+        "Strong method signals: model_predictive_control",
+        "research_fit 54 ≥ 28",
+        "Detected subtopics: dexterous_manipulation, model_predictive_control",
+        "Personal domain affinity: preferred (+6; matched dexterous manipulation)",
+        "Subtopic: dexterous_manipulation",
+        "Recently recommended: 1 day ago",
+        "Subtopic cooldown bypassed: new secondary topic = model_predictive_control",
+        "Redundancy penalty: -2.8",
+        "recommendation_utility 57.2 = base 54.0 + affinity +6 + redundancy -2.8"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.06306",
+      "historical_paper": null,
+      "core_topics": [
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "dexterous_manipulation",
+        "model_predictive_control"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -2.8,
+      "recommendation_base_score": 54.0,
+      "recommendation_utility": 57.2,
+      "days_since_same_subtopic": 1,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.06306v1",
+        "base_id": "2612.06306",
+        "version": 1,
+        "title": "DexNDF: Object-Aware Geometric Dexterous Hand Priors",
+        "authors": [
+          "Zuhao Liu",
+          "Tolga Birdal"
+        ],
+        "published": "2026-12-03T18:59:04Z",
+        "updated": "2026-12-03T18:59:04Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.CV",
+          "stat.ML"
+        ],
+        "summary": "Learning dexterous manipulation priors requires modeling object-dependent robot-hand configuration spaces from sparse demonstrations. We introduce DexNDF, a cross-embodiment, object-aware geometric neural distance field. We represent revolute joints on a product of circles via our TorusHand. Through embodiment-specific embeddings, object-aware grasp pooling, and negative sampling, we learn a shared conditional field, which is formulated as an energy-based model, that connects distance-field gradients to the Riemannian score, yielding a score direction supervision alongside distance regression. Our novel stochastic tempered geodesic projection unifies denoising and sampling. To zero-shot generalize to unseen hands, we train only a lightweight adapter using kinematic correspondences, requiring no target-hand interaction data. Over six training embodiments and one unseen hand, we demonstrate improved denoising and manipulation performance across pose denoising, pose generation, dexterous grasping, RL-based imitation learning, and model predictive control.",
+        "abs_url": "https://arxiv.org/abs/2612.06306v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.06306v1",
+        "research_fit": 54,
+        "video_potential": 41,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "imitation learning",
+          "dexterous manipulation",
+          "dexterous hand",
+          "robot hand",
+          "model predictive control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "dexterous manipulation",
+              "dexterous hand",
+              "robot hand"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "model predictive control"
+            ],
+            "location": "abstract",
+            "points": 7.8
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation",
+              "dexterous manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation",
+              "dexterous manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation, dexterous manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 13.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "dexterous",
+              "manipulation"
+            ],
+            "location": "title",
+            "points": 18.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Learning policy",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 9.1
+          }
+        ]
+      }
+    },
+    {
+      "category": "review_knowledge_map",
+      "reasons": [
+        "机器人语境：robot, robots, robotic, robotics, vision-language-action",
+        "research_fit 32 ≥ 18",
+        "核心方向：vla_robot_foundation",
+        "特定关键词：vision-language-action, VLA",
+        "historical_value_score 77.6 ≥ 50.0",
+        "发表于 2025 年",
+        "同领域同年份引用标准化位于前 0.2%",
+        "阅读时效分 100/100（论文年龄 1 年）",
+        "OpenAlex FWCI 23.14",
+        "近年年均 OpenAlex 引用 25.0（无更早窗口可比较）",
+        "标题、类型或主题元数据命中综述/教程/知识地图规则",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-08-24T03:32:01",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 77.6 = base 77.6 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4414198610",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4414198610",
+        "openalex_id": "W4414198610",
+        "base_arxiv_id": "2510.07077",
+        "doi": "10.1109/access.2025.3609980",
+        "title": "Vision-Language-Action Models for Robotics: A Review Towards Real-World Applications",
+        "authors": [
+          "Kento Kawaharazuka",
+          "Jihoon Oh",
+          "Jun Yamada",
+          "Ingmar Posner",
+          "Yuke Zhu"
+        ],
+        "abstract": "Amid growing efforts to leverage advances in large language models (LLMs) and visionlanguage models (VLMs) for robotics, Vision-Language-Action (VLA) models have recently gained significant attention. By unifying vision, language, and action data at scale, which have traditionally been studied separately, VLA models aim to learn policies that generalise across diverse tasks, objects, embodiments, and environments. This generalisation capability is expected to enable robots to solve novel downstream tasks with minimal or no additional task-specific data, facilitating more flexible and scalable real-world deployment. Unlike previous surveys that focus narrowly on action representations or high-level model architectures, this work offers a comprehensive, full-stack review, integrating both software and hardware components of VLA systems. In particular, this paper provides a systematic review of VLAs, covering their strategy and architectural transition, architectures and building blocks, modality-specific processing techniques, and learning paradigms. In addition, to support the deployment of VLAs in real-world robotic applications, we also review commonly used robot platforms, data collection strategies, publicly available datasets, data augmentation methods, and evaluation benchmarks. Throughout this comprehensive survey, this paper aims to offer practical guidance for the robotics community in applying VLAs to real-world robotic systems. All references categorized by training approach, evaluation method, modality, and dataset are available in the table on our project website: https://vla-survey.github.io.",
+        "publication_date": "2025-01-01",
+        "publication_year": 2025,
+        "source_name": "IEEE Access",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T11714",
+            "display_name": "Multimodal Machine Learning Applications",
+            "score": 0.9717000126838684
+          },
+          {
+            "id": "https://openalex.org/T10586",
+            "display_name": "Robotic Path Planning Algorithms",
+            "score": 0.9190999865531921
+          }
+        ],
+        "cited_by_count": 50,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 44
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 6
+          }
+        ],
+        "fwci": 23.1425,
+        "citation_normalized_percentile": 0.99751423,
+        "referenced_works": [
+          "W1861492603",
+          "W1933349210",
+          "W2064675550",
+          "W2082511574",
+          "W2108598243",
+          "W2117539524",
+          "W2158782408",
+          "W2169203263",
+          "W2194775991",
+          "W2221677593",
+          "W2560609797",
+          "W2625366777",
+          "W2760103357",
+          "W2963150697",
+          "W2978956737",
+          "W2984008963",
+          "W3007769740",
+          "W3008303301",
+          "W3009928773",
+          "W3034201026",
+          "W3034891989",
+          "W3035198432",
+          "W3035564946",
+          "W3035624836",
+          "W3109585842",
+          "W3109908659",
+          "W3111482008",
+          "W3111535274",
+          "W3117476483",
+          "W3159481202",
+          "W3173598197",
+          "W3180355996",
+          "W3196974791",
+          "W3202237431",
+          "W3204665606",
+          "W3205786327",
+          "W3206200647",
+          "W3207758636",
+          "W3215023725",
+          "W4285117889",
+          "W4285218426",
+          "W4285225959",
+          "W4312424618",
+          "W4312933868",
+          "W4313024976",
+          "W4313026212",
+          "W4313031313",
+          "W4313156423",
+          "W4367016688",
+          "W4383097638",
+          "W4383108880",
+          "W4383109478",
+          "W4383172031",
+          "W4385245566",
+          "W4385318467",
+          "W4385403811",
+          "W4385403813",
+          "W4385403849",
+          "W4385430538",
+          "W4385430559",
+          "W4385430618",
+          "W4385430674",
+          "W4385430679",
+          "W4385430685",
+          "W4386065350",
+          "W4386065512",
+          "W4386071604",
+          "W4386076215",
+          "W4386076519",
+          "W4386076611",
+          "W4386858201",
+          "W4388240421",
+          "W4390778533",
+          "W4390872297",
+          "W4390872744",
+          "W4390873312",
+          "W4390874575",
+          "W4391759936",
+          "W4401415042",
+          "W4401415287",
+          "W4401415385",
+          "W4401415888",
+          "W4401416041",
+          "W4401416214",
+          "W4401417422",
+          "W4401751184",
+          "W4402353985",
+          "W4402353989",
+          "W4402353990",
+          "W4402354026",
+          "W4402354028",
+          "W4402354047",
+          "W4402354083",
+          "W4402354093",
+          "W4402354098",
+          "W4402354112",
+          "W4402354126",
+          "W4402354127",
+          "W4402354155",
+          "W4402354166",
+          "W4402672034",
+          "W4402727359",
+          "W4402727516",
+          "W4402727574",
+          "W4402727748",
+          "W4402727885",
+          "W4402753857",
+          "W4402753923",
+          "W4402776554",
+          "W4402890475",
+          "W4403448419",
+          "W4403878347",
+          "W4403888324",
+          "W4403906568",
+          "W4404612908",
+          "W4405784982",
+          "W4405785717",
+          "W4406094089",
+          "W4407874080",
+          "W4409147637",
+          "W4409264011",
+          "W4410297918",
+          "W4410297957",
+          "W4411449683",
+          "W4412945325",
+          "W4413144615",
+          "W4413144616",
+          "W4413145744",
+          "W4413146161",
+          "W4413146238",
+          "W4413147106",
+          "W4413147456",
+          "W4413147462",
+          "W4413147595",
+          "W4413147844",
+          "W4413156213",
+          "W4413361394",
+          "W4413917393",
+          "W4413917725",
+          "W4413925228",
+          "W4413925370",
+          "W4414050442",
+          "W4414050589",
+          "W4414050712",
+          "W4414050913",
+          "W4414050921",
+          "W4414050936",
+          "W4414051084",
+          "W4414051092",
+          "W4414079054",
+          "W4414079221",
+          "W4414079258",
+          "W4414079285"
+        ],
+        "related_works": [],
+        "discovery_source": [
+          "knowledge_map_search:VLA robotics survey",
+          "topic_search:VLA robotics survey",
+          "topic_search:vision language action robotics"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-08-17T03:28:09",
+        "last_considered_at": "2026-12-04T13:30:08+08:00",
+        "recommended_at": "2026-12-04T13:30:08+08:00",
+        "recommendation_count": 3,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-08-24T03:32:01",
+        "openalex_url": "https://openalex.org/W4414198610",
+        "landing_page_url": "https://doi.org/10.1109/access.2025.3609980",
+        "open_access_url": "https://doi.org/10.1109/access.2025.3609980",
+        "pdf_url": null,
+        "research_fit": 32,
+        "video_potential": 14,
+        "matched_topics": [
+          "vla_robot_foundation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotic, robotics, vision-language-action"
+          }
+        ],
+        "historical_value_score": 77.6,
+        "historical_score_components": {
+          "research_relevance": 32.0,
+          "recency": 100.0,
+          "normalized_citation": 99.8,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 100.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2025 年",
+          "同领域同年份引用标准化位于前 0.2%",
+          "阅读时效分 100/100（论文年龄 1 年）",
+          "OpenAlex FWCI 23.14",
+          "近年年均 OpenAlex 引用 25.0（无更早窗口可比较）",
+          "标题、类型或主题元数据命中综述/教程/知识地图规则",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": true,
+        "source_id": null,
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "vla_robot_foundation"
+      ],
+      "subtopics": [],
+      "document_type": "survey",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 77.6,
+      "recommendation_utility": 77.6,
+      "days_since_same_subtopic": 31,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2510.07077",
+        "base_id": "2510.07077",
+        "version": 1,
+        "title": "Vision-Language-Action Models for Robotics: A Review Towards Real-World Applications",
+        "authors": [
+          "Kento Kawaharazuka",
+          "Jihoon Oh",
+          "Jun Yamada",
+          "Ingmar Posner",
+          "Yuke Zhu"
+        ],
+        "published": "2025-01-01T00:00:00Z",
+        "updated": "2025-01-01T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Amid growing efforts to leverage advances in large language models (LLMs) and visionlanguage models (VLMs) for robotics, Vision-Language-Action (VLA) models have recently gained significant attention. By unifying vision, language, and action data at scale, which have traditionally been studied separately, VLA models aim to learn policies that generalise across diverse tasks, objects, embodiments, and environments. This generalisation capability is expected to enable robots to solve novel downstream tasks with minimal or no additional task-specific data, facilitating more flexible and scalable real-world deployment. Unlike previous surveys that focus narrowly on action representations or high-level model architectures, this work offers a comprehensive, full-stack review, integrating both software and hardware components of VLA systems. In particular, this paper provides a systematic review of VLAs, covering their strategy and architectural transition, architectures and building blocks, modality-specific processing techniques, and learning paradigms. In addition, to support the deployment of VLAs in real-world robotic applications, we also review commonly used robot platforms, data collection strategies, publicly available datasets, data augmentation methods, and evaluation benchmarks. Throughout this comprehensive survey, this paper aims to offer practical guidance for the robotics community in applying VLAs to real-world robotic systems. All references categorized by training approach, evaluation method, modality, and dataset are available in the table on our project website: https://vla-survey.github.io.",
+        "abs_url": "https://arxiv.org/abs/2510.07077",
+        "pdf_url": "https://arxiv.org/pdf/2510.07077",
+        "research_fit": 32,
+        "video_potential": 14,
+        "matched_topics": [
+          "vla_robot_foundation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotic, robotics, vision-language-action"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
