@@ -1,0 +1,511 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T21:39:18+08:00",
+  "mode": "incremental",
+  "candidate_count": 4019,
+  "historical_candidate_count": 848,
+  "recommendation_count": 1,
+  "category_counts": {
+    "frontier_recent": 0,
+    "high_impact_historical": 1,
+    "journal_recent": 0,
+    "model_based_recent": 0,
+    "review_knowledge_map": 0,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "openalex:W4385430674",
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+      "takeaway": "This method paper asks whether low-cost, imprecise hardware can perform fine bimanual manipulation through end-to-end imitation learning from real demonstrations collected with a custom teleoperation interface, avoiding expensive robots, sensors, or careful calibration. The proposed Action Chunking with Transformers (ACT) learns a generative model over action sequences to counter compounding policy errors and non-stationary human demonstrations. The abstract reports learning 6 difficult real-world tasks, including opening a translucent condiment cup and slotting a battery, with 80-90% success from only 10 minutes of demonstrations, on a system costing under $20k with off-the-shelf robots and 3D printed components. While reading, inspect how action chunking and the transformer generative model are implemented and how the reported success rates were measured across the 6 tasks.",
+      "generated_at": "2026-12-05T13:47:03",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robots, manipulation, teleoperation",
+        "research_fit 41 ≥ 18",
+        "核心方向：robot_learning_posttraining, dexterous_multimodal_manipulation",
+        "特定关键词：action chunking, bimanual manipulation, fine manipulation",
+        "historical_value_score 75.7 ≥ 42.0",
+        "发表于 2023 年",
+        "同领域同年份引用标准化位于前 0.1%",
+        "阅读时效分 90/100（论文年龄 3 年）",
+        "OpenAlex FWCI 473.54",
+        "近 2 年年均引用 223.5；此前 2 年年均 44.0",
+        "由 1 个独立种子论文的单层引用图发现",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 88%",
+        "影响力元数据更新于 2026-08-17T03:28:34",
+        "Detected subtopics: bimanual_manipulation",
+        "Personal domain affinity: preferred (+6; matched bimanual manipulation)",
+        "recommendation_utility 81.7 = base 75.7 + affinity +6 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4385430674",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4385430674",
+        "openalex_id": "W4385430674",
+        "base_arxiv_id": null,
+        "doi": "10.15607/rss.2023.xix.016",
+        "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+        "authors": [
+          "Tony Z. Zhao",
+          "Vikas Kumar",
+          "Sergey Levine",
+          "Chelsea Finn"
+        ],
+        "abstract": "ALOHA : A Low-cost Open-source Hardware System for Bimanual Teleoperation.The whole system costs <$20k with off-the-shelf robots and 3D printed components.Left: The user teleoperates by backdriving the leader robots, with the follower robots mirroring the motion.Right: ALOHA is capable of precise, contact-rich, and dynamic tasks.We show examples of both teleoperated and learned skills.Abstract-Fine manipulation tasks, such as threading cable ties or slotting a battery, are notoriously difficult for robots because they require precision, careful coordination of contact forces, and closed-loop visual feedback.Performing these tasks typically requires high-end robots, accurate sensors, or careful calibration, which can be expensive and difficult to set up.Can learning enable low-cost and imprecise hardware to perform these fine manipulation tasks?We present a low-cost system that performs end-to-end imitation learning directly from real demonstrations, collected with a custom teleoperation interface.Imitation learning, however, presents its own challenges, particularly in high-precision domains: errors in the policy can compound over time, and human demonstrations can be non-stationary.To address these challenges, we develop a simple yet novel algorithm, Action Chunking with Transformers (ACT), which learns a generative model over action sequences.ACT allows the robot to learn 6 difficult tasks in the real world, such as opening a translucent condiment cup and slotting a battery with 80-90% success, with only 10 minutes worth of demonstrations.Project website: tonyzhaozh.github.io/aloha",
+        "publication_date": "2023-07-10",
+        "publication_year": 2023,
+        "source_name": null,
+        "source_type": "conference-paper",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10188",
+            "display_name": "Advanced machining processes and optimization",
+            "score": 0.9945999979972839
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9905999898910522
+          },
+          {
+            "id": "https://openalex.org/T11583",
+            "display_name": "Advanced Measurement and Metrology Techniques",
+            "score": 0.9900000095367432
+          }
+        ],
+        "cited_by_count": 535,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 150
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 297
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 86
+          },
+          {
+            "year": 2023,
+            "cited_by_count": 2
+          }
+        ],
+        "fwci": 473.5415,
+        "citation_normalized_percentile": 1.0,
+        "referenced_works": [
+          "W1539716820",
+          "W1564857950",
+          "W1851340573",
+          "W1931877416",
+          "W1959608418",
+          "W208252816",
+          "W2096516049",
+          "W2147168033",
+          "W2158782408",
+          "W2161395589",
+          "W2167224731",
+          "W2188365844",
+          "W2194775991",
+          "W253535135",
+          "W2601322194",
+          "W2735668228",
+          "W2753738274",
+          "W2761060327",
+          "W2774527530",
+          "W2790766491",
+          "W2792984727",
+          "W2883896749",
+          "W2895144567",
+          "W2895558617",
+          "W2896457183",
+          "W2947630374",
+          "W2951262671",
+          "W2952996256",
+          "W2963669336",
+          "W2964157221",
+          "W2964184826",
+          "W2966994213",
+          "W2972997256",
+          "W2976965990",
+          "W2978369754",
+          "W2979924746",
+          "W2991276239",
+          "W3003342008",
+          "W3003807173",
+          "W3030520226",
+          "W3090054427",
+          "W3091133300",
+          "W3092578263",
+          "W3096099141",
+          "W3096609285",
+          "W3098108114",
+          "W3100485226",
+          "W3101273359",
+          "W3102176954",
+          "W3103528582",
+          "W3128000279",
+          "W3160566238",
+          "W3172859695",
+          "W3174282793",
+          "W3187722890",
+          "W3200105264",
+          "W3203511201",
+          "W3204665606",
+          "W3205423339",
+          "W3206267548",
+          "W3206464427",
+          "W3207359859",
+          "W3207427042",
+          "W3207751759",
+          "W3209916982",
+          "W3210071715",
+          "W3210940825",
+          "W3214952050",
+          "W4221161056",
+          "W4221161058",
+          "W4225003209",
+          "W4225894963",
+          "W4226109968",
+          "W4226208177",
+          "W4283215509",
+          "W4283395244",
+          "W4283786747",
+          "W4287643811",
+          "W4289598343",
+          "W4297812239",
+          "W4311559655",
+          "W4313121131",
+          "W4317837885",
+          "W4383066128",
+          "W4383066442",
+          "W4385245566",
+          "W4385430679",
+          "W4386076088"
+        ],
+        "related_works": [
+          "W2001405890",
+          "W2350741829",
+          "W2358668433",
+          "W2376932109",
+          "W2382290278",
+          "W2390279801",
+          "W2478288626",
+          "W2530322880",
+          "W2748952813",
+          "W4391913857"
+        ],
+        "discovery_source": [
+          "knowledge_map_search:dexterous manipulation survey",
+          "seed_graph:citing_works",
+          "topic_search:dexterous manipulation survey"
+        ],
+        "seed_paper_id": [
+          "openalex:W4311559655"
+        ],
+        "discovered_at": "2026-08-04T12:46:06",
+        "last_considered_at": "2026-12-05T21:39:18+08:00",
+        "recommended_at": "2026-12-05T21:39:18+08:00",
+        "recommendation_count": 3,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-08-17T03:28:34",
+        "openalex_url": "https://openalex.org/W4385430674",
+        "landing_page_url": "https://doi.org/10.15607/rss.2023.xix.016",
+        "open_access_url": "https://doi.org/10.15607/rss.2023.xix.016",
+        "pdf_url": "https://doi.org/10.15607/rss.2023.xix.016",
+        "research_fit": 41,
+        "video_potential": 37,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "imitation learning",
+          "action chunking",
+          "bimanual manipulation",
+          "fine manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning",
+              "action chunking"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "bimanual manipulation",
+              "fine manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "manipulation",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "manipulation",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, manipulation, teleoperation"
+          }
+        ],
+        "historical_value_score": 75.7,
+        "historical_score_components": {
+          "research_relevance": 41.0,
+          "recency": 90.0,
+          "normalized_citation": 100.0,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": 60.0,
+          "work_signal": 60.0,
+          "metadata_completeness": 87.5
+        },
+        "historical_score_reasons": [
+          "发表于 2023 年",
+          "同领域同年份引用标准化位于前 0.1%",
+          "阅读时效分 90/100（论文年龄 3 年）",
+          "OpenAlex FWCI 473.54",
+          "近 2 年年均引用 223.5；此前 2 年年均 44.0",
+          "由 1 个独立种子论文的单层引用图发现",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 88%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": null,
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "bimanual_manipulation"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 75.7,
+      "recommendation_utility": 81.7,
+      "days_since_same_subtopic": 10,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W4385430674",
+        "base_id": "openalex:W4385430674",
+        "version": 1,
+        "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+        "authors": [
+          "Tony Z. Zhao",
+          "Vikas Kumar",
+          "Sergey Levine",
+          "Chelsea Finn"
+        ],
+        "published": "2023-07-10T00:00:00Z",
+        "updated": "2023-07-10T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "ALOHA : A Low-cost Open-source Hardware System for Bimanual Teleoperation.The whole system costs <$20k with off-the-shelf robots and 3D printed components.Left: The user teleoperates by backdriving the leader robots, with the follower robots mirroring the motion.Right: ALOHA is capable of precise, contact-rich, and dynamic tasks.We show examples of both teleoperated and learned skills.Abstract-Fine manipulation tasks, such as threading cable ties or slotting a battery, are notoriously difficult for robots because they require precision, careful coordination of contact forces, and closed-loop visual feedback.Performing these tasks typically requires high-end robots, accurate sensors, or careful calibration, which can be expensive and difficult to set up.Can learning enable low-cost and imprecise hardware to perform these fine manipulation tasks?We present a low-cost system that performs end-to-end imitation learning directly from real demonstrations, collected with a custom teleoperation interface.Imitation learning, however, presents its own challenges, particularly in high-precision domains: errors in the policy can compound over time, and human demonstrations can be non-stationary.To address these challenges, we develop a simple yet novel algorithm, Action Chunking with Transformers (ACT), which learns a generative model over action sequences.ACT allows the robot to learn 6 difficult tasks in the real world, such as opening a translucent condiment cup and slotting a battery with 80-90% success, with only 10 minutes worth of demonstrations.Project website: tonyzhaozh.github.io/aloha",
+        "abs_url": "https://doi.org/10.15607/rss.2023.xix.016",
+        "pdf_url": "https://doi.org/10.15607/rss.2023.xix.016",
+        "research_fit": 41,
+        "video_potential": 37,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "imitation learning",
+          "action chunking",
+          "bimanual manipulation",
+          "fine manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning",
+              "action chunking"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "bimanual manipulation",
+              "fine manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "manipulation",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "manipulation",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, manipulation, teleoperation"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
