@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
-  <title>Paper Radar — 2026-12-05</title>
+  <title>Paper Radar — 2026-12-06</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/reader.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="shell header-row">
       <div class="title-block">
         <h1>Paper Radar</h1>
-        <p class="header-updated">2026-12-05 21:39</p>
+        <p class="header-updated">2026-12-06 21:51</p>
       </div>
     </div>
   </header>
@@ -31,38 +31,38 @@
     </div>
 
     <section class="recommendations" aria-label="Today's selected papers">
-      <article class="paper-card" id="openalex:W4385430674" data-paper-id="openalex:W4385430674" data-category="high_impact_historical">
+      <article class="paper-card" id="openalex:W7226019459" data-paper-id="openalex:W7226019459" data-category="journal_recent">
         <div class="card-topline">
-          <span class="category category--high_impact_historical">领域内高影响力</span>
-          <span class="arxiv-id">W4385430674</span>
+          <span class="category category--journal_recent">期刊新论文</span>
+          <span class="arxiv-id">W7226019459</span>
         </div>
-        <h3>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</h3>
-        <p class="authors">Tony Z. Zhao, Vikas Kumar, Sergey Levine, Chelsea Finn</p>
+        <h3>DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP</h3>
+        <p class="authors">Kim Ohn, Kim Youwang, Junuk Cha, Tae-Hyun Oh</p>
         <div class="metadata">
-          <span><b>Published</b> 2023-07-10</span>
-<span><b>Reading focus</b> bimanual_manipulation</span>        </div>
+          <span><b>Published</b> 2026-11-13</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> robot_state_estimation</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>This method paper asks whether low-cost, imprecise hardware can perform fine bimanual manipulation through end-to-end imitation learning from real demonstrations collected with a custom teleoperation interface, avoiding expensive robots, sensors, or careful calibration. The proposed Action Chunking with Transformers (ACT) learns a generative model over action sequences to counter compounding policy errors and non-stationary human demonstrations. The abstract reports learning 6 difficult real-world tasks, including opening a translucent condiment cup and slotting a battery, with 80-90% success from only 10 minutes of demonstrations, on a system costing under $20k with off-the-shelf robots and 3D printed components. While reading, inspect how action chunking and the transformer generative model are implemented and how the reported success rates were measured across the 6 tasks.</p>
+          <p>DRIP addresses monocular robot state estimation (pose and joint angles) in in-the-wild settings where 3D state labels, calibrated rigs, and joint encoders are unavailable, and where prior learning methods depend on synthetic supervision plus sparse 2D cues such as keypoints and masks. The framework couples a feed-forward network with iterative robot-state refinement inside training: the network predicts an initial state, an optimization stage refines it using dense visual cues (structure, geometry, silhouette), and the refined states serve as pseudo-labels for subsequent training, while test-time inference stays single-shot. Across multiple real-world robot datasets the authors report that DRIP outperforms prior sparse self-supervision approaches; inspect how pseudo-label reliability and the refinement loop are controlled.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
-            <span><b>Category</b> 领域内高影响力</span>
-            <span><b>Core topics</b> Robot Learning &amp; Policy Post-Training, Dexterous &amp; Multimodal Manipulation</span>
-<span><b>Subtopics</b> bimanual_manipulation</span><span><b>Utility</b> 81.7 (base 75.7)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>OpenAlex citations</b> 535</span>          </div>
+            <span><b>Category</b> 期刊新论文</span>
+            <span><b>Core topics</b> Robot Learning &amp; Policy Post-Training</span>
+<span><b>Subtopics</b> robot_state_estimation</span><span><b>Utility</b> 40.0 (base 40.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 0</span>          </div>
           <ul>
-<li>机器人语境：robot, robots, manipulation, teleoperation</li><li>research_fit 41 ≥ 18</li><li>核心方向：robot_learning_posttraining, dexterous_multimodal_manipulation</li><li>特定关键词：action chunking, bimanual manipulation, fine manipulation</li><li>historical_value_score 75.7 ≥ 42.0</li><li>发表于 2023 年</li><li>同领域同年份引用标准化位于前 0.1%</li><li>阅读时效分 90/100（论文年龄 3 年）</li><li>OpenAlex FWCI 473.54</li><li>近 2 年年均引用 223.5；此前 2 年年均 44.0</li><li>由 1 个独立种子论文的单层引用图发现</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 88%</li><li>影响力元数据更新于 2026-08-17T03:28:34</li><li>Detected subtopics: bimanual_manipulation</li><li>Personal domain affinity: preferred (+6; matched bimanual manipulation)</li><li>recommendation_utility 81.7 = base 75.7 + affinity +6 + redundancy -0</li>          </ul>
+<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 40 ≥ 35</li><li>Core topics matched: robot_learning_posttraining</li><li>Specific keywords matched: self-improving robot, robot state estimation</li><li>Detected subtopics: robot_state_estimation</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 40.0 = base 40.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>ALOHA : A Low-cost Open-source Hardware System for Bimanual Teleoperation.The whole system costs &lt;$20k with off-the-shelf robots and 3D printed components.Left: The user teleoperates by backdriving the leader robots, with the follower robots mirroring the motion.Right: ALOHA is capable of precise, contact-rich, and dynamic tasks.We show examples of both teleoperated and learned skills.Abstract-Fine manipulation tasks, such as threading cable ties or slotting a battery, are notoriously difficult for robots because they require precision, careful coordination of contact forces, and closed-loop visual feedback.Performing these tasks typically requires high-end robots, accurate sensors, or careful calibration, which can be expensive and difficult to set up.Can learning enable low-cost and imprecise hardware to perform these fine manipulation tasks?We present a low-cost system that performs end-to-end imitation learning directly from real demonstrations, collected with a custom teleoperation interface.Imitation learning, however, presents its own challenges, particularly in high-precision domains: errors in the policy can compound over time, and human demonstrations can be non-stationary.To address these challenges, we develop a simple yet novel algorithm, Action Chunking with Transformers (ACT), which learns a generative model over action sequences.ACT allows the robot to learn 6 difficult tasks in the real world, such as opening a translucent condiment cup and slotting a battery with 80-90% success, with only 10 minutes worth of demonstrations.Project website: tonyzhaozh.github.io/aloha</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>Accurately estimating robot state,i.e., pose and joint angles, from a single image remains challenging for in-the-wild scenarios, where 3D state labels, calibrated sensor rigs, and joint encoders are often unavailable in practice. Prior learning-based methods rely on synthetic supervision and sparse 2D cues from real images,i.e., keypoints and masks, which provide limited constraints for accurate monocular robot state estimation. To mitigate this, we present DRIP, a novel robot-fitting in the loop training framework that learns monocular robot state estimation from real images without 3D state labels. DRIP seamlessly integrates a feed-forward network with iterative robot state refinement in the training pipeline: the network provides an initial robot state prediction, which is then refined through an optimization stage that leverages dense visual cues,i.e., structure, geometry, and silhouette. The refined states are then used as pseudo-labels for subsequent training, forming a self-improving loop that transfers refinement benefits to the feed-forward model while preserving efficient single-shot inference at test time. Across multiple real-world robot datasets, DRIP outperforms prior approaches that rely on sparse self-supervision. We show that robot-fitting in the loop training enables effective real-image adaptation for monocular robot state estimation by generating reliable state-level pseudo-labels for stronger supervision.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W4385430674" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.15607/rss.2023.xix.016" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.15607/rss.2023.xix.016" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W4385430674" data-title="Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7226019459" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3753875" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7226019459" data-title="DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W4385430674" data-title="Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7226019459" data-title="DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>

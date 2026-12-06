@@ -1,0 +1,408 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T21:51:29+08:00",
+  "mode": "incremental",
+  "candidate_count": 3638,
+  "historical_candidate_count": 848,
+  "recommendation_count": 1,
+  "category_counts": {
+    "frontier_recent": 0,
+    "high_impact_historical": 0,
+    "journal_recent": 1,
+    "model_based_recent": 0,
+    "review_knowledge_map": 0,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "openalex:W7226019459",
+      "title": "DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP",
+      "takeaway": "DRIP addresses monocular robot state estimation (pose and joint angles) in in-the-wild settings where 3D state labels, calibrated rigs, and joint encoders are unavailable, and where prior learning methods depend on synthetic supervision plus sparse 2D cues such as keypoints and masks. The framework couples a feed-forward network with iterative robot-state refinement inside training: the network predicts an initial state, an optimization stage refines it using dense visual cues (structure, geometry, silhouette), and the refined states serve as pseudo-labels for subsequent training, while test-time inference stays single-shot. Across multiple real-world robot datasets the authors report that DRIP outperforms prior sparse self-supervision approaches; inspect how pseudo-label reliability and the refinement loop are controlled.",
+      "generated_at": "2026-12-06T13:57:25",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: IEEE Robotics and Automation Letters",
+        "research_fit 40 ≥ 35",
+        "Core topics matched: robot_learning_posttraining",
+        "Specific keywords matched: self-improving robot, robot state estimation",
+        "Detected subtopics: robot_state_estimation",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 40.0 = base 40.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7226019459",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7226019459",
+        "openalex_id": "W7226019459",
+        "base_arxiv_id": null,
+        "doi": "10.1109/lra.2026.3753875",
+        "title": "DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP",
+        "authors": [
+          "Kim Ohn",
+          "Kim Youwang",
+          "Junuk Cha",
+          "Tae-Hyun Oh"
+        ],
+        "abstract": "Accurately estimating robot state,i.e., pose and joint angles, from a single image remains challenging for in-the-wild scenarios, where 3D state labels, calibrated sensor rigs, and joint encoders are often unavailable in practice. Prior learning-based methods rely on synthetic supervision and sparse 2D cues from real images,i.e., keypoints and masks, which provide limited constraints for accurate monocular robot state estimation. To mitigate this, we present DRIP, a novel robot-fitting in the loop training framework that learns monocular robot state estimation from real images without 3D state labels. DRIP seamlessly integrates a feed-forward network with iterative robot state refinement in the training pipeline: the network provides an initial robot state prediction, which is then refined through an optimization stage that leverages dense visual cues,i.e., structure, geometry, and silhouette. The refined states are then used as pseudo-labels for subsequent training, forming a self-improving loop that transfers refinement benefits to the feed-forward model while preserving efficient single-shot inference at test time. Across multiple real-world robot datasets, DRIP outperforms prior approaches that rely on sparse self-supervision. We show that robot-fitting in the loop training enables effective real-image adaptation for monocular robot state estimation by generating reliable state-level pseudo-labels for stronger supervision.",
+        "publication_date": "2026-11-13",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10191",
+            "display_name": "Robotics and Sensor-Based Localization",
+            "score": 0.649399995803833
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.21799999475479126
+          },
+          {
+            "id": "https://openalex.org/T10531",
+            "display_name": "Advanced Vision and Imaging",
+            "score": 0.07649999856948853
+          }
+        ],
+        "cited_by_count": 0,
+        "counts_by_year": [],
+        "fwci": 0.0,
+        "citation_normalized_percentile": 0.0,
+        "referenced_works": [
+          "W1991544872",
+          "W2125188427",
+          "W2164139712",
+          "W2583334744",
+          "W2949924544",
+          "W2963921470",
+          "W2975401428",
+          "W2990505274",
+          "W3107831068",
+          "W3163951850",
+          "W3173409700",
+          "W4205116876",
+          "W4385318467",
+          "W4386071618",
+          "W4386076102",
+          "W4386083139",
+          "W4386967297",
+          "W4387432205",
+          "W4390872170",
+          "W4401414698",
+          "W4401416879",
+          "W4402673422",
+          "W4403580242",
+          "W4403882324",
+          "W4404002702",
+          "W4413144524",
+          "W4413144620",
+          "W4413945481",
+          "W4416653335",
+          "W4416751152",
+          "W7171402072"
+        ],
+        "related_works": [
+          "W3102325455",
+          "W2567170234",
+          "W3084365688",
+          "W828523754",
+          "W3113290473",
+          "W2067528477",
+          "W7204188121",
+          "W7225096330",
+          "W2521191279",
+          "W7014955769"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-30T12:06:02",
+        "last_considered_at": "2026-12-06T21:51:29+08:00",
+        "recommended_at": "2026-12-06T21:51:29+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-11-30T12:06:02",
+        "openalex_url": "https://openalex.org/W7226019459",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3753875",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 40,
+        "video_potential": 37,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "self-improving robot",
+          "robot state estimation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "self-improving robot"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "robot state estimation"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation"
+          }
+        ],
+        "historical_value_score": 45.5,
+        "historical_score_components": {
+          "research_relevance": 40.0,
+          "recency": 100.0,
+          "normalized_citation": 0.0,
+          "fwci": 0.0,
+          "citation_momentum": null,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 100.0%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 0.00",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [
+        "robot_state_estimation"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 40.0,
+      "recommendation_utility": 40.0,
+      "days_since_same_subtopic": 8,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7226019459",
+        "base_id": "openalex:W7226019459",
+        "version": 1,
+        "title": "DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP",
+        "authors": [
+          "Kim Ohn",
+          "Kim Youwang",
+          "Junuk Cha",
+          "Tae-Hyun Oh"
+        ],
+        "published": "2026-11-13T00:00:00Z",
+        "updated": "2026-11-13T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Accurately estimating robot state,i.e., pose and joint angles, from a single image remains challenging for in-the-wild scenarios, where 3D state labels, calibrated sensor rigs, and joint encoders are often unavailable in practice. Prior learning-based methods rely on synthetic supervision and sparse 2D cues from real images,i.e., keypoints and masks, which provide limited constraints for accurate monocular robot state estimation. To mitigate this, we present DRIP, a novel robot-fitting in the loop training framework that learns monocular robot state estimation from real images without 3D state labels. DRIP seamlessly integrates a feed-forward network with iterative robot state refinement in the training pipeline: the network provides an initial robot state prediction, which is then refined through an optimization stage that leverages dense visual cues,i.e., structure, geometry, and silhouette. The refined states are then used as pseudo-labels for subsequent training, forming a self-improving loop that transfers refinement benefits to the feed-forward model while preserving efficient single-shot inference at test time. Across multiple real-world robot datasets, DRIP outperforms prior approaches that rely on sparse self-supervision. We show that robot-fitting in the loop training enables effective real-image adaptation for monocular robot state estimation by generating reliable state-level pseudo-labels for stronger supervision.",
+        "abs_url": "https://doi.org/10.1109/lra.2026.3753875",
+        "pdf_url": "",
+        "research_fit": 40,
+        "video_potential": 37,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "self-improving robot",
+          "robot state estimation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "self-improving robot"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "robot state estimation"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
