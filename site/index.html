@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
-  <title>Paper Radar — 2026-12-06</title>
+  <title>Paper Radar — 2026-12-08</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/reader.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="shell header-row">
       <div class="title-block">
         <h1>Paper Radar</h1>
-        <p class="header-updated">2026-12-06 21:51</p>
+        <p class="header-updated">2026-12-08 00:01</p>
       </div>
     </div>
   </header>
@@ -31,38 +31,192 @@
     </div>
 
     <section class="recommendations" aria-label="Today's selected papers">
-      <article class="paper-card" id="openalex:W7226019459" data-paper-id="openalex:W7226019459" data-category="journal_recent">
+      <article class="paper-card" id="openalex:W7224248833" data-paper-id="openalex:W7224248833" data-category="journal_recent">
         <div class="card-topline">
           <span class="category category--journal_recent">期刊新论文</span>
-          <span class="arxiv-id">W7226019459</span>
+          <span class="arxiv-id">W7224248833</span>
         </div>
-        <h3>DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP</h3>
-        <p class="authors">Kim Ohn, Kim Youwang, Junuk Cha, Tae-Hyun Oh</p>
+        <h3>DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation</h3>
+        <p class="authors">Zhaokun Yue, Junyu Wang, Ling Tong, Bo Zhou, Kun Qian</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-11-13</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> robot_state_estimation</span>        </div>
+          <span><b>Published</b> 2026-10-29</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>DRIP addresses monocular robot state estimation (pose and joint angles) in in-the-wild settings where 3D state labels, calibrated rigs, and joint encoders are unavailable, and where prior learning methods depend on synthetic supervision plus sparse 2D cues such as keypoints and masks. The framework couples a feed-forward network with iterative robot-state refinement inside training: the network predicts an initial state, an optimization stage refines it using dense visual cues (structure, geometry, silhouette), and the refined states serve as pseudo-labels for subsequent training, while test-time inference stays single-shot. Across multiple real-world robot datasets the authors report that DRIP outperforms prior sparse self-supervision approaches; inspect how pseudo-label reliability and the refinement loop are controlled.</p>
+          <p>DT-TacVLA targets contact-rich manipulation, where vision-centric VLA perception struggles to capture contact establishment, in-hand slip, and normal and shear contact interactions. Built on SmolVLA, it fuses tactile image sequences along a slow semantic pathway with semantic-guided gating and a fast reflex pathway that encodes tactile marker displacements into tokens injected into the action expert through a Tactile-Marker Adapter. Across power plug insertion, USB connector insertion, and test tube placement, it reports higher success rates than vision-only VLA baselines and ablation variants. Inspect how the two timescales are synchronized and how tactile tokens modulate action chunks.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 期刊新论文</span>
-            <span><b>Core topics</b> Robot Learning &amp; Policy Post-Training</span>
-<span><b>Subtopics</b> robot_state_estimation</span><span><b>Utility</b> 40.0 (base 40.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Utility</b> 60.0 (base 60.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
 <span><b>OpenAlex citations</b> 0</span>          </div>
           <ul>
-<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 40 ≥ 35</li><li>Core topics matched: robot_learning_posttraining</li><li>Specific keywords matched: self-improving robot, robot state estimation</li><li>Detected subtopics: robot_state_estimation</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 40.0 = base 40.0 + affinity +0 + redundancy -0</li>          </ul>
+<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 60 ≥ 35</li><li>Core topics matched: vla_robot_foundation, dexterous_multimodal_manipulation</li><li>Specific keywords matched: vision-language-action, VLA, action expert, contact-rich manipulation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 60.0 = base 60.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Accurately estimating robot state,i.e., pose and joint angles, from a single image remains challenging for in-the-wild scenarios, where 3D state labels, calibrated sensor rigs, and joint encoders are often unavailable in practice. Prior learning-based methods rely on synthetic supervision and sparse 2D cues from real images,i.e., keypoints and masks, which provide limited constraints for accurate monocular robot state estimation. To mitigate this, we present DRIP, a novel robot-fitting in the loop training framework that learns monocular robot state estimation from real images without 3D state labels. DRIP seamlessly integrates a feed-forward network with iterative robot state refinement in the training pipeline: the network provides an initial robot state prediction, which is then refined through an optimization stage that leverages dense visual cues,i.e., structure, geometry, and silhouette. The refined states are then used as pseudo-labels for subsequent training, forming a self-improving loop that transfers refinement benefits to the feed-forward model while preserving efficient single-shot inference at test time. Across multiple real-world robot datasets, DRIP outperforms prior approaches that rely on sparse self-supervision. We show that robot-fitting in the loop training enables effective real-image adaptation for monocular robot state estimation by generating reliable state-level pseudo-labels for stronger supervision.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>Vision-Language-Action (VLA) models exhibit strong semantic understanding and policy generalization, yet their predominantly vision-centric perception struggles to characterize key contact states such as contact establishment, in-hand slip, and normal and shear contact interactions. This limits their performance in contact-rich manipulation. In this paper, we proposeDT-TacVLA(Dual-Timescale Tactile-Enhanced VLA), a dual-timescale tactile fusion framework built on top of SmolVLA that processes tactile inputs along two complementary slow and fast pathways. Theslow semantic pathwayoperates at a lower update rate and adaptively fuses tactile image sequences with VLM features through a semantic-guided gating mechanism, producing a task-contact context that can be reused across multiple fast reflex updates. Thefast reflex pathwayis updated multiple times within each slow-context window. Under the fixed slow-context conditioning, it encodes the current tactile marker displacements into compact tokens and injects them into the action expert through a Tactile-Marker Adapter, modulating the action chunk with real-time contact feedback. Across three contact-rich real-world manipulation tasks, including power plug insertion, USB connector insertion, and test tube placement, DT-TacVLA consistently achieves higher success rates than vision-only VLA baselines and its ablation variants.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7226019459" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3753875" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7226019459" data-title="DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7224248833" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3748688" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7224248833" data-title="DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7226019459" data-title="DRIP: Self-Improving Robot State Estimation In-the-Wild via Dense Robot-Fitting In the LooP" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7224248833" data-title="DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7161687616" data-paper-id="openalex:W7161687616" data-category="journal_recent">
+        <div class="card-topline">
+          <span class="category category--journal_recent">期刊新论文</span>
+          <span class="arxiv-id">W7161687616</span>
+        </div>
+        <h3>SADP: Subgoal-Aware Diffusion Policy for Long-Horizon Manipulation Learned From Foundation Model Generated Demonstrations</h3>
+        <p class="authors">Site Hu, Takato Horii</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-10-09</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> diffusion_flow_policy</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>SADP addresses long-horizon manipulation in which policies must coordinate intermediate subgoals and decide when to advance, while imitation learning typically lacks subgoal-level supervision. It uses foundation models to generate subgoal-annotated demonstrations, conditions diffusion policy action generation on task-level and subgoal-level natural-language descriptions, and adds an auxiliary head predicting a continuation score for online subgoal switching and stage-level progress monitoring. RLBench simulation and real-world UR5e evaluations report competitive task performance while exposing temporally aligned subgoal-level execution signals. Inspect how generated subgoal annotations are validated and how the continuation score triggers transitions.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 期刊新论文</span>
+            <span><b>Core topics</b> World Models &amp; Embodied Reasoning, Robot Learning &amp; Policy Post-Training</span>
+<span><b>Subtopics</b> diffusion_flow_policy</span><span><b>Utility</b> 46.0 (base 58.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>Recent overlap</b> -12</span><span><b>OpenAlex citations</b> 2</span>          </div>
+          <ul>
+<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 58 ≥ 35</li><li>Core topics matched: world_model_embodied_reasoning, robot_learning_posttraining</li><li>Specific keywords matched: long-horizon manipulation, diffusion policy</li><li>Detected subtopics: diffusion_flow_policy</li><li>Personal domain affinity: neutral (+0)</li><li>Subtopic: diffusion_flow_policy</li><li>Recently recommended: 5 days ago</li><li>Redundancy penalty: -12</li><li>recommendation_utility 46.0 = base 58.0 + affinity +0 + redundancy -12</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Long-horizon robot manipulation requires policies to coordinate multiple intermediate subgoals and determine when to advance between them. However, most imitation learning methods are trained solely on task-level demonstrations, without explicitly modeling the active subgoal or its execution progress. This limitation is further exacerbated by the scarcity of subgoal-level supervision in standard robot learning datasets, which makes explicit subgoal-conditioned control and online transition modeling difficult to learn. To address this issue, this paper proposes Subgoal-Aware Diffusion Policy (SADP), a framework that leverages foundation models to autonomously generate subgoal-annotated demonstrations and trains diffusion policies on these datasets. SADP structures policy execution around explicit natural-language subgoals by conditioning action generation on both task-level and subgoal-level descriptions. A lightweight auxiliary head further predicts a continuation score that drives online subgoal switching and supports stage-level progress monitoring. Experiments in RLBench simulations and real-world evaluations on a UR5e robot demonstrate that SADP maintains competitive task performance while exposing temporally aligned subgoal-level execution signals for progress monitoring. These results show that explicit subgoal progression can be incorporated into a diffusion policy without degrading task-level performance.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7161687616" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2605.16871" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://doi.org/10.1109/lra.2026.3742285" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2605.16871" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7161687616" data-title="SADP: Subgoal-Aware Diffusion Policy for Long-Horizon Manipulation Learned From Foundation Model Generated Demonstrations" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7161687616" data-title="SADP: Subgoal-Aware Diffusion Policy for Long-Horizon Manipulation Learned From Foundation Model Generated Demonstrations" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7137848502" data-paper-id="openalex:W7137848502" data-category="rising_recent">
+        <div class="card-topline">
+          <span class="category category--rising_recent">近期升温</span>
+          <span class="arxiv-id">W7137848502</span>
+        </div>
+        <h3>REFINE-DP: Diffusion Policy Fine-Tuning for Humanoid Loco-Manipulation via Reinforcement Learning</h3>
+        <p class="authors">Zhaoyuan Gu, Yipu Chen, Zimeng Chai, Alfred Cueva, Thong Nguyen, Yifan Wu, Huishu Xue, Minji Kim, Isaac Legene, Fukang Liu, Kyoungmok Kim, Ayan Barula, Yongxin Chen, Ye Zhao</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-08-13</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> loco_manipulation, diffusion_flow_policy, motion_planning</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>REFINE-DP targets humanoid loco-manipulation, where an offline-trained diffusion policy motion planner is decoupled from the loco-manipulation controller, causing poor command tracking and distribution shift, while scaling demonstrations is expensive for high-dimensional humanoids. The hierarchical framework jointly optimizes a DP planner and an RL-based controller, fine-tuning the DP via a PPO-based diffusion policy gradient while updating the controller to track the planner&#39;s evolving command distribution. On door traversal and long-horizon object transport, it reports over 90% simulation success including out-of-distribution cases and real-world execution without privileged state information. Inspect the coupling between planner and controller updates.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 近期升温</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Learning &amp; Policy Post-Training</span>
+<span><b>Subtopics</b> loco_manipulation, diffusion_flow_policy, motion_planning</span><span><b>Utility</b> 89.3 (base 87.5)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+<span><b>Recent overlap</b> -4.2</span><span><b>OpenAlex citations</b> 15</span>            <span><b>Rising score</b> 87.5</span>
+            <span><b>Paper age</b> 116 days</span>
+            <span><b>Citation percentile</b> 0.990</span>
+            <span><b>FWCI</b> 14.27</span>
+            <span><b>Citation velocity</b> 3.94 citations/month</span>
+            <span><b>Observed growth</b> 0.496 citations/day</span>
+          </div>
+          <ul>
+<li>rising_score 87.5 ≥ 55.0</li><li>Robotics context: robot, robotic, robotics, manipulation, humanoid, loco-manipulation</li><li>research_fit 66 ≥ 12</li><li>Source restricted to robotics_core (S4210169774)</li><li>Publication age 116 days</li><li>Paper age 116 days; citation velocity uses a 90-day floor</li><li>Smoothed citation velocity 3.94 citations/month</li><li>Field/year normalized citation percentile 0.990</li><li>OpenAlex FWCI 14.27</li><li>Observed snapshot growth 0.496 citations/day</li><li>Detected subtopics: loco_manipulation, diffusion_flow_policy, motion_planning</li><li>Personal domain affinity: preferred (+6; matched humanoid, loco-manipulation)</li><li>Subtopic: loco_manipulation</li><li>Recently recommended: 5 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = diffusion_flow_policy, motion_planning</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 89.3 = base 87.5 + affinity +6 + redundancy -4.2</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Humanoid loco-manipulation requires coordinated task-space motion planning with stable loco-manipulation command tracking under complex robot-environment dynamics and long-horizon tasks. While diffusion policies (DPs) show promise for learning from demonstrations, deploying them on humanoids poses critical challenges: the motion planner trained offline is decoupled from the loco-manipulation controller, leading to poor command tracking, compounding distribution shift, and task failures. The common approach of scaling demonstration data is prohibitively expensive for high-dimensional humanoid systems. To address this challenge, we present REFINE-DP (REinforcement learning FINE-tuning of Diffusion Policy), a hierarchical framework that jointly optimizes a DP motion planner and an RL-based loco-manipulation controller. The DP is fine-tuned via a PPO-based diffusion policy gradient to improve task success rate, while the controller is simultaneously updated to accurately track the planner&#39;s evolving command distribution, reducing the distributional mismatch that degrades motion quality. We validate REFINE-DP on a humanoid robot performing loco-manipulation tasks, including door traversal and long-horizon object transport. REFINE-DP achieves an over 90% success rate in simulation, even in out-of-distribution cases not seen in the pre-training data, and enables real-world execution without privileged state information.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7137848502" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2603.13707" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2603.13707" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3723742" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2603.13707" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7137848502" data-title="REFINE-DP: Diffusion Policy Fine-Tuning for Humanoid Loco-Manipulation via Reinforcement Learning" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7137848502" data-title="REFINE-DP: Diffusion Policy Fine-Tuning for Humanoid Loco-Manipulation via Reinforcement Learning" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7124135047" data-paper-id="openalex:W7124135047" data-category="review_knowledge_map">
+        <div class="card-topline">
+          <span class="category category--review_knowledge_map">综述 / 知识地图</span>
+          <span class="arxiv-id">W7124135047</span>
+        </div>
+        <h3>VLingNav: Embodied Navigation With Adaptive Reasoning and Visual-Assisted Linguistic Memory</h3>
+        <p class="authors">Shaoan Wang, Yuanfei Luo, Xingyu Chen, Aocheng Luo, Dongyue Li, Chang Liu, Sheng Chen, Yangang Zhang, Fanchen Meng, Junzhi Yu</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-10-26</span>
+<span><b>Source</b> IEEE Transactions on Robotics</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>VLingNav addresses embodied navigation with VLA models that rely on reactive observation-to-action mappings lacking explicit reasoning and persistent memory for long-horizon tasks. It introduces an adaptive chain-of-thought mechanism (AdaCoT) that triggers explicit reasoning only when needed, a visual-assisted linguistic memory module (VLingMem) for cross-modal semantic memory, the Nav-AdaCoT-2.9M dataset with adaptive CoT annotations, and an online expert-guided reinforcement learning stage. It reports state-of-the-art performance across embodied navigation benchmarks and zero-shot transfer to a real robot on unseen tasks. Inspect how AdaCoT decides when to reason and how memory is queried.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 综述 / 知识地图</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Robot Learning &amp; Policy Post-Training</span>
+<span><b>Utility</b> 71.1 (base 71.1)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 19</span>          </div>
+          <ul>
+<li>机器人语境：robot, robotics, manipulation, vision-language-action</li><li>research_fit 29 ≥ 18</li><li>核心方向：vla_robot_foundation, robot_learning_posttraining</li><li>特定关键词：vision-language-action, VLA</li><li>historical_value_score 71.1 ≥ 50.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 0.8%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 17.21</li><li>近年年均 OpenAlex 引用 9.5（无更早窗口可比较）</li><li>标题、类型或主题元数据命中综述/教程/知识地图规则</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-12-07T11:56:57</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0; matched navigation)</li><li>recommendation_utility 71.1 = base 71.1 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Vision-Language-Action (VLA) models have shown promising potential in embodied navigation by unifying perception and planning while inheriting the strong generalization abilities of large Vision-Language Models (VLMs). However, most existing VLA models rely on reactive mappings directly from observations to actions, lacking the explicit reasoning capabilities and persistent memory required for complex, long-horizon navigation tasks. To address these challenges, we propose VLingNav, a VLA model for embodied navigation grounded in linguisticdriven cognition. First, inspired by the dual-process theory of human cognition, we introduce an adaptive chain-of-thought (AdaCoT) mechanism, which dynamically triggers explicit reasoning only when necessary, enabling the agent to fluidly switch between fast, intuitive execution and slow, deliberate planning. Second, to handle long-horizon spatial dependencies, we develop a visual-assisted linguistic memory module (VLingMem) that constructs a persistent, cross-modal semantic memory, enabling the agent to recall past observations to prevent repetitive exploration and infer movement trends for dynamic environments. For training, we construct Nav-AdaCoT-2.9M, the largest embodied navigation dataset with reasoning annotations to date, enriched with adaptive CoT annotations that induce a reasoning paradigm capable of adjusting both when to think and what to think about. Moreover, we incorporate an online expert-guided reinforcement learning stage, enabling the model to surpass pure imitation learning and to acquire more robust, self-explored navigation behaviors. Extensive experiments demonstrate that VLingNav achieves state-of-the-art performance across a wide range of embodied navigation benchmarks. Notably, VLingNav transfers to real-world robot platform in a zero-shot manner, successfully executing practical navigation tasks, including previously unseen and untrained tasks, and demonstrating strong cross-domain and cross-task generalization.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7124135047" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2601.08665" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2601.08665" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/tro.2026.3747248" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2601.08665" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7124135047" data-title="VLingNav: Embodied Navigation With Adaptive Reasoning and Visual-Assisted Linguistic Memory" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7124135047" data-title="VLingNav: Embodied Navigation With Adaptive Reasoning and Visual-Assisted Linguistic Memory" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7208792182" data-paper-id="openalex:W7208792182" data-category="high_impact_historical">
+        <div class="card-topline">
+          <span class="category category--high_impact_historical">领域内高影响力</span>
+          <span class="arxiv-id">W7208792182</span>
+        </div>
+        <h3>Inertia parameter identification for a hydraulic wheel legged bipedal robot: An online incremental approach</h3>
+        <p class="authors">Rui Ma, Li Xu, Haibo Feng, Yili Fu</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-09-05</span>
+<span><b>Source</b> Control Engineering Practice</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This paper concerns inertia parameter identification for a hydraulic wheel-legged bipedal robot and proposes an online incremental approach, but the supplied metadata contains no abstract, so the problem framing, method details, and reported evidence cannot be summarized from the available source. The title indicates an identification method rather than a learning or VLA contribution, and its relevance to the reader&#39;s primary focus is not established by the supplied text. Read the full paper to assess the identification formulation, the incremental estimation scheme, and any experimental validation before relying on its claims.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 领域内高影响力</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Utility</b> 55.0 (base 55.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 0</span>          </div>
+          <ul>
+<li>机器人语境：robot, robots, robotic</li><li>research_fit 30 ≥ 18</li><li>核心方向：humanoid_loco_manipulation</li><li>特定关键词：bipedal robot</li><li>historical_value_score 55.0 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 20.5%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 0.00</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 88%</li><li>影响力元数据更新于 2026-09-14T08:04:13</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 55.0 = base 55.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>NoneOpenAlex metadata did not include an abstract.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7208792182" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1016/j.conengprac.2026.107231" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7208792182" data-title="Inertia parameter identification for a hydraulic wheel legged bipedal robot: An online incremental approach" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7208792182" data-title="Inertia parameter identification for a hydraulic wheel legged bipedal robot: An online incremental approach" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
