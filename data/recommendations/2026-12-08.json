@@ -1,9 +1,9 @@
 {
   "schema_version": 4,
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T00:01:41+08:00",
+  "generated_at": "2026-12-08T23:49:11+08:00",
   "mode": "incremental",
-  "candidate_count": 3492,
+  "candidate_count": 4138,
   "historical_candidate_count": 864,
   "recommendation_count": 5,
   "category_counts": {
@@ -124,36 +124,36 @@
     {
       "canonical_paper_id": "openalex:W7224248833",
       "title": "DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation",
-      "takeaway": "DT-TacVLA targets contact-rich manipulation, where vision-centric VLA perception struggles to capture contact establishment, in-hand slip, and normal and shear contact interactions. Built on SmolVLA, it fuses tactile image sequences along a slow semantic pathway with semantic-guided gating and a fast reflex pathway that encodes tactile marker displacements into tokens injected into the action expert through a Tactile-Marker Adapter. Across power plug insertion, USB connector insertion, and test tube placement, it reports higher success rates than vision-only VLA baselines and ablation variants. Inspect how the two timescales are synchronized and how tactile tokens modulate action chunks.",
-      "generated_at": "2026-12-07T16:09:48",
+      "takeaway": "DT-TacVLA targets contact-rich manipulation, where vision-centric VLA perception is argued to miss contact establishment, in-hand slip, and normal and shear contact interactions. Built on SmolVLA, it adds a dual-timescale tactile fusion framework: a slow semantic pathway that gates tactile image sequences with VLM features into a reusable task-contact context, and a fast reflex pathway that encodes tactile marker displacements into tokens injected into the action expert through a Tactile-Marker Adapter. Across power plug insertion, USB connector insertion, and test tube placement, the authors report higher success rates than vision-only VLA baselines and ablation variants. Inspect how the slow-context window and fast reflex updates are synchronized and how the adapter modulates action chunks.",
+      "generated_at": "2026-12-08T15:56:10",
       "model": "deepseek-chat"
     },
     {
       "canonical_paper_id": "openalex:W7161687616",
       "title": "SADP: Subgoal-Aware Diffusion Policy for Long-Horizon Manipulation Learned From Foundation Model Generated Demonstrations",
-      "takeaway": "SADP addresses long-horizon manipulation in which policies must coordinate intermediate subgoals and decide when to advance, while imitation learning typically lacks subgoal-level supervision. It uses foundation models to generate subgoal-annotated demonstrations, conditions diffusion policy action generation on task-level and subgoal-level natural-language descriptions, and adds an auxiliary head predicting a continuation score for online subgoal switching and stage-level progress monitoring. RLBench simulation and real-world UR5e evaluations report competitive task performance while exposing temporally aligned subgoal-level execution signals. Inspect how generated subgoal annotations are validated and how the continuation score triggers transitions.",
-      "generated_at": "2026-12-07T16:09:48",
+      "takeaway": "SADP addresses long-horizon manipulation in which policies must coordinate intermediate subgoals and decide when to advance, while imitation learning typically lacks subgoal-level supervision. The framework uses foundation models to generate subgoal-annotated demonstrations, trains diffusion policies conditioned on both task-level and natural-language subgoal descriptions, and adds a lightweight auxiliary head predicting a continuation score for online subgoal switching and stage-level progress monitoring. Experiments in RLBench simulations and real-world evaluations on a UR5e robot are reported to maintain competitive task performance while exposing temporally aligned subgoal-level execution signals. Inspect how generated subgoal annotations are validated and how the continuation score triggers transitions.",
+      "generated_at": "2026-12-08T15:56:10",
       "model": "deepseek-chat"
     },
     {
       "canonical_paper_id": "openalex:W7137848502",
       "title": "REFINE-DP: Diffusion Policy Fine-Tuning for Humanoid Loco-Manipulation via Reinforcement Learning",
-      "takeaway": "REFINE-DP targets humanoid loco-manipulation, where an offline-trained diffusion policy motion planner is decoupled from the loco-manipulation controller, causing poor command tracking and distribution shift, while scaling demonstrations is expensive for high-dimensional humanoids. The hierarchical framework jointly optimizes a DP planner and an RL-based controller, fine-tuning the DP via a PPO-based diffusion policy gradient while updating the controller to track the planner's evolving command distribution. On door traversal and long-horizon object transport, it reports over 90% simulation success including out-of-distribution cases and real-world execution without privileged state information. Inspect the coupling between planner and controller updates.",
-      "generated_at": "2026-12-07T16:09:48",
+      "takeaway": "REFINE-DP targets humanoid loco-manipulation, where an offline-trained diffusion policy motion planner is decoupled from the loco-manipulation controller, causing poor command tracking and distribution shift, while scaling demonstrations is costly for high-dimensional humanoids. The hierarchical framework jointly optimizes a DP motion planner, fine-tuned via a PPO-based diffusion policy gradient, and an RL-based controller updated to track the planner's evolving command distribution. The authors report over 90% success in simulation, including out-of-distribution cases, on door traversal and long-horizon object transport, and real-world execution without privileged state information. Inspect how planner and controller updates are interleaved and what the real-world evaluation measures.",
+      "generated_at": "2026-12-08T15:56:10",
       "model": "deepseek-chat"
     },
     {
       "canonical_paper_id": "openalex:W7124135047",
       "title": "VLingNav: Embodied Navigation With Adaptive Reasoning and Visual-Assisted Linguistic Memory",
-      "takeaway": "VLingNav addresses embodied navigation with VLA models that rely on reactive observation-to-action mappings lacking explicit reasoning and persistent memory for long-horizon tasks. It introduces an adaptive chain-of-thought mechanism (AdaCoT) that triggers explicit reasoning only when needed, a visual-assisted linguistic memory module (VLingMem) for cross-modal semantic memory, the Nav-AdaCoT-2.9M dataset with adaptive CoT annotations, and an online expert-guided reinforcement learning stage. It reports state-of-the-art performance across embodied navigation benchmarks and zero-shot transfer to a real robot on unseen tasks. Inspect how AdaCoT decides when to reason and how memory is queried.",
-      "generated_at": "2026-12-07T16:09:48",
+      "takeaway": "VLingNav is a VLA model for embodied navigation that argues reactive observation-to-action mappings lack explicit reasoning and persistent memory for long-horizon tasks. It introduces an adaptive chain-of-thought mechanism (AdaCoT) that triggers explicit reasoning only when needed, a visual-assisted linguistic memory module (VLingMem) for cross-modal semantic memory, the Nav-AdaCoT-2.9M dataset with adaptive CoT annotations, and an online expert-guided reinforcement learning stage. The authors report state-of-the-art performance across embodied navigation benchmarks and zero-shot transfer to a real robot on previously unseen tasks. Inspect the AdaCoT triggering criterion, memory construction, and how the dataset annotations are generated.",
+      "generated_at": "2026-12-08T15:56:10",
       "model": "deepseek-chat"
     },
     {
       "canonical_paper_id": "openalex:W7208792182",
       "title": "Inertia parameter identification for a hydraulic wheel legged bipedal robot: An online incremental approach",
-      "takeaway": "This paper concerns inertia parameter identification for a hydraulic wheel-legged bipedal robot and proposes an online incremental approach, but the supplied metadata contains no abstract, so the problem framing, method details, and reported evidence cannot be summarized from the available source. The title indicates an identification method rather than a learning or VLA contribution, and its relevance to the reader's primary focus is not established by the supplied text. Read the full paper to assess the identification formulation, the incremental estimation scheme, and any experimental validation before relying on its claims.",
-      "generated_at": "2026-12-07T16:09:48",
+      "takeaway": "This paper concerns inertia parameter identification for a hydraulic wheel-legged bipedal robot and proposes an online incremental approach, according to its title and metadata. The supplied abstract is empty, so the specific problem formulation, identification method, experimental setup, and any reported results cannot be summarized here. Read the full text to determine which inertial parameters are identified, what online incremental estimation scheme is used, and what validation is performed on the hydraulic wheel-legged bipedal platform.",
+      "generated_at": "2026-12-08T15:56:10",
       "model": "deepseek-chat"
     }
   ],
