@@ -1,0 +1,1081 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T04:02:14+08:00",
+  "mode": "incremental",
+  "candidate_count": 4014,
+  "historical_candidate_count": 864,
+  "recommendation_count": 3,
+  "category_counts": {
+    "frontier_recent": 0,
+    "high_impact_historical": 1,
+    "journal_recent": 1,
+    "model_based_recent": 0,
+    "review_knowledge_map": 1,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "openalex:W7225106180",
+      "title": "Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections",
+      "takeaway": "CR-DAgger targets two practical difficulties in real-world DAgger for contact-rich manipulation: collecting informative human corrections and updating the policy from them. Its Compliant Intervention Interface uses compliance control so a human can supply gentle delta-action corrections without halting the running policy, and a Compliant Residual Policy learns from those corrections with force feedback and force control. The authors report that minimal correction data raises base-policy success rates by 64% across book flipping, belt assembly, cable routing, and gear insertion, outperforming retraining-from-scratch and finetuning. While reading, inspect how the residual formulation combines force signals with correction targets and how correction volume is counted.",
+      "generated_at": "2026-12-10T20:08:40",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7168283514",
+      "title": "PAKE: Learning Whole-Body Loco-Manipulation With Partial Kinematic Embeddings",
+      "takeaway": "PAKE addresses high-precision whole-body loco-manipulation under high-dimensional action spaces and kinematic redundancy by splitting the problem into partial reference motion generation and low-level imitation control. A Kinematic Normalizing Flow (KNF), trained on a large-scale kinematic dataset, generates diverse partial kinematic references; a high-level controller navigates the KNF latent space while a low-level controller learns dynamically consistent execution. On a quadruped with a six-DoF arm, simulation evaluation on a 4,000-target benchmark reports better tracking accuracy and feasible workspace coverage than the evaluated baselines, and 24 hardware episodes over 8 tasks report end-effector errors of 4.5 cm and 0.14 rad. Inspect how partial references are defined and how the latent-space controller exploits redundancy.",
+      "generated_at": "2026-12-10T20:08:40",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7163171196",
+      "title": "Global-Local Attention Decomposition for Terrain Encoding in Humanoid Perceptive Locomotion",
+      "takeaway": "GLAD addresses perceptive humanoid locomotion on sparse-foothold and constrained terrain, where conventional encoders entangle broad terrain awareness with precise foothold selection. Its coarse-to-fine encoder over a robot-centric elevation map separates a global attention branch, which uses attention pooling to summarize surrounding context, from a local branch that sparsifies features by terrain saliency and applies state-conditioned attention to foothold-relevant geometry. Experiments report reliable locomotion over gaps, stepping stones, and stairs, emergent terrain-responsive behaviors such as following narrow paths and avoiding obstacles under forward-velocity commands alone, and zero-shot sim-to-real deployment on a Unitree G1 with onboard LiDAR. Inspect how the two attention branches are combined and what the saliency sparsification removes.",
+      "generated_at": "2026-12-10T20:08:40",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: The International Journal of Robotics Research",
+        "research_fit 41 ≥ 35",
+        "Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation",
+        "Specific keywords matched: contact-rich manipulation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 41.0 = base 41.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7225106180",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7225106180",
+        "openalex_id": "W7225106180",
+        "base_arxiv_id": null,
+        "doi": "10.1177/02783649261498061",
+        "title": "Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections",
+        "authors": [
+          "Xiaomeng Xu",
+          "Yifan Hou",
+          "Chendong Xin",
+          "Zeyi Liu",
+          "Shuran Song"
+        ],
+        "abstract": "We address key challenges in Dataset Aggregation (DAgger) for real-world contact-rich manipulation: how to collect informative human correction data and how to effectively update policies with this new data. We introduce Compliant Residual DAgger (CR-DAgger), which contains two novel components: (1) a Compliant Intervention Interface that leverages compliance control, allowing humans to provide gentle, accurate delta action corrections without interrupting the ongoing robot policy execution; and (2) a Compliant Residual Policy formulation that learns from human corrections while incorporating force feedback and force control. Our system significantly enhances performance on precise contact-rich manipulation tasks using minimal correction data, improving base policy success rates by 64% on four challenging tasks (book flipping, belt assembly, cable routing, and gear insertion) while outperforming both retraining-from-scratch and finetuning approaches. Through extensive real-world experiments, we provide practical guidance for implementing effective DAgger in real-world robot learning tasks. Result videos are available at: https://compliant-residual-dagger.github.io/.",
+        "publication_date": "2026-11-02",
+        "publication_year": 2026,
+        "source_name": "The International Journal of Robotics Research",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.8798999786376953
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.11959999799728394
+          },
+          {
+            "id": "https://openalex.org/T10868",
+            "display_name": "Soft Robotics and Applications",
+            "score": 9.999999747378752e-05
+          }
+        ],
+        "cited_by_count": 6,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 6
+          }
+        ],
+        "fwci": 6.9272,
+        "citation_normalized_percentile": 0.96855614,
+        "referenced_works": [
+          "W1978023077",
+          "W2105660272",
+          "W2113839990",
+          "W2519091744",
+          "W2560647685",
+          "W2775635818",
+          "W2781726626",
+          "W2895144567",
+          "W2904746163",
+          "W2918308866",
+          "W3000439273",
+          "W3038618902",
+          "W3039439950",
+          "W3110682054",
+          "W3135367836",
+          "W3200105264",
+          "W3202598378",
+          "W4226369981",
+          "W4250391287",
+          "W4303647933",
+          "W4385403811",
+          "W4385430582",
+          "W4386071486",
+          "W4387764390",
+          "W4389164224",
+          "W4392181918",
+          "W4399469378",
+          "W4399695759",
+          "W4400034095",
+          "W4401415761",
+          "W4402353985",
+          "W4402354127",
+          "W4403670026",
+          "W4403888324",
+          "W4405254492",
+          "W4405626335",
+          "W4406072763",
+          "W4407208992",
+          "W4413362511",
+          "W4413917780",
+          "W4413918134",
+          "W4413918695",
+          "W4414050721",
+          "W4414079285",
+          "W4414566217",
+          "W4415192088",
+          "W4415202784",
+          "W4415312716",
+          "W4415339012",
+          "W6910664373",
+          "W6998967213",
+          "W7133195264",
+          "W7133225416"
+        ],
+        "related_works": [
+          "W2292715172",
+          "W4409882904",
+          "W4413926164",
+          "W7133775448",
+          "W7154251735",
+          "W7162509790",
+          "W7213245261",
+          "W7214022453",
+          "W7220991376",
+          "W7221770684"
+        ],
+        "discovery_source": [
+          "journal_search:The International Journal of Robotics Research"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-09T10:08:08",
+        "last_considered_at": "2026-12-11T04:02:14+08:00",
+        "recommended_at": "2026-12-11T04:02:14+08:00",
+        "recommendation_count": 3,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-07T11:56:58",
+        "openalex_url": "https://openalex.org/W7225106180",
+        "landing_page_url": "https://doi.org/10.1177/02783649261498061",
+        "open_access_url": "https://doi.org/10.1177/02783649261498061",
+        "pdf_url": "https://journals.sagepub.com/doi/pdf/10.1177/02783649261498061?download=true",
+        "research_fit": 41,
+        "video_potential": 53,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "robot learning",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "robot learning"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "robot learning"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, robot policy, robot learning"
+          }
+        ],
+        "historical_value_score": 70.6,
+        "historical_score_components": {
+          "research_relevance": 41.0,
+          "recency": 100.0,
+          "normalized_citation": 96.9,
+          "fwci": 100.0,
+          "citation_momentum": 30.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 3.1%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 6.93",
+          "近年年均 OpenAlex 引用 6.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S73484101",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 41.0,
+      "recommendation_utility": 41.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7225106180",
+        "base_id": "openalex:W7225106180",
+        "version": 1,
+        "title": "Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections",
+        "authors": [
+          "Xiaomeng Xu",
+          "Yifan Hou",
+          "Chendong Xin",
+          "Zeyi Liu",
+          "Shuran Song"
+        ],
+        "published": "2026-11-02T00:00:00Z",
+        "updated": "2026-11-02T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "We address key challenges in Dataset Aggregation (DAgger) for real-world contact-rich manipulation: how to collect informative human correction data and how to effectively update policies with this new data. We introduce Compliant Residual DAgger (CR-DAgger), which contains two novel components: (1) a Compliant Intervention Interface that leverages compliance control, allowing humans to provide gentle, accurate delta action corrections without interrupting the ongoing robot policy execution; and (2) a Compliant Residual Policy formulation that learns from human corrections while incorporating force feedback and force control. Our system significantly enhances performance on precise contact-rich manipulation tasks using minimal correction data, improving base policy success rates by 64% on four challenging tasks (book flipping, belt assembly, cable routing, and gear insertion) while outperforming both retraining-from-scratch and finetuning approaches. Through extensive real-world experiments, we provide practical guidance for implementing effective DAgger in real-world robot learning tasks. Result videos are available at: https://compliant-residual-dagger.github.io/.",
+        "abs_url": "https://doi.org/10.1177/02783649261498061",
+        "pdf_url": "https://journals.sagepub.com/doi/pdf/10.1177/02783649261498061?download=true",
+        "research_fit": 41,
+        "video_potential": 53,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "robot learning",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "robot learning"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "robot learning"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, robot policy, robot learning"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "review_knowledge_map",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics, manipulation, loco-manipulation",
+        "research_fit 38 ≥ 18",
+        "核心方向：humanoid_loco_manipulation",
+        "特定关键词：loco-manipulation, whole-body control",
+        "historical_value_score 70.3 ≥ 50.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 5.9%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 4.64",
+        "近年年均 OpenAlex 引用 4.0（无更早窗口可比较）",
+        "标题、类型或主题元数据命中综述/教程/知识地图规则",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-12-07T11:56:59",
+        "Detected subtopics: loco_manipulation, whole_body_control",
+        "Personal domain affinity: preferred (+6; matched loco-manipulation)",
+        "Subtopic: whole_body_control",
+        "Recently recommended: 7 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = loco_manipulation",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 72.1 = base 70.3 + affinity +6 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7168283514",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7168283514",
+        "openalex_id": "W7168283514",
+        "base_arxiv_id": "2607.11041",
+        "doi": "10.1109/lra.2026.3747622",
+        "title": "PAKE: Learning Whole-Body Loco-Manipulation With Partial Kinematic Embeddings",
+        "authors": [
+          "Zhengmao He",
+          "Moonkyu Jung",
+          "Hyeongjun Kim",
+          "Jiseong Lee",
+          "Hui Zhang",
+          "Jemin Hwangbo",
+          "Jie Song"
+        ],
+        "abstract": "Loco-manipulation has recently shown promising capabilities; however, achieving high-precision control, managing the high-dimensional action space induced by many degrees of freedom (DoFs), and fully exploiting the inherent redundancy of whole-body systems remain challenging. In this paper, we propose a novel whole-body control framework that effectively addresses these challenges by decomposing the complex loco-manipulation problem into partial reference motion generation and low-level imitation control. We introduce a new Kinematic Normalizing Flow (KNF) model, trained on a large-scale kinematic dataset, that generates diverse partial kinematic references. A high-level controller is then trained to navigate the KNF's latent space to exploit redundant solutions, while a low-level controller learns dynamically consistent motion execution. We validate our approach on the quadrupedal robot equipped with a six-DoF robotic arm. In simulation, PAKE outperforms the evaluated baselines in tracking accuracy and feasible workspace coverage on the 4,000-target benchmark. For hardware deployment, we evaluate the system over 24 episodes across 8 different mobile loco-manipulation tasks. The system achieves end-effector pose-tracking errors of 4.5 cm and 0.14 rd, while maintaining accurate locomotion tracking with linear and angular velocity errors of 0.1 m/s and 0.01 rd/s, respectively. Our method represents a practical and powerful solution for accurate and generalized whole-body loco-manipulation in high-DoF robotic systems, with promising potential for diverse downstream robotic tasks.",
+        "publication_date": "2026-10-26",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10879",
+            "display_name": "Robotic Locomotion and Control",
+            "score": 0.6942999958992004
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.08389999717473984
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.06539999693632126
+          }
+        ],
+        "cited_by_count": 4,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 4
+          }
+        ],
+        "fwci": 4.6419,
+        "citation_normalized_percentile": 0.94121729,
+        "referenced_works": [
+          "W2571115941",
+          "W2779458783",
+          "W2819579046",
+          "W2909331752",
+          "W2911087563",
+          "W2944561196",
+          "W2970971581",
+          "W2972810470",
+          "W3033105545",
+          "W3093922502",
+          "W3111294788",
+          "W3133921809",
+          "W3193576605",
+          "W3209332701",
+          "W3212320963",
+          "W4214634122",
+          "W4226143977",
+          "W4306893292",
+          "W4310886200",
+          "W4312908419",
+          "W4317987839",
+          "W4378696928",
+          "W4383108204",
+          "W4386721362",
+          "W4387653674",
+          "W4392763392",
+          "W4393213899",
+          "W4400709947",
+          "W4401413688",
+          "W4401414804",
+          "W4401415792",
+          "W4405520767",
+          "W4405786041",
+          "W4408441563",
+          "W4409494054",
+          "W4413925477",
+          "W4415025632",
+          "W7155778596",
+          "W7214111043"
+        ],
+        "related_works": [
+          "W4393213899",
+          "W4408441563",
+          "W4412836816",
+          "W4413925535",
+          "W4415121671",
+          "W4416331661",
+          "W4416582652",
+          "W4416749715",
+          "W7115600136",
+          "W7213499477"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-16T10:03:40",
+        "last_considered_at": "2026-12-11T04:02:14+08:00",
+        "recommended_at": "2026-12-11T04:02:14+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-07T11:56:59",
+        "openalex_url": "https://openalex.org/W7168283514",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3747622",
+        "open_access_url": "https://arxiv.org/abs/2607.11041",
+        "pdf_url": "https://arxiv.org/pdf/2607.11041",
+        "research_fit": 38,
+        "video_potential": 43,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "loco-manipulation",
+          "whole-body control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "loco-manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "whole-body control"
+            ],
+            "location": "abstract",
+            "points": 7.8
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "loco-manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "loco-manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, loco-manipulation"
+          }
+        ],
+        "historical_value_score": 70.3,
+        "historical_score_components": {
+          "research_relevance": 38.0,
+          "recency": 100.0,
+          "normalized_citation": 94.1,
+          "fwci": 100.0,
+          "citation_momentum": 20.0,
+          "seed_provenance": null,
+          "work_signal": 100.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 5.9%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 4.64",
+          "近年年均 OpenAlex 引用 4.0（无更早窗口可比较）",
+          "标题、类型或主题元数据命中综述/教程/知识地图规则",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": true,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [
+        "loco_manipulation",
+        "whole_body_control"
+      ],
+      "document_type": "benchmark",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 70.3,
+      "recommendation_utility": 72.1,
+      "days_since_same_subtopic": 3,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2607.11041",
+        "base_id": "2607.11041",
+        "version": 1,
+        "title": "PAKE: Learning Whole-Body Loco-Manipulation With Partial Kinematic Embeddings",
+        "authors": [
+          "Zhengmao He",
+          "Moonkyu Jung",
+          "Hyeongjun Kim",
+          "Jiseong Lee",
+          "Hui Zhang",
+          "Jemin Hwangbo",
+          "Jie Song"
+        ],
+        "published": "2026-10-26T00:00:00Z",
+        "updated": "2026-10-26T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Loco-manipulation has recently shown promising capabilities; however, achieving high-precision control, managing the high-dimensional action space induced by many degrees of freedom (DoFs), and fully exploiting the inherent redundancy of whole-body systems remain challenging. In this paper, we propose a novel whole-body control framework that effectively addresses these challenges by decomposing the complex loco-manipulation problem into partial reference motion generation and low-level imitation control. We introduce a new Kinematic Normalizing Flow (KNF) model, trained on a large-scale kinematic dataset, that generates diverse partial kinematic references. A high-level controller is then trained to navigate the KNF's latent space to exploit redundant solutions, while a low-level controller learns dynamically consistent motion execution. We validate our approach on the quadrupedal robot equipped with a six-DoF robotic arm. In simulation, PAKE outperforms the evaluated baselines in tracking accuracy and feasible workspace coverage on the 4,000-target benchmark. For hardware deployment, we evaluate the system over 24 episodes across 8 different mobile loco-manipulation tasks. The system achieves end-effector pose-tracking errors of 4.5 cm and 0.14 rd, while maintaining accurate locomotion tracking with linear and angular velocity errors of 0.1 m/s and 0.01 rd/s, respectively. Our method represents a practical and powerful solution for accurate and generalized whole-body loco-manipulation in high-DoF robotic systems, with promising potential for diverse downstream robotic tasks.",
+        "abs_url": "https://arxiv.org/abs/2607.11041",
+        "pdf_url": "https://arxiv.org/pdf/2607.11041",
+        "research_fit": 38,
+        "video_potential": 43,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "loco-manipulation",
+          "whole-body control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "loco-manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "whole-body control"
+            ],
+            "location": "abstract",
+            "points": 7.8
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "loco-manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "loco-manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, loco-manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics, humanoid, sim-to-real",
+        "research_fit 27 ≥ 18",
+        "核心方向：humanoid_loco_manipulation, robot_data_scaling_sim2real",
+        "特定关键词：humanoid robot, humanoid locomotion",
+        "historical_value_score 66.2 ≥ 42.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 3.7%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 5.74",
+        "近年年均 OpenAlex 引用 6.0（无更早窗口可比较）",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-12-07T11:57:00",
+        "Detected subtopics: sim_to_real",
+        "Personal domain affinity: preferred (+6; matched humanoid)",
+        "recommendation_utility 72.2 = base 66.2 + affinity +6 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7163171196",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7163171196",
+        "openalex_id": "W7163171196",
+        "base_arxiv_id": "2606.00637",
+        "doi": "10.1109/lra.2026.3743710",
+        "title": "Global-Local Attention Decomposition for Terrain Encoding in Humanoid Perceptive Locomotion",
+        "authors": [
+          "S. Fu",
+          "Yang Zhang",
+          "Zhanxiang Cao",
+          "Liyun Yan",
+          "Yizhi Chen",
+          "Yunpeng Yin",
+          "Yue Gao"
+        ],
+        "abstract": "Although reinforcement learning has significantly advanced humanoid locomotion, perceptive policies still struggle on sparse-foothold terrain and in constrained environments. Success in these scenarios requires both broad terrain awareness and precise foothold selection, two perceptual roles that conventional encoders often entangle. To address this challenge, we propose Global-Local Attention Decomposition (GLAD) for terrain encoding in humanoid locomotion. Realized by a coarse-to-fine encoder over a robot-centric elevation map, GLAD explicitly separates these objectives: a global attention branch uses attention pooling to summarize the surrounding terrain context, while a local attention branch sparsifies the local features by terrain saliency and applies state-conditioned attention to encode precise foothold-relevant geometry. This explicit attention decomposition prevents the dilution of fine-grained spatial cues while reducing training overhead. Experiments demonstrate that GLAD enables reliable locomotion over challenging gaps, stepping stones, and stairs. Furthermore, the learned policy exhibits emergent terrain-responsive behaviors, autonomously following narrow paths and avoiding obstacles under forward-velocity commands alone, without explicit navigation planners. In real-world deployment on a Unitree G1 humanoid robot using onboard LiDAR, the proposed method achieves robust zero-shot sim-to-real transfer across diverse sparse-foothold and obstacle-rich domains.",
+        "publication_date": "2026-10-14",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.6704000234603882
+          },
+          {
+            "id": "https://openalex.org/T10879",
+            "display_name": "Robotic Locomotion and Control",
+            "score": 0.32249999046325684
+          },
+          {
+            "id": "https://openalex.org/T10191",
+            "display_name": "Robotics and Sensor-Based Localization",
+            "score": 0.0024999999441206455
+          }
+        ],
+        "cited_by_count": 6,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 6
+          }
+        ],
+        "fwci": 5.7381,
+        "citation_normalized_percentile": 0.96348521,
+        "referenced_works": [
+          "W2736601468",
+          "W3133648073",
+          "W3178099496",
+          "W3200962355",
+          "W4283734789",
+          "W4312749288",
+          "W4378696928",
+          "W4389094688",
+          "W4391305509",
+          "W4394872716",
+          "W4399435899",
+          "W4401416668",
+          "W4402449733",
+          "W4403395430",
+          "W4403786572",
+          "W4403884762",
+          "W4405787394",
+          "W4413756046",
+          "W4413918531",
+          "W4414079195",
+          "W4415318125",
+          "W4415524316",
+          "W4416749978",
+          "W6910887707",
+          "W7115921319",
+          "W7123806515",
+          "W7124161779",
+          "W7127706667",
+          "W7128695283"
+        ],
+        "related_works": [
+          "W4413756046",
+          "W4415318125",
+          "W7124161779",
+          "W7128695283",
+          "W7163677738",
+          "W7204154838",
+          "W7204527642",
+          "W7211956900",
+          "W7221759364",
+          "W7223211474"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-10-26T08:01:51",
+        "last_considered_at": "2026-12-11T04:02:14+08:00",
+        "recommended_at": "2026-12-11T04:02:14+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-07T11:57:00",
+        "openalex_url": "https://openalex.org/W7163171196",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3743710",
+        "open_access_url": "https://arxiv.org/abs/2606.00637",
+        "pdf_url": "https://arxiv.org/pdf/2606.00637",
+        "research_fit": 27,
+        "video_potential": 54,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "humanoid robot",
+          "humanoid locomotion",
+          "sim-to-real"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "humanoid robot",
+              "humanoid locomotion"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "sim-to-real"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "humanoid",
+              "sim-to-real"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "humanoid",
+              "sim-to-real"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, humanoid, sim-to-real"
+          }
+        ],
+        "historical_value_score": 66.2,
+        "historical_score_components": {
+          "research_relevance": 27.0,
+          "recency": 100.0,
+          "normalized_citation": 96.3,
+          "fwci": 100.0,
+          "citation_momentum": 30.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 3.7%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 5.74",
+          "近年年均 OpenAlex 引用 6.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "humanoid_loco_manipulation",
+        "robot_data_scaling_sim2real"
+      ],
+      "subtopics": [
+        "sim_to_real"
+      ],
+      "document_type": "benchmark",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 66.2,
+      "recommendation_utility": 72.2,
+      "days_since_same_subtopic": 8,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2606.00637",
+        "base_id": "2606.00637",
+        "version": 1,
+        "title": "Global-Local Attention Decomposition for Terrain Encoding in Humanoid Perceptive Locomotion",
+        "authors": [
+          "S. Fu",
+          "Yang Zhang",
+          "Zhanxiang Cao",
+          "Liyun Yan",
+          "Yizhi Chen",
+          "Yunpeng Yin",
+          "Yue Gao"
+        ],
+        "published": "2026-10-14T00:00:00Z",
+        "updated": "2026-10-14T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Although reinforcement learning has significantly advanced humanoid locomotion, perceptive policies still struggle on sparse-foothold terrain and in constrained environments. Success in these scenarios requires both broad terrain awareness and precise foothold selection, two perceptual roles that conventional encoders often entangle. To address this challenge, we propose Global-Local Attention Decomposition (GLAD) for terrain encoding in humanoid locomotion. Realized by a coarse-to-fine encoder over a robot-centric elevation map, GLAD explicitly separates these objectives: a global attention branch uses attention pooling to summarize the surrounding terrain context, while a local attention branch sparsifies the local features by terrain saliency and applies state-conditioned attention to encode precise foothold-relevant geometry. This explicit attention decomposition prevents the dilution of fine-grained spatial cues while reducing training overhead. Experiments demonstrate that GLAD enables reliable locomotion over challenging gaps, stepping stones, and stairs. Furthermore, the learned policy exhibits emergent terrain-responsive behaviors, autonomously following narrow paths and avoiding obstacles under forward-velocity commands alone, without explicit navigation planners. In real-world deployment on a Unitree G1 humanoid robot using onboard LiDAR, the proposed method achieves robust zero-shot sim-to-real transfer across diverse sparse-foothold and obstacle-rich domains.",
+        "abs_url": "https://arxiv.org/abs/2606.00637",
+        "pdf_url": "https://arxiv.org/pdf/2606.00637",
+        "research_fit": 27,
+        "video_potential": 54,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "humanoid robot",
+          "humanoid locomotion",
+          "sim-to-real"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "humanoid robot",
+              "humanoid locomotion"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "sim-to-real"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "humanoid",
+              "sim-to-real"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "humanoid",
+              "sim-to-real"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, humanoid, sim-to-real"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}

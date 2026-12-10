@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
-  <title>Paper Radar — 2026-12-10</title>
+  <title>Paper Radar — 2026-12-11</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/reader.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="shell header-row">
       <div class="title-block">
         <h1>Paper Radar</h1>
-        <p class="header-updated">2026-12-10 02:25</p>
+        <p class="header-updated">2026-12-11 04:02</p>
       </div>
     </div>
   </header>
@@ -31,196 +31,112 @@
     </div>
 
     <section class="recommendations" aria-label="Today's selected papers">
-      <article class="paper-card" id="arxiv:2612.13613" data-paper-id="arxiv:2612.13613" data-category="frontier_recent">
-        <div class="card-topline">
-          <span class="category category--frontier_recent">前沿新论文</span>
-          <span class="arxiv-id">2612.13613v1</span>
-        </div>
-        <h3>VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms</h3>
-        <p class="authors">Chen Wu, Amirhossein Nourian, Yubai Wei, Hashem Haghbayan</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-12-09 02:04 Asia/Shanghai</span>
-          <span><b>Categories</b> cs.RO</span>
-        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>VLA-HIL addresses the gap between inference-efficiency benchmarking and closed-loop task behavior when VLA policies run on embedded hardware, coupling physical embedded computing with physics-based simulation in a Hardware-in-the-Loop framework that jointly measures inference latency, energy consumption, task success, motion smoothness, and collisions. The implementation uses NVIDIA Isaac Sim and evaluates SmolVLA on grasping and pushing with an NVIDIA Jetson Orin NX, varying CPU-GPU frequency configurations against a high-performance hardware baseline. The abstract reports no numerical outcomes, claiming instead that joint evaluation of computational efficiency, hardware constraints, and task outcomes matters for embedded VLA deployment. Inspect how frequency configurations are tied to measured task-level effects rather than latency alone.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 前沿新论文</span>
-            <span><b>Core topics</b> VLA &amp; Robot Foundation Models</span>
-<span><b>Utility</b> 52.0 (base 52.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-          </div>
-          <ul>
-<li>research_fit 52 ≥ 40</li><li>Core topics matched: vla_robot_foundation</li><li>Specific keywords matched: VLA, vision-language-action</li><li>Diversity topic: vla_robot_foundation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 52.0 = base 52.0 + affinity +0 + redundancy -0</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Vision-Language-Action (VLA) models provide a unified interface for translating visual observations and natural-language instructions into robot manipulation. However, deploying VLA models on resource-constrained embedded platforms introduces computational and timing constraints that can affect closed-loop task performance. Evaluating inference efficiency alone is therefore insufficient to characterize their behavior during robotic execution. We propose VLA-HIL, a closed-loop Hardware-in-the-Loop (HIL) framework that integrates physical embedded computing hardware with physics-based robotic simulation. The framework enables joint evaluation of inference latency, energy consumption, task success, motion smoothness, and collision occurrence under realistic hardware constraints. We implement VLA-HIL using NVIDIA Isaac Sim and evaluate SmolVLA on grasping and pushing tasks with an NVIDIA Jetson Orin NX, including different CPU-GPU frequency configurations and a high-performance hardware baseline. Experimental results demonstrate the importance of jointly evaluating computational efficiency, hardware constraints, and robotic task outcomes when deploying VLA policies on embedded platforms. The source code is available at https://anonymous.4open.science/r/VLA_HIL-4886/</p></details>
-        <div class="actions">
-          <a href="https://arxiv.org/abs/2612.13613v1" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://arxiv.org/pdf/2612.13613v1" target="_blank" rel="noopener noreferrer">PDF</a>
-          <a href="https://arxiv.org/bibtex/2612.13613" target="_blank" rel="noopener noreferrer">BibTeX</a>
-        </div>
-        <button type="button" class="save-button" data-paper-id="arxiv:2612.13613" data-title="VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.13613" data-title="VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="openalex:W7223363944" data-paper-id="openalex:W7223363944" data-category="journal_recent">
+      <article class="paper-card" id="openalex:W7225106180" data-paper-id="openalex:W7225106180" data-category="journal_recent">
         <div class="card-topline">
           <span class="category category--journal_recent">期刊新论文</span>
-          <span class="arxiv-id">W7223363944</span>
+          <span class="arxiv-id">W7225106180</span>
         </div>
-        <h3>Hemispheric Diffusion: A Compositional Generative Policy for Coordinated Bimanual Manipulation</h3>
-        <p class="authors">Yechen Fan, Jinhua Ye, Xianyou Ji, Chenyang Song, Haibin Wu, Gengfeng Zheng, Jiafu Wan</p>
+        <h3>Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections</h3>
+        <p class="authors">Xiaomeng Xu, Yifan Hou, Chendong Xin, Zeyi Liu, Shuran Song</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-10-23</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> diffusion_flow_policy, bimanual_manipulation</span>        </div>
+          <span><b>Published</b> 2026-11-02</span>
+<span><b>Source</b> The International Journal of Robotics Research</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>HemiDiff targets bimanual imitation policies whose fixed early-fusion structures can amplify modality conflicts under asymmetric observations or local perception degradation. The compositional diffusion policy decomposes multimodal conditioning into independent modality experts, recomposes denoising predictions through an asymmetric perception router assigning arm-specific modality weights at inference, and adds a coordination energy expert that steers denoising toward demonstration-consistent relative motion. On RLBench2 and a real bimanual robot, the authors report a 76% average real-world success rate, 19 percentage points above the strongest baseline, with robustness to occlusion, sensor degradation, and viewpoint perturbations. Inspect how the router weights are assigned at inference and how the coordination energy term is specified.</p>
+          <p>CR-DAgger targets two practical difficulties in real-world DAgger for contact-rich manipulation: collecting informative human corrections and updating the policy from them. Its Compliant Intervention Interface uses compliance control so a human can supply gentle delta-action corrections without halting the running policy, and a Compliant Residual Policy learns from those corrections with force feedback and force control. The authors report that minimal correction data raises base-policy success rates by 64% across book flipping, belt assembly, cable routing, and gear insertion, outperforming retraining-from-scratch and finetuning. While reading, inspect how the residual formulation combines force signals with correction targets and how correction volume is counted.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 期刊新论文</span>
             <span><b>Core topics</b> Robot Learning &amp; Policy Post-Training, Dexterous &amp; Multimodal Manipulation</span>
-<span><b>Subtopics</b> diffusion_flow_policy, bimanual_manipulation</span><span><b>Utility</b> 42.8 (base 41.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>Recent overlap</b> -4.2</span><span><b>OpenAlex citations</b> 1</span>          </div>
+<span><b>Utility</b> 41.0 (base 41.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 6</span>          </div>
           <ul>
-<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 41 ≥ 35</li><li>Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation</li><li>Specific keywords matched: diffusion policy, bimanual manipulation</li><li>Detected subtopics: diffusion_flow_policy, bimanual_manipulation</li><li>Personal domain affinity: preferred (+6; matched bimanual manipulation)</li><li>Subtopic: bimanual_manipulation</li><li>Recently recommended: 5 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = diffusion_flow_policy</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 42.8 = base 41.0 + affinity +6 + redundancy -4.2</li>          </ul>
+<li>期刊新论文: The International Journal of Robotics Research</li><li>research_fit 41 ≥ 35</li><li>Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation</li><li>Specific keywords matched: contact-rich manipulation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 41.0 = base 41.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Bimanual manipulation requires both adaptive multimodal perception and physically consistent inter-arm coordination. Yet existing imitation policies typically couple all sensory inputs through fixed early-fusion structures, which can amplify modality conflicts and fail under asymmetric observations or local perception degradation. We introduce Hemispheric Diffusion (HemiDiff), a compositional diffusion policy for coordinated bimanual manipulation. HemiDiff decomposes multimodal conditioning into independent modality experts and recomposes their denoising predictions through an asymmetric perception router that assigns arm-specific modality weights at inference time. A coordination energy expert further guides the denoising process toward demonstration-consistent relative motion, preserving inter-arm coordination under decoupled perception. Experiments on RLBench2 and a real bimanual robot demonstrate that HemiDiff achieves a 76% average success rate on real-world tasks, outperforming the strongest baseline by 19 percentage points while remaining robust to occlusion, sensor degradation, and viewpoint perturbations.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>We address key challenges in Dataset Aggregation (DAgger) for real-world contact-rich manipulation: how to collect informative human correction data and how to effectively update policies with this new data. We introduce Compliant Residual DAgger (CR-DAgger), which contains two novel components: (1) a Compliant Intervention Interface that leverages compliance control, allowing humans to provide gentle, accurate delta action corrections without interrupting the ongoing robot policy execution; and (2) a Compliant Residual Policy formulation that learns from human corrections while incorporating force feedback and force control. Our system significantly enhances performance on precise contact-rich manipulation tasks using minimal correction data, improving base policy success rates by 64% on four challenging tasks (book flipping, belt assembly, cable routing, and gear insertion) while outperforming both retraining-from-scratch and finetuning approaches. Through extensive real-world experiments, we provide practical guidance for implementing effective DAgger in real-world robot learning tasks. Result videos are available at: https://compliant-residual-dagger.github.io/.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7223363944" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3746919" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7223363944" data-title="Hemispheric Diffusion: A Compositional Generative Policy for Coordinated Bimanual Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7225106180" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://journals.sagepub.com/doi/pdf/10.1177/02783649261498061?download=true" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1177/02783649261498061" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7225106180" data-title="Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7223363944" data-title="Hemispheric Diffusion: A Compositional Generative Policy for Coordinated Bimanual Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7225106180" data-title="Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
         <span class="dismiss-hint" role="status"></span>
       </article>
-      <article class="paper-card" id="openalex:W7126012586" data-paper-id="openalex:W7126012586" data-category="rising_recent">
-        <div class="card-topline">
-          <span class="category category--rising_recent">近期升温</span>
-          <span class="arxiv-id">W7126012586</span>
-        </div>
-        <h3>Tactile–Force Alignment in Vision–Language–Action Models for Force-Aware Manipulation</h3>
-        <p class="authors">Yuzhe Huang, Pei Lin, Wanlin Li, Daohan Li, Jiajun Li, Jiaming Jiang, Chenxi Xiao, Ziyuan Jiao</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-01-01</span>
-<span><b>Source</b> IEEE Transactions on Robotics</span><span><b>Reading focus</b> tactile_manipulation</span>        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>TaF-VLA argues that treating tactile input as auxiliary visual tokens overlooks the link between surface deformation and interaction dynamics, proposing tactile-force alignment instead of tactile-vision alignment for contact-rich VLA manipulation. The framework grounds tactile representations in physical force and pressure supervision via a tactile-force adapter that aligns temporal tactile embeddings with discretized force and pressure codes, pretrained on TaF-Dataset, described as over ten million synchronized tactile observations, six-axis force/torque measurements, and force maps collected with an automated acquisition device, then integrated into a VLA backbone. Real-world contact-rich experiments show statistically significant improvements over vision-only and tactile-vision-aligned baselines. Inspect how force codes are discretized and how the adapter conditions action generation.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 近期升温</span>
-            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, World Models &amp; Embodied Reasoning, Dexterous &amp; Multimodal Manipulation</span>
-<span><b>Subtopics</b> tactile_manipulation</span><span><b>Utility</b> 86.9 (base 86.9)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 45</span>            <span><b>Rising score</b> 86.9</span>
-            <span><b>Paper age</b> 340 days</span>
-            <span><b>Citation percentile</b> 0.999</span>
-            <span><b>FWCI</b> 52.22</span>
-            <span><b>Citation velocity</b> 4.03 citations/month</span>
-            <span><b>Observed growth</b> 0.571 citations/day</span>
-          </div>
-          <ul>
-<li>rising_score 86.9 ≥ 55.0</li><li>Robotics context: robot, robotic, robotics, manipulation, vision-language-action, teleoperation</li><li>research_fit 59 ≥ 12</li><li>Source restricted to robotics_core (S144620930)</li><li>Publication age 340 days</li><li>Paper age 340 days; citation velocity uses a 90-day floor</li><li>Smoothed citation velocity 4.03 citations/month</li><li>Field/year normalized citation percentile 0.999</li><li>OpenAlex FWCI 52.22</li><li>Observed snapshot growth 0.571 citations/day</li><li>Detected subtopics: tactile_manipulation</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 86.9 = base 86.9 + affinity +0 + redundancy -0</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Vision–language–action (VLA) models have recently emerged as powerful generalists for robotic manipulation. However, their reliance on visual modalities limits physical reasoning and precise force regulation in contact-rich tasks. Existing attempts to incorporate vision-based tactile sensing into VLA models typically treat tactile inputs as auxiliary visual tokens, thereby overlooking the underlying correlation between surface deformation and interaction dynamics. To bridge this gap, we propose a shift from tactile–vision alignment to tactile–force alignment. We introduce TaF-VLA, a force-aware VLA framework that integrates tactile representations grounded by physical force and pressure supervision into action generation. To support this, we develop an automated tactile–force acquisition device and construct the TaF-Dataset, containing over ten million synchronized tactile observations, six-axis force/torque measurements, and force maps. To achieve tactile–force alignment, we introduce the tactile–force adapter, which learns force-grounded tactile representations by aligning temporal tactile embeddings with discretized force and pressure codes. This mechanism ensures that the learned representations capture history-dependent, noise-insensitive physical dynamics rather than merely static visual textures. Finally, we integrate the pretrained adapter into a VLA backbone to condition action generation on force-grounded tactile feedback. Real-world experiments across contact-rich manipulation tasks show statistically significant improvements over vision-only and tactile-vision-aligned baselines. These results demonstrate that explicit tactile–force alignment provides effective physical grounding for VLA policies, enabling more robust force-aware manipulation.</p></details>
-        <div class="actions">
-<a href="https://openalex.org/W7126012586" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2601.20321" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2601.20321" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/tro.2026.3744515" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2601.20321" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7126012586" data-title="Tactile–Force Alignment in Vision–Language–Action Models for Force-Aware Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7126012586" data-title="Tactile–Force Alignment in Vision–Language–Action Models for Force-Aware Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="openalex:W7116283786" data-paper-id="openalex:W7116283786" data-category="review_knowledge_map">
+      <article class="paper-card" id="openalex:W7168283514" data-paper-id="openalex:W7168283514" data-category="review_knowledge_map">
         <div class="card-topline">
           <span class="category category--review_knowledge_map">综述 / 知识地图</span>
-          <span class="arxiv-id">W7116283786</span>
+          <span class="arxiv-id">W7168283514</span>
         </div>
-        <h3>Dexterous Manipulation Through Imitation Learning: A Survey</h3>
-        <p class="authors">Shan An, Ziyu Meng, Chao Tang, Yuning Zhou, Tengyu Liu, Fangqiang Ding, Shufang Zhang, Yao Mu, R. Song, Wei Zhang, Zeng Hou, H Zhang</p>
+        <h3>PAKE: Learning Whole-Body Loco-Manipulation With Partial Kinematic Embeddings</h3>
+        <p class="authors">Zhengmao He, Moonkyu Jung, Hyeongjun Kim, Jiseong Lee, Hui Zhang, Jemin Hwangbo, Jie Song</p>
         <div class="metadata">
-          <span><b>Published</b> 2025-12-19</span>
-<span><b>Source</b> IEEE Transactions on Automation Science and Engineering</span><span><b>Reading focus</b> dexterous_manipulation</span>        </div>
+          <span><b>Published</b> 2026-10-26</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> loco_manipulation, whole_body_control</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>This survey scopes imitation-learning-based dexterous manipulation for multi-fingered hands, framing it against model-based approaches that struggle with high-dimensional contact dynamics and model-free reinforcement learning that needs extensive interaction data and reward design. It organizes recent advances in learning dexterous skills from expert demonstrations and discusses key challenges alongside potential research directions, aiming to serve as an introduction for researchers and practitioners. The abstract does not specify the taxonomy dimensions, the number of works covered, or benchmark comparisons, so read it as a knowledge map of the IL-for-dexterity literature rather than as an empirical comparison. Check which demonstration sources and hand embodiments the coverage spans.</p>
+          <p>PAKE addresses high-precision whole-body loco-manipulation under high-dimensional action spaces and kinematic redundancy by splitting the problem into partial reference motion generation and low-level imitation control. A Kinematic Normalizing Flow (KNF), trained on a large-scale kinematic dataset, generates diverse partial kinematic references; a high-level controller navigates the KNF latent space while a low-level controller learns dynamically consistent execution. On a quadruped with a six-DoF arm, simulation evaluation on a 4,000-target benchmark reports better tracking accuracy and feasible workspace coverage than the evaluated baselines, and 24 hardware episodes over 8 tasks report end-effector errors of 4.5 cm and 0.14 rad. Inspect how partial references are defined and how the latent-space controller exploits redundancy.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 综述 / 知识地图</span>
-            <span><b>Core topics</b> Robot Learning &amp; Policy Post-Training, Dexterous &amp; Multimodal Manipulation</span>
-<span><b>Subtopics</b> dexterous_manipulation</span><span><b>Utility</b> 71.2 (base 77.2)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>Recent overlap</b> -12</span><span><b>OpenAlex citations</b> 7</span>          </div>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Subtopics</b> loco_manipulation, whole_body_control</span><span><b>Utility</b> 72.1 (base 70.3)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+<span><b>Recent overlap</b> -4.2</span><span><b>OpenAlex citations</b> 4</span>          </div>
           <ul>
-<li>机器人语境：robot, robots, robotic, robotics, manipulation, dexterous manipulation</li><li>research_fit 56 ≥ 18</li><li>核心方向：robot_learning_posttraining, dexterous_multimodal_manipulation</li><li>特定关键词：dexterous manipulation</li><li>historical_value_score 77.2 ≥ 50.0</li><li>发表于 2025 年</li><li>同领域同年份引用标准化位于前 7.4%</li><li>阅读时效分 100/100（论文年龄 1 年）</li><li>OpenAlex FWCI 3.13</li><li>近年年均 OpenAlex 引用 7.0（无更早窗口可比较）</li><li>标题、类型或主题元数据命中综述/教程/知识地图规则</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-08-24T03:32:02</li><li>Detected subtopics: dexterous_manipulation</li><li>Personal domain affinity: preferred (+6; matched dexterous manipulation)</li><li>Subtopic: dexterous_manipulation</li><li>Recently recommended: 6 days ago</li><li>Redundancy penalty: -12</li><li>recommendation_utility 71.2 = base 77.2 + affinity +6 + redundancy -12</li>          </ul>
+<li>机器人语境：robot, robotic, robotics, manipulation, loco-manipulation</li><li>research_fit 38 ≥ 18</li><li>核心方向：humanoid_loco_manipulation</li><li>特定关键词：loco-manipulation, whole-body control</li><li>historical_value_score 70.3 ≥ 50.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 5.9%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 4.64</li><li>近年年均 OpenAlex 引用 4.0（无更早窗口可比较）</li><li>标题、类型或主题元数据命中综述/教程/知识地图规则</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-12-07T11:56:59</li><li>Detected subtopics: loco_manipulation, whole_body_control</li><li>Personal domain affinity: preferred (+6; matched loco-manipulation)</li><li>Subtopic: whole_body_control</li><li>Recently recommended: 7 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = loco_manipulation</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 72.1 = base 70.3 + affinity +6 + redundancy -4.2</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Dexterous manipulation, which refers to the ability of a robotic hand or multi-fingered end-effector to skillfully control, reorient, and manipulate objects through precise, coordinated finger movements and adaptive force modulation, enables complex interactions similar to human hand dexterity. With recent advances in robotics and machine learning, there is a growing demand for these systems to operate in complex and unstructured environments. Traditional model-based approaches struggle to generalize across tasks and object variations due to the high dimensionality and complex contact dynamics of dexterous manipulation. Although model-free methods such as reinforcement learning (RL) show promise, they require extensive training, large-scale interaction data, and carefully designed rewards for stability and effectiveness. Imitation learning (IL) offers an alternative by allowing robots to acquire dexterous manipulation skills directly from expert demonstrations, capturing fine-grained coordination and contact dynamics while bypassing the need for explicit modeling and large-scale trial-and-error. This survey provides an overview of dexterous manipulation methods based on imitation learning, details recent advances, and addresses key challenges in the field. Additionally, it explores potential research directions to enhance IL-driven dexterous manipulation. Our goal is to offer researchers and practitioners a comprehensive introduction to this rapidly evolving domain.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>Loco-manipulation has recently shown promising capabilities; however, achieving high-precision control, managing the high-dimensional action space induced by many degrees of freedom (DoFs), and fully exploiting the inherent redundancy of whole-body systems remain challenging. In this paper, we propose a novel whole-body control framework that effectively addresses these challenges by decomposing the complex loco-manipulation problem into partial reference motion generation and low-level imitation control. We introduce a new Kinematic Normalizing Flow (KNF) model, trained on a large-scale kinematic dataset, that generates diverse partial kinematic references. A high-level controller is then trained to navigate the KNF&#39;s latent space to exploit redundant solutions, while a low-level controller learns dynamically consistent motion execution. We validate our approach on the quadrupedal robot equipped with a six-DoF robotic arm. In simulation, PAKE outperforms the evaluated baselines in tracking accuracy and feasible workspace coverage on the 4,000-target benchmark. For hardware deployment, we evaluate the system over 24 episodes across 8 different mobile loco-manipulation tasks. The system achieves end-effector pose-tracking errors of 4.5 cm and 0.14 rd, while maintaining accurate locomotion tracking with linear and angular velocity errors of 0.1 m/s and 0.01 rd/s, respectively. Our method represents a practical and powerful solution for accurate and generalized whole-body loco-manipulation in high-DoF robotic systems, with promising potential for diverse downstream robotic tasks.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7116283786" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/tase.2025.3646183" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7116283786" data-title="Dexterous Manipulation Through Imitation Learning: A Survey" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7168283514" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2607.11041" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2607.11041" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3747622" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2607.11041" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7168283514" data-title="PAKE: Learning Whole-Body Loco-Manipulation With Partial Kinematic Embeddings" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7116283786" data-title="Dexterous Manipulation Through Imitation Learning: A Survey" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7168283514" data-title="PAKE: Learning Whole-Body Loco-Manipulation With Partial Kinematic Embeddings" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
         <span class="dismiss-hint" role="status"></span>
       </article>
-      <article class="paper-card" id="openalex:W7147489662" data-paper-id="openalex:W7147489662" data-category="high_impact_historical">
+      <article class="paper-card" id="openalex:W7163171196" data-paper-id="openalex:W7163171196" data-category="high_impact_historical">
         <div class="card-topline">
           <span class="category category--high_impact_historical">领域内高影响力</span>
-          <span class="arxiv-id">W7147489662</span>
+          <span class="arxiv-id">W7163171196</span>
         </div>
-        <h3>CReF: Cross-Modal and Recurrent Fusion for Depth-Conditioned Humanoid Locomotion</h3>
-        <p class="authors">Yuan Hao, Ruiqi Yu, Shixin Luo, Guoteng Zhang, Jun Wu, Qiuguo Zhu</p>
+        <h3>Global-Local Attention Decomposition for Terrain Encoding in Humanoid Perceptive Locomotion</h3>
+        <p class="authors">S. Fu, Yang Zhang, Zhanxiang Cao, Liyun Yan, Yizhi Chen, Yunpeng Yin, Yue Gao</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-08-12</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
+          <span><b>Published</b> 2026-10-14</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> sim_to_real</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>CReF addresses perceptive humanoid locomotion methods that rely on explicit geometric abstractions, such as robot-centric 2.5D terrain representations or auxiliary geometry-related depth targets, which add map construction or multi-stage skill transfer. It proposes a single-stage depth-conditioned framework learning directly from raw forward-facing depth, coupling proprioception and depth tokens via proprioception-queried cross-modal attention, fusing with a gated residual block, and integrating temporally with a GRU regulated by a highway-style output gate; a terrain-aware foothold placement reward extracts supportable candidates from foot-end point-cloud samples. Simulation and physical humanoid experiments are reported as robust traversal with zero-shot transfer to scenes including handrails, hollow pallet assemblies, reflective interference, and cluttered outdoor settings. Inspect the reward&#39;s candidate extraction and the gating behavior.</p>
+          <p>GLAD addresses perceptive humanoid locomotion on sparse-foothold and constrained terrain, where conventional encoders entangle broad terrain awareness with precise foothold selection. Its coarse-to-fine encoder over a robot-centric elevation map separates a global attention branch, which uses attention pooling to summarize surrounding context, from a local branch that sparsifies features by terrain saliency and applies state-conditioned attention to foothold-relevant geometry. Experiments report reliable locomotion over gaps, stepping stones, and stairs, emergent terrain-responsive behaviors such as following narrow paths and avoiding obstacles under forward-velocity commands alone, and zero-shot sim-to-real deployment on a Unitree G1 with onboard LiDAR. Inspect how the two attention branches are combined and what the saliency sparsification removes.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 领域内高影响力</span>
-            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
-<span><b>Utility</b> 51.2 (base 45.2)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>OpenAlex citations</b> 0</span>          </div>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Data Scaling &amp; Sim-to-Real</span>
+<span><b>Subtopics</b> sim_to_real</span><span><b>Utility</b> 72.2 (base 66.2)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+<span><b>OpenAlex citations</b> 6</span>          </div>
           <ul>
-<li>机器人语境：robot, robotic, humanoid</li><li>research_fit 30 ≥ 18</li><li>核心方向：humanoid_loco_manipulation</li><li>特定关键词：humanoid locomotion</li><li>historical_value_score 45.2 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 82.1%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 0.00</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-10-05T09:30:51</li><li>Detected subtopics: none</li><li>Personal domain affinity: preferred (+6; matched humanoid)</li><li>recommendation_utility 51.2 = base 45.2 + affinity +6 + redundancy -0</li>          </ul>
+<li>机器人语境：robot, robotic, robotics, humanoid, sim-to-real</li><li>research_fit 27 ≥ 18</li><li>核心方向：humanoid_loco_manipulation, robot_data_scaling_sim2real</li><li>特定关键词：humanoid robot, humanoid locomotion</li><li>historical_value_score 66.2 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 3.7%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 5.74</li><li>近年年均 OpenAlex 引用 6.0（无更早窗口可比较）</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-12-07T11:57:00</li><li>Detected subtopics: sim_to_real</li><li>Personal domain affinity: preferred (+6; matched humanoid)</li><li>recommendation_utility 72.2 = base 66.2 + affinity +6 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Stable traversal over geometrically complex terrain increasingly requires exteroceptive perception, yet prior perceptive humanoid locomotion methods often remain tied to explicit geometric abstractions, either by mediating control through robot-centric 2.5D terrain representations or by shaping depth learning with auxiliary geometry-related targets. While effective, these approaches introduce additional map-construction procedures or multi-stage skill-transfer processes beyond direct depth-to-control learning. We propose CReF (Cross-modal and Recurrent Fusion), a single-stage depth-conditioned humanoid locomotion framework that learns locomotion-relevant features directly from raw forward-facing depth without explicit geometric intermediates. CReF couples proprioception and depth tokens through proprioception-queried cross-modal attention, fuses the resulting representation with a gated residual fusion block, and performs temporal integration with a Gated Recurrent Unit (GRU) regulated by a highway-style output gate for state-dependent blending of recurrent and feedforward features. To further improve terrain interaction, we introduce a terrain-aware foothold placement reward that extracts supportable foothold candidates from foot-end point-cloud samples and rewards touchdown locations that lie close to the nearest supportable candidate. Experiments in simulation and on a physical humanoid demonstrate robust traversal over diverse terrains and effective zero-shot transfer to real-world scenes containing handrails, hollow pallet assemblies, severe reflective interference, and visually cluttered outdoor surroundings.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>Although reinforcement learning has significantly advanced humanoid locomotion, perceptive policies still struggle on sparse-foothold terrain and in constrained environments. Success in these scenarios requires both broad terrain awareness and precise foothold selection, two perceptual roles that conventional encoders often entangle. To address this challenge, we propose Global-Local Attention Decomposition (GLAD) for terrain encoding in humanoid locomotion. Realized by a coarse-to-fine encoder over a robot-centric elevation map, GLAD explicitly separates these objectives: a global attention branch uses attention pooling to summarize the surrounding terrain context, while a local attention branch sparsifies the local features by terrain saliency and applies state-conditioned attention to encode precise foothold-relevant geometry. This explicit attention decomposition prevents the dilution of fine-grained spatial cues while reducing training overhead. Experiments demonstrate that GLAD enables reliable locomotion over challenging gaps, stepping stones, and stairs. Furthermore, the learned policy exhibits emergent terrain-responsive behaviors, autonomously following narrow paths and avoiding obstacles under forward-velocity commands alone, without explicit navigation planners. In real-world deployment on a Unitree G1 humanoid robot using onboard LiDAR, the proposed method achieves robust zero-shot sim-to-real transfer across diverse sparse-foothold and obstacle-rich domains.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7147489662" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2603.29452" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2603.29452" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3723339" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2603.29452" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7147489662" data-title="CReF: Cross-Modal and Recurrent Fusion for Depth-Conditioned Humanoid Locomotion" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7163171196" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2606.00637" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2606.00637" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3743710" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2606.00637" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7163171196" data-title="Global-Local Attention Decomposition for Terrain Encoding in Humanoid Perceptive Locomotion" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7147489662" data-title="CReF: Cross-Modal and Recurrent Fusion for Depth-Conditioned Humanoid Locomotion" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7163171196" data-title="Global-Local Attention Decomposition for Terrain Encoding in Humanoid Perceptive Locomotion" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
