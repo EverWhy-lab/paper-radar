@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
-  <title>Paper Radar — 2026-12-13</title>
+  <title>Paper Radar — 2026-12-14</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/reader.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="shell header-row">
       <div class="title-block">
         <h1>Paper Radar</h1>
-        <p class="header-updated">2026-12-13 03:59</p>
+        <p class="header-updated">2026-12-14 03:25</p>
       </div>
     </div>
   </header>
@@ -31,38 +31,38 @@
     </div>
 
     <section class="recommendations" aria-label="Today's selected papers">
-      <article class="paper-card" id="openalex:W4383109371" data-paper-id="openalex:W4383109371" data-category="high_impact_historical">
+      <article class="paper-card" id="openalex:W3132160159" data-paper-id="openalex:W3132160159" data-category="high_impact_historical">
         <div class="card-topline">
           <span class="category category--high_impact_historical">领域内高影响力</span>
-          <span class="arxiv-id">W4383109371</span>
+          <span class="arxiv-id">W3132160159</span>
         </div>
-        <h3>Advanced Skills through Multiple Adversarial Motion Priors in Reinforcement Learning</h3>
-        <p class="authors">Eric Vollenweider, Marko Bjelonic, Victor Klemm, Nikita Rudin, Joonho Lee, Marco Hutter</p>
+        <h3>Proprioceptive Sensor Fusion for Quadruped Robot State Estimation</h3>
+        <p class="authors">Geoff Fink, Claudio Semini</p>
         <div class="metadata">
-          <span><b>Published</b> 2023-05-29</span>
-<span><b>Reading focus</b> trajectory_optimization</span>        </div>
+          <span><b>Published</b> 2020-10-24</span>
+<span><b>Reading focus</b> robot_state_estimation</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>This work addresses the difficulty of reward tuning in reinforcement learning for locomotion by extending adversarial motion priors so that a policy can learn multiple, discretely switchable motion styles, including alongside motion-data-free skills. The authors report that these styles and skills can be learned simultaneously without significant performance differences, and they validate the approach in real-world experiments on a wheeled-legged robot, covering skills derived from existing RL controllers and trajectory optimization (ducking and walking) plus a novel quadruped-to-humanoid configuration switch requiring stand-up, two-wheel navigation, and sit-down. For the sit-down behavior, reverse playback of the stand-up movement reportedly helped the robot discover feasible behavior and avoided manual reward tuning. Inspect how styles are switched and combined with data-free skills, and how the reverse-playback trick is implemented.</p>
+          <p>This method paper addresses low-level state estimation for quadrupedal robots, covering attitude, odometry, ground reaction forces, and contact detection in three parts: a nonlinear observer fusing inertial measurements for attitude, leg odometry from encoders and force/torque sensors, and fusion of leg odometry with inertial data for linear position and velocity. The attitude observer is described as globally exponentially stable and able to initialize from large errors where a state-of-the-art EKF would diverge, which the authors note matters after a fall. Experimental validation on the HyQ robot reports attitude RMSE of [2 1 5] deg, velocity RMSE of [0.11 0.15 0.04] m/s, and unobservable position drifting on average [2 1 8] mm/s. Inspect the observer formulation and the experimental setup when reading.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 领域内高影响力</span>
-            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Learning &amp; Policy Post-Training</span>
-<span><b>Subtopics</b> trajectory_optimization</span><span><b>Utility</b> 70.9 (base 64.9)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>OpenAlex citations</b> 79</span>          </div>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Subtopics</b> robot_state_estimation</span><span><b>Utility</b> 64.7 (base 58.7)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+<span><b>OpenAlex citations</b> 43</span>          </div>
           <ul>
-<li>机器人语境：robot, robotic, robotics, humanoid</li><li>research_fit 27 ≥ 18</li><li>核心方向：humanoid_loco_manipulation, robot_learning_posttraining</li><li>特定关键词：trajectory optimization</li><li>historical_value_score 64.9 ≥ 42.0</li><li>发表于 2023 年</li><li>同领域同年份引用标准化位于前 0.1%</li><li>阅读时效分 90/100（论文年龄 3 年）</li><li>OpenAlex FWCI 48.39</li><li>近 2 年年均引用 15.0；此前 2 年年均 22.0</li><li>由 1 个独立种子论文的单层引用图发现</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 88%</li><li>影响力元数据更新于 2026-08-10T04:13:52</li><li>Detected subtopics: trajectory_optimization</li><li>Personal domain affinity: preferred (+6; matched humanoid)</li><li>recommendation_utility 70.9 = base 64.9 + affinity +6 + redundancy -0</li>          </ul>
+<li>机器人语境：robot, robots, robotic, robotics, manipulation</li><li>research_fit 22 ≥ 18</li><li>核心方向：humanoid_loco_manipulation</li><li>特定关键词：robot state estimation</li><li>historical_value_score 58.7 ≥ 42.0</li><li>发表于 2020 年</li><li>同领域同年份引用标准化位于前 2.5%</li><li>阅读时效分 70/100（论文年龄 6 年）</li><li>OpenAlex FWCI 5.86</li><li>近 2 年年均引用 9.5；此前 2 年年均 7.0</li><li>元数据完整度 88%</li><li>影响力元数据更新于 2026-08-04T06:56:03</li><li>Detected subtopics: robot_state_estimation</li><li>Personal domain affinity: preferred (+6; matched quadruped)</li><li>recommendation_utility 64.7 = base 58.7 + affinity +6 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Reinforcement learning (RL) has emerged as a powerful approach for locomotion control of highly articulated robotic systems. However, one major challenge is the tedious process of tuning the reward function to achieve the desired motion style. To address this issue, imitation learning approaches such as adversarial motion priors have been proposed, which encourage a pre-defined motion style. In this work, we present an approach to enhance the concept of adversarial motion prior-based RL, allowing for multiple, discretely switchable motion styles. Our approach demonstrates that multiple styles and skills can be learned simultaneously without significant performance differences, even in combination with motion data-free skills. We conducted several real-world experiments using a wheeled-legged robot to validate our approach. The experiments involved learning skills from existing RL controllers and trajectory optimization, such as ducking and walking, as well as novel skills, such as switching between a quadrupedal and humanoid configuration. For the latter skill, the robot was required to stand up, navigate on two wheels, and sit down. Instead of manually tuning the sit-down motion, we found that a reverse playback of the stand-up movement helped the robot discover feasible sit-down behaviors and avoided the need for tedious reward function tuning.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>Estimation of a quadruped&#39;s state is fundamentally important to its operation. In this paper we develop a low-level state estimator for quadrupedal robots that includes attitude, odometry, ground reaction forces, and contact detection. The state estimator is divided into three parts. First, a nonlinear observer estimates attitude by fusing inertial measurements. The attitude estimator is globally exponentially stable and is able to initialize with large errors in the initial state estimates whereas a state-of-the-art EKF would diverge. This is practical for situations when the robot has fallen over and needs to start from its side. Second, leg odometry is calculated with encoders, force sensors, and torque sensors in the robot&#39;s joints. Lastly, the leg odometry and inertial measurements are fused to obtain linear position and velocity. We experimentally validate the state estimator using a novel dataset from the HyQ robot. For the entirety of the experiment the estimated attitude matched the ground truth data and had a root mean square error (RMSE) of [2 1 5] deg, the velocity estimates has a RMSE of [0.11 0.15 0.04] m/s, and the position estimates, which are unobservable, drifted on average [2 1 8] mm/s.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W4383109371" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/icra48891.2023.10160751" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W4383109371" data-title="Advanced Skills through Multiple Adversarial Motion Priors in Reinforcement Learning" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W3132160159" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/iros45743.2020.9341521" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W3132160159" data-title="Proprioceptive Sensor Fusion for Quadruped Robot State Estimation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W4383109371" data-title="Advanced Skills through Multiple Adversarial Motion Priors in Reinforcement Learning" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W3132160159" data-title="Proprioceptive Sensor Fusion for Quadruped Robot State Estimation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
