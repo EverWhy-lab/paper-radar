@@ -4,10 +4,10 @@
     {
       "identifier": "1509.01149",
       "added_at": "2026-08-05T20:11:45+08:00",
-      "openalex_id": "W2123459560",
+      "openalex_id": "W2584986912",
       "base_arxiv_id": "1509.01149",
-      "doi": "10.48550/arxiv.1509.01149",
-      "title": "Model Predictive Path Integral Control using Covariance Variable Importance Sampling"
+      "doi": "10.2514/1.g001921",
+      "title": "Model Predictive Path Integral Control: From Theory to Parallel Computation"
     },
     {
       "identifier": "2109.11978",
