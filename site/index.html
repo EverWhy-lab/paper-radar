@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
-  <title>Paper Radar — 2026-12-15</title>
+  <title>Paper Radar — 2026-12-16</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/reader.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="shell header-row">
       <div class="title-block">
         <h1>Paper Radar</h1>
-        <p class="header-updated">2026-12-15 05:26</p>
+        <p class="header-updated">2026-12-16 08:39</p>
       </div>
     </div>
   </header>
@@ -31,192 +31,38 @@
     </div>
 
     <section class="recommendations" aria-label="Today's selected papers">
-      <article class="paper-card" id="openalex:W7225809382" data-paper-id="openalex:W7225809382" data-category="journal_recent">
-        <div class="card-topline">
-          <span class="category category--journal_recent">期刊新论文</span>
-          <span class="arxiv-id">W7225809382</span>
-        </div>
-        <h3>Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation</h3>
-        <p class="authors">Manabu Nishiura, Alexander N. Alspach, Aykut Özgün Önol</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-11-11</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>This method paper targets the cost and limited coverage of teleoperated demonstrations for contact-rich manipulation by proposing a planner-in-the-loop synthesis framework. It couples a global contact-implicit planner for high-level task reasoning with a contact-implicit model predictive controller that enforces dynamic feasibility and injects disturbances during execution, shaping the training distribution toward structured recovery behaviors. Real-world experiments report that distilled policies execute from proprioceptive, visual, and tactile observations without the motion tracking required by direct planner execution, across maze, spinner, box pushing and rotating, bimanual lifting, balancing, and whole-body tasks. Controlled ablations report that recovery data improves robustness and expands demonstrated state coverage, but once coverage saturates, additional recovery data can displace nominal supervision and degrade performance; inspect this coverage-saturation trade-off.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 期刊新论文</span>
-            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Learning &amp; Policy Post-Training, Dexterous &amp; Multimodal Manipulation</span>
-<span><b>Utility</b> 61.0 (base 55.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>OpenAlex citations</b> 0</span>          </div>
-          <ul>
-<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 55 ≥ 35</li><li>Core topics matched: humanoid_loco_manipulation, robot_learning_posttraining, dexterous_multimodal_manipulation</li><li>Specific keywords matched: whole-body manipulation, contact-rich manipulation</li><li>Detected subtopics: none</li><li>Personal domain affinity: preferred (+6; matched whole-body manipulation, whole body manipulation)</li><li>recommendation_utility 61.0 = base 55.0 + affinity +6 + redundancy -0</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Learning robust policies for contact-rich manipulation remains challenging due to the difficulty of collecting demonstrations that adequately capture complex contact transitions and recovery behaviors. Existing imitation learning methods often rely on human teleoperation, which is costly, difficult to scale, and provides limited coverage of rare but critical corrective behaviors. We propose a planner-in-the-loop demonstration synthesis framework that autonomously generates long-horizon, contact-rich manipulation trajectories without teleoperation. Our method couples a global contact-implicit planner for high-level task reasoning with a contact-implicit model predictive controller that enforces dynamic feasibility and systematically injects disturbances during execution. This integration not only ensures physical consistency, but also enables controlled shaping of the training data distribution by generating structured recovery behaviors. In real-world experiments, the distilled policies execute from proprioceptive, visual, and tactile observations, without motion tracking required by direct planner execution. Through simulated and real-world experiments on simple maze, spinner, box pushing and rotating, bimanual lifting, balancing, and whole-body manipulation, we demonstrate that the proposed framework produces feasible and diverse datasets that yield policies capable of robust closed-loop contact interaction. Controlled ablations further show that recovery data improves policy robustness while it expands the effectively demonstrated state coverage; once coverage saturates, additional recovery data can displace nominal supervision and degrade performance, underscoring data-distribution design in contact-rich imitation learning.</p></details>
-        <div class="actions">
-<a href="https://openalex.org/W7225809382" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3752360" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7225809382" data-title="Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7225809382" data-title="Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="openalex:W7163866158" data-paper-id="openalex:W7163866158" data-category="journal_recent">
-        <div class="card-topline">
-          <span class="category category--journal_recent">期刊新论文</span>
-          <span class="arxiv-id">W7163866158</span>
-        </div>
-        <h3>Task Editing for Generalizable 3D Visuomotor Policy Learning</h3>
-        <p class="authors">Jian-Jian Jiang, Yihan Yang, Lan Wei, Yuming Luo, Xiao-Ming Wu, Xuhang Chen, Bin Fan, Dandan Zhang, Wei-Shi Zheng</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-11-11</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>This method paper addresses the dependence of 3D visuomotor policies on large-scale real-world demonstrations, noting that object-centric transformations preserve scene structure and skill sequence. Task-Edit decomposes a task into scene, skill, and object components and flexibly recombines them to generate diverse trajectories for long-horizon manipulation. The authors report real-world and simulated experiments showing improved 3D visuomotor policies across tasks and robot embodiments, improved generalization across scenario setups, and applicability to scenarios difficult to collect in the real world, including disturbance resistance, obstacle avoidance, and cluttered scenes. The technical point to inspect is how the scene-skill-object decomposition is instantiated and whether recombined trajectories remain physically executable.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 期刊新论文</span>
-            <span><b>Core topics</b> World Models &amp; Embodied Reasoning, Robot Learning &amp; Policy Post-Training</span>
-<span><b>Utility</b> 42.0 (base 42.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 4</span>          </div>
-          <ul>
-<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 42 ≥ 35</li><li>Core topics matched: world_model_embodied_reasoning, robot_learning_posttraining</li><li>Specific keywords matched: long-horizon manipulation, visuomotor policy</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 42.0 = base 42.0 + affinity +0 + redundancy -0</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>3D visuomotor policies offer a promising direction for complex robotic manipulation, as depth maps and point clouds provide rich geometric information for spatial reasoning. However, their success often depends on large-scale real-world demonstrations, which are costly and time-consuming to collect. Towards this end, existing methods commonly use demonstration generation strategies to improve the data efficiency by applying object-centric transformations to human-collected demonstrations, including varying object poses or scales. While effective for local variation, these transformations largely preserve the original scene structure and skill sequence, limiting their ability to synthesize diverse scene-skill-object combinations for complex tasks. In this paper, we propose Task-Edit, a novel demonstration generation framework that generates diverse trajectories from a task-centric editing perspective. The key insight of Task-Edit is to decompose a task into scene, skill, and object components, and flexibly recombine them. In this way, Task-Edit enables scalable demonstration generation and significantly improves generalization for long-horizon manipulation tasks. We evaluate Task-Edit through extensive real-world and simulated experiments and demonstrate three advantages: (1) Effectiveness: Task-Edit significantly improves 3D visuomotor policies across various tasks and robot embodiments. (2) Generalizability: Task-Edit improves model generalization across different scenario setups. (3) Applicability: Task-Edit enables models to handle scenarios that are difficult to collect in the real world, including disturbance resistance, obstacle avoidance, and cluttered scenes.</p></details>
-        <div class="actions">
-<a href="https://openalex.org/W7163866158" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2606.07012" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2606.07012" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3752295" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2606.07012" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7163866158" data-title="Task Editing for Generalizable 3D Visuomotor Policy Learning" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7163866158" data-title="Task Editing for Generalizable 3D Visuomotor Policy Learning" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="openalex:W4416097723" data-paper-id="openalex:W4416097723" data-category="model_based_recent">
-        <div class="card-topline">
-          <span class="category category--model_based_recent">方法前沿</span>
-          <span class="arxiv-id">W4416097723</span>
-        </div>
-        <h3>A tactile-informed bi-level framework with complementary motion-contact planning and tracking for robust model-based in-hand manipulation</h3>
-        <p class="authors">Yongpeng Jiang, Mingrui Yu, Yi Ren, Xiang Li</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-12-12</span>
-<span><b>Source</b> The International Journal of Robotics Research</span><span><b>Reading focus</b> dexterous_manipulation, motion_planning, model_predictive_control</span>        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>This method paper targets modeling errors and limited sensing in model-based dexterous in-hand manipulation, where fingers dynamically make and break contact. It proposes a tactile-informed bi-level framework: a high level jointly generates reference finger motions and contacts via contact-implicit model predictive control for online reactive planning and disturbance recovery, while a low level tracks these references through a hand force-motion model and tactile feedback to compensate for modeling errors. The authors report that the approach outperforms existing model-based methods in accuracy and robustness, supports online replanning during execution, and completes diverse real-world tasks under external disturbances and modeling uncertainties. Inspect the subsystem and functional decomposition between slow optimization-based planning and fast tactile-reactive control.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 方法前沿</span>
-            <span><b>Core topics</b> Dexterous &amp; Multimodal Manipulation</span>
-<span><b>Subtopics</b> dexterous_manipulation, motion_planning, model_predictive_control</span><span><b>Utility</b> 55.8 (base 60.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>Recent overlap</b> -4.2</span><span><b>OpenAlex citations</b> 7</span>          </div>
-          <ul>
-<li>Recent journal source: The International Journal of Robotics Research</li><li>Recent model-based robotics paper: published within 14 days</li><li>Robotics context: robotic, manipulation</li><li>Strong method signals: motion_planning, model_predictive_control</li><li>research_fit 40 ≥ 12</li><li>Journal metadata normalization: +20 (no arXiv category score)</li><li>Detected subtopics: dexterous_manipulation, motion_planning, model_predictive_control</li><li>Personal domain affinity: neutral (+0)</li><li>Subtopic: dexterous_manipulation</li><li>Recently recommended: 5 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = model_predictive_control, motion_planning</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 55.8 = base 60.0 + affinity +0 + redundancy -4.2</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Robotic dexterous in-hand manipulation, where multiple fingers dynamically make and break contact, represents a step toward human-like dexterity in robotic applications. Learning-based methods achieve strong task performance with increasing generalization to unseen objects. A complementary advantage of model-based methods, central to this work, is online adaptation to new task specifications without policy retraining, given suitable system models. However, due to the complexity of physical contacts and limited sensing modalities, existing model-based methods still struggle with modeling errors, even when using advanced contact models or optimization schemes, which limit their real-world applications. To advance the effectiveness and robustness of model-based contact-rich in-hand manipulation, this paper proposes a novel bi-level framework with tactile incorporation to mitigate these limitations. Specifically, at the high level, reference finger motions and contacts are jointly generated via contact-implicit model predictive control. The high-level module enables online reactive planning and disturbance recovery. At the low level, these references are concurrently tracked through a hand force-motion model and tactile feedback. The low-level module compensates for modeling errors and enhances manipulation robustness. The complementarity between the two levels is manifested in two dimensions: (1) subsystem decomposition, with a slow optimization-based planning layer and a fast tactile-reactive control layer; and (2) functional decomposition, combining task-level optimality with contact-level stability. Extensive experiments demonstrate that our approach outperforms existing model-based methods in accuracy and robustness, while supporting online replanning during execution. Our method successfully completes a diverse set of challenging tasks in real-world environments, even under appreciable external disturbances and modeling uncertainties. Videos and code are available on the project website https://director-of-g.github.io/in_hand_manipulation_2/.</p></details>
-        <div class="actions">
-<a href="https://openalex.org/W4416097723" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2505.04978" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2505.04978" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1177/02783649261511968" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2505.04978" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W4416097723" data-title="A tactile-informed bi-level framework with complementary motion-contact planning and tracking for robust model-based in-hand manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W4416097723" data-title="A tactile-informed bi-level framework with complementary motion-contact planning and tracking for robust model-based in-hand manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="openalex:W4414975320" data-paper-id="openalex:W4414975320" data-category="rising_recent">
-        <div class="card-topline">
-          <span class="category category--rising_recent">近期升温</span>
-          <span class="arxiv-id">W4414975320</span>
-        </div>
-        <h3>FlowVLA: Visual Chain of Thought-Based Motion Reasoning for Vision-Language-Action Models</h3>
-        <p class="authors">Zhide Zhong, Haodong Yan, Junfeng Li, Xiangchen Liu, Xin Gong, Tianran Zhang, Wenxuan Song, Jiayi Chen, Xinhu Zheng, Hesheng Wang, Haoang Li</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-01-01</span>
-<span><b>Source</b> IEEE Transactions on Robotics</span>        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>This method paper argues that next-frame prediction in VLA world models forecasts appearance without explicitly reasoning about dynamics, leading to implausible visual forecasts and inefficient policy learning. It introduces the Visual Chain of Thought paradigm and instantiates it as FlowVLA, an autoregressive Transformer that materializes reasoning as V_t to F_t to V_{t+1}, where F_t is an intermediate optical flow prediction encoding motion, aligning dynamics prediction with action generation. Experiments on robot manipulation benchmarks and a real-robot platform report more coherent and physically plausible visual predictions and improved policy performance with substantially improved sample efficiency. The point to inspect is how the optical flow intermediate is supervised and used to condition action generation.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 近期升温</span>
-            <span><b>Core topics</b> VLA &amp; Robot Foundation Models</span>
-<span><b>Utility</b> 86.4 (base 86.4)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 95</span>            <span><b>Rising score</b> 86.4</span>
-            <span><b>Paper age</b> 348 days</span>
-            <span><b>Citation percentile</b> 1.000</span>
-            <span><b>FWCI</b> 95.86</span>
-            <span><b>Citation velocity</b> 8.31 citations/month</span>
-            <span><b>Observed growth</b> 0.581 citations/day</span>
-          </div>
-          <ul>
-<li>rising_score 86.4 ≥ 55.0</li><li>Robotics context: robot, robotics, manipulation, vision-language-action</li><li>research_fit 32 ≥ 12</li><li>Source restricted to robotics_core (S144620930)</li><li>Publication age 348 days</li><li>Paper age 348 days; citation velocity uses a 90-day floor</li><li>Smoothed citation velocity 8.31 citations/month</li><li>Field/year normalized citation percentile 1.000</li><li>OpenAlex FWCI 95.86</li><li>Observed snapshot growth 0.581 citations/day</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 86.4 = base 86.4 + affinity +0 + redundancy -0</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Many Vision-Language-Action (VLA) models are built upon an internal world model trained via next-frame prediction “$V_{t} \rightarrow V_{t+1}$.” However, this paradigm attempts to predict the future frame&#39;s appearance directly, without explicitly reasoning about the underlying dynamics. This lack of an explicit motion reasoning stepoften leads to physically implausible visual forecasts and inefficient policy learning. To address this limitation, we introduce theVisual Chain of Thought, a paradigm that compels the model to first reason aboutmotion dynamicsbefore generating the future frame. We instantiate this paradigm by proposingFlowVLA, an autoregressive Transformer that explicitly materializes this reasoning process as “$V_{t} \rightarrow F_{t} \rightarrow V_{t+1}$”, where$F_{t}$is an intermediate optical flow prediction that inherently encodes motion. By forcing the model to first follow the motion plan encoded by$F_{t}$, this processaligns the pretraining objective of dynamics prediction with the downstream task of action generation. We conduct experiments on challenging robot manipulation benchmarks, as well as a real-robot platform. Our FlowVLA not only generatesmore coherent and physically plausible visual predictions, but also achieves state-of-the-art policy performance withsubstantially improved sample efficiency, pointing toward a more principled foundation for world modeling in VLAs.</p></details>
-        <div class="actions">
-<a href="https://openalex.org/W4414975320" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2508.18269" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2508.18269" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/tro.2026.3732824" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2508.18269" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W4414975320" data-title="FlowVLA: Visual Chain of Thought-Based Motion Reasoning for Vision-Language-Action Models" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W4414975320" data-title="FlowVLA: Visual Chain of Thought-Based Motion Reasoning for Vision-Language-Action Models" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="openalex:W7167513650" data-paper-id="openalex:W7167513650" data-category="high_impact_historical">
+      <article class="paper-card" id="openalex:W7204493690" data-paper-id="openalex:W7204493690" data-category="high_impact_historical">
         <div class="card-topline">
           <span class="category category--high_impact_historical">领域内高影响力</span>
-          <span class="arxiv-id">W7167513650</span>
+          <span class="arxiv-id">W7204493690</span>
         </div>
-        <h3>Learning Whole-Body Humanoid Locomotion via Motion Generation and Motion Tracking</h3>
-        <p class="authors">Zewei Zhang, Kehan Wen, Michael Xu, Junzhe He, C Li, Takahiro Miki, Clemens Schwarke, Chong Zhang, Xue Bin Peng, Marco Hutter</p>
+        <h3>Robot Independent Intelligence: When Language Vanishes in Vision-Language-Action Models</h3>
+        <p class="authors">Kai Gui, Shun Gui, Yan Luximon</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-07-06</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> humanoid_whole_body</span>        </div>
+          <span><b>Published</b> 2026-08-27</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>The supplied metadata for this method paper contains no abstract, so the problem, key method, reported evidence, and technical point to inspect cannot be described from the source. The only available information is the title, Learning Whole-Body Humanoid Locomotion via Motion Generation and Motion Tracking, which indicates a focus on humanoid whole-body locomotion through motion generation and motion tracking, plus the authors, publication year 2026, and venue IEEE Robotics and Automation Letters. Any account of its approach or results would require the full abstract or paper text.</p>
+          <p>This method paper is titled around the claim that language vanishes in vision-language-action models, but the supplied record contains no abstract, so the problem formulation, proposed method, and any reported evidence cannot be described from the source. The title suggests an investigation of how VLA policies behave when linguistic input is absent or degraded, which is the specific question to inspect in the full text. Readers should verify what is actually measured, whether the claim rests on controlled ablations or only on conceptual argument, and how the authors define the removal of language.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 领域内高影响力</span>
-            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
-<span><b>Subtopics</b> humanoid_whole_body</span><span><b>Utility</b> 64.4 (base 58.4)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>OpenAlex citations</b> 1</span>          </div>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models</span>
+<span><b>Utility</b> 49.9 (base 49.9)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 0</span>          </div>
           <ul>
-<li>机器人语境：robotic, humanoid</li><li>research_fit 30 ≥ 18</li><li>核心方向：humanoid_loco_manipulation</li><li>特定关键词：humanoid locomotion</li><li>historical_value_score 58.4 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 8.1%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 2.54</li><li>近年年均 OpenAlex 引用 1.0（无更早窗口可比较）</li><li>元数据完整度 88%</li><li>影响力元数据更新于 2026-08-31T08:50:41</li><li>Detected subtopics: humanoid_whole_body</li><li>Personal domain affinity: preferred (+6; matched humanoid)</li><li>recommendation_utility 64.4 = base 58.4 + affinity +6 + redundancy -0</li>          </ul>
+<li>机器人语境：robot, robotics, manipulation, vision-language-action</li><li>research_fit 32 ≥ 18</li><li>核心方向：vla_robot_foundation</li><li>特定关键词：vision-language-action</li><li>historical_value_score 49.9 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 34.0%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 0.00</li><li>元数据完整度 88%</li><li>影响力元数据更新于 2026-10-26T08:01:52</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 49.9 = base 49.9 + affinity +0 + redundancy -0</li>          </ul>
         </details>
         <details class="abstract"><summary>Original abstract</summary><p>NoneOpenAlex metadata did not include an abstract.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7167513650" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3710365" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7167513650" data-title="Learning Whole-Body Humanoid Locomotion via Motion Generation and Motion Tracking" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7204493690" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3728316" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7204493690" data-title="Robot Independent Intelligence: When Language Vanishes in Vision-Language-Action Models" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7167513650" data-title="Learning Whole-Body Humanoid Locomotion via Motion Generation and Motion Tracking" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7204493690" data-title="Robot Independent Intelligence: When Language Vanishes in Vision-Language-Action Models" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
