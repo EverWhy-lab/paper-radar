@@ -1,9 +1,9 @@
 {
   "schema_version": 4,
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T08:39:03+08:00",
+  "generated_at": "2026-12-16T23:34:58+08:00",
   "mode": "incremental",
-  "candidate_count": 3673,
+  "candidate_count": 3958,
   "historical_candidate_count": 875,
   "recommendation_count": 1,
   "category_counts": {
@@ -124,8 +124,8 @@
     {
       "canonical_paper_id": "openalex:W7204493690",
       "title": "Robot Independent Intelligence: When Language Vanishes in Vision-Language-Action Models",
-      "takeaway": "This method paper is titled around the claim that language vanishes in vision-language-action models, but the supplied record contains no abstract, so the problem formulation, proposed method, and any reported evidence cannot be described from the source. The title suggests an investigation of how VLA policies behave when linguistic input is absent or degraded, which is the specific question to inspect in the full text. Readers should verify what is actually measured, whether the claim rests on controlled ablations or only on conceptual argument, and how the authors define the removal of language.",
-      "generated_at": "2026-12-16T00:45:17",
+      "takeaway": "This method paper is titled Robot Independent Intelligence: When Language Vanishes in Vision-Language-Action Models, but the supplied metadata contains no abstract, so its problem formulation, method, and any reported evidence cannot be described from the source. The title points to a question about the role of language in vision-language-action models and what happens when language is removed or unavailable, which is the technical point to inspect in the full text. Because no abstract is available, no claims about experiments, datasets, model scale, or hardware can be attributed to the paper here.",
+      "generated_at": "2026-12-16T15:41:26",
       "model": "deepseek-chat"
     }
   ],
