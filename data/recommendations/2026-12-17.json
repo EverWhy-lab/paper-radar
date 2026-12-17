@@ -1,0 +1,1503 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T19:19:29+08:00",
+  "mode": "incremental",
+  "candidate_count": 4066,
+  "historical_candidate_count": 875,
+  "recommendation_count": 4,
+  "category_counts": {
+    "frontier_recent": 1,
+    "high_impact_historical": 1,
+    "journal_recent": 0,
+    "model_based_recent": 0,
+    "review_knowledge_map": 1,
+    "rising_recent": 1
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.26856",
+      "title": "GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation",
+      "takeaway": "GigaBrain-R0 targets precise manipulation by adapting learned skills to deployment poses, contacts, and execution errors through online reinforcement learning. Its two-stage design builds a manipulation prior with joint action and task-progress supervision, then freezes the VLA and progress branch while updating a lightweight actor-critic; Human-in-the-Loop and Agent-in-the-Loop modes support Recursive Self-Improvement, with a fixed GPT-6 Astra supervisor assessing outcomes, resetting scenes, and handling unexpected states. Training-time real-time chunking conditions later action generation on committed commands so inference and execution overlap. Across five tasks and multiple robot platforms, all reported online runs reached a trailing window of 10 successful attempts between episodes 27 and 49, and at least 10 consecutive trials per task yielded success rates close to 100%; inspect the supervisor's role and the chunking interface.",
+      "generated_at": "2026-12-17T11:26:15",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7161279999",
+      "title": "CLARE: Continual Learning for Vision-Language-Action Models via Autonomous Adapter Routing and Expansion",
+      "takeaway": "CLARE addresses continual learning for vision-language-action models, where task-specific fine-tuning can overwrite existing representations and existing methods often need stored exemplars, struggle with long task sequences, or require task identifiers. The framework inserts lightweight modular adapters into selected VLA modules and autonomously expands the model only where layer-wise feature similarity indicates necessity; an autoencoder-based routing mechanism activates relevant adapters at deployment without task labels. Experiments on the LIBERO benchmark and five real-world tasks report high performance on new tasks without catastrophic forgetting of earlier tasks, outperforming even exemplar-based methods. The technical point to inspect is how adapter expansion and routing are triggered and evaluated under long task sequences.",
+      "generated_at": "2026-12-17T11:26:15",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7140452175",
+      "title": "Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning",
+      "takeaway": "This survey reviews humanoid locomotion and manipulation with a focus on control, planning, and learning, noting that these capabilities have often progressed separately. It covers model-based contact planning, motion planning, and whole-body control, including tradeoffs between model fidelity and computational efficiency, then examines reinforcement and imitation learning for robustness and versatility. It also assesses integrating foundation models with humanoid embodiments for generalist agents and highlights whole-body tactile feedback for contact-rich interactions. The synthesis compares model-based and learning-based paradigms across robustness, computational efficiency, versatility, and generalizability, and suggests solutions to existing challenges; use it as a knowledge map for loco-manipulation control and planning.",
+      "generated_at": "2026-12-17T11:26:15",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7242459398",
+      "title": "Differentiable skill optimisation for long-horizon manipulation of granular materials",
+      "takeaway": "This method addresses long-horizon transport of granular materials, where discontinuous particle dynamics and long-horizon dependencies challenge feedback heuristics and surrogate models. It proposes a differentiable optimisation framework built on a high-fidelity granular material simulator, extended with parameterised skills and differentiable skill-to-action mappings, a region-based loss for stable task-aligned supervision, staged backpropagation that preserves end-to-end training, and stabilisation via gradient clipping, correction, masking, and parameter interpolation. Experiments in simulation and on a real robot report lower loss, higher transport efficiency, and improved stability than optimisation- and learning-based baselines, with generalisation across material properties and target-region configurations and transfer to real-world sand manipulation. Inspect the staged backpropagation and stabilisation components.",
+      "generated_at": "2026-12-17T11:26:15",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 49 ≥ 40",
+        "Core topics matched: vla_robot_foundation, robot_learning_posttraining",
+        "Specific keywords matched: VLA",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 49.0 = base 49.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.26856",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 49.0,
+      "recommendation_utility": 49.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.26856v1",
+        "base_id": "2612.26856",
+        "version": 1,
+        "title": "GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation",
+        "authors": [
+          "GigaBrain Team",
+          "Angen Ye",
+          "Guan Huang",
+          "Hengyu Zhong",
+          "Kai Liu",
+          "Lv Feng",
+          "Pengfei Yi",
+          "Weijie Ke",
+          "Xiaofeng Wang",
+          "Xinze Chen",
+          "Yang Wang",
+          "Yifei Nie",
+          "Yun Ye",
+          "Zheng Zhu"
+        ],
+        "published": "2026-12-16T15:58:17Z",
+        "updated": "2026-12-16T15:58:17Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Precise robotic manipulation requires adapting learned skills to the poses, contacts, and execution errors encountered in deployment. We present GigaBrain-R0, a flexible and effective online reinforcement learning framework for precise robotic manipulation that supports both Human-in-the-Loop (HIL) and Agent-in-the-Loop (AIL), with AIL enabling Recursive Self-Improvement (RSI). For robotic RSI, we use a fixed GPT-6 Astra supervisor to assess task outcomes, reset the scene and robot arm, and handle unexpected states, enabling continuous experience collection and autonomous evolution. GigaBrain-R0 consists of two stages: offline preparation and online learning. During offline preparation, joint action and task-progress supervision establishes a manipulation prior, reusable task features, and progress estimates. Online learning freezes the VLA and progress branch and updates a lightweight actor-critic from new interaction. Training-time real-time chunking (RTC) conditions subsequent action generation on committed commands after online adjustment, allowing inference and execution to overlap. Experiments cover five precise manipulation tasks across multiple robot platforms, including the AgileX PiPER, AgileX PiPER-X, and Maker H01. All reported online runs reach a trailing window of 10 successful attempts, first attained between episodes 27 and 49. As a demonstration of performance, we performed at least 10 consecutive trials for each task, achieving a success rate close to 100% across all tasks. Recorded RSI sequences further demonstrate repeated practice, scene-dependent resets, and exception handling. The results demonstrate that the proposed framework can improve precise robotic manipulation through continuous interaction under both human supervision and autonomous supervision. Training code will be released.",
+        "abs_url": "https://arxiv.org/abs/2612.26856v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.26856v1",
+        "research_fit": 49,
+        "video_potential": 39,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "VLA",
+          "online reinforcement learning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "VLA"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "online reinforcement learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 12.2
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation"
+            ],
+            "location": "title",
+            "points": 18.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Learning policy",
+            "keywords": [
+              "reinforcement learning"
+            ],
+            "location": "abstract",
+            "points": 9.1
+          }
+        ]
+      }
+    },
+    {
+      "category": "rising_recent",
+      "reasons": [
+        "rising_score 86.3 ≥ 55.0",
+        "Robotics context: robot, robots, robotics, manipulation, vision-language-action",
+        "research_fit 32 ≥ 12",
+        "Source restricted to robotics_core (S4210169774)",
+        "Publication age 214 days",
+        "Paper age 214 days; citation velocity uses a 90-day floor",
+        "Smoothed citation velocity 5.83 citations/month",
+        "Field/year normalized citation percentile 0.998",
+        "OpenAlex FWCI 36.77",
+        "Observed snapshot growth 0.516 citations/day",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 86.3 = base 86.3 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7161279999",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7161279999",
+        "openalex_id": "W7161279999",
+        "base_arxiv_id": "2601.09512",
+        "doi": "10.1109/lra.2026.3693992",
+        "title": "CLARE: Continual Learning for Vision-Language-Action Models via Autonomous Adapter Routing and Expansion",
+        "authors": [
+          "Ralf Römer",
+          "Y Zhang",
+          "Yuming Li",
+          "Angela P. Schoellig"
+        ],
+        "abstract": "To teach robots complex manipulation tasks, it is now common practice to fine-tune a pre-trained vision-language-action model (VLA) on task-specific data. However, since this recipe updates existing representations, it is unsuitable for long-term operation in the real world, where robots must continually adapt to new tasks and environments while retaining the knowledge they have already acquired. Existing continual learning methods for robotics commonly require storing previous data (exemplars), struggle with long task sequences, or rely on task identifiers for deployment. To address these limitations, we propose CLARE, a general, parameter-efficient framework for exemplar-free continual learning with VLAs. CLARE introduces lightweight modular adapters into selected VLA modules and autonomously expands the model only where necessary when learning a new task, guided by layer-wise feature similarity. During deployment, an autoencoder-based routing mechanism dynamically activates the most relevant adapters without requiring task labels. Through extensive experiments on the LIBERO benchmark and five real-world tasks, we show that CLARE achieves high performance on new tasks without catastrophic forgetting of earlier tasks, significantly outperforming even exemplar-based methods.",
+        "publication_date": "2026-05-15",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T11307",
+            "display_name": "Domain Adaptation and Few-Shot Learning",
+            "score": 0.7645999789237976
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.21639999747276306
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.010499999858438969
+          }
+        ],
+        "cited_by_count": 41,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 40
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 1
+          }
+        ],
+        "fwci": 36.769,
+        "citation_normalized_percentile": 0.99753815,
+        "referenced_works": [
+          "W1991564165",
+          "W2060277733",
+          "W2560647685",
+          "W2581624817",
+          "W2734314755",
+          "W2737492962",
+          "W2770882886",
+          "W2788388592",
+          "W2898892019",
+          "W2947461406",
+          "W3001279689",
+          "W3036167779",
+          "W3117576675",
+          "W3135367836",
+          "W3168867926",
+          "W3199185513",
+          "W4225873172",
+          "W4303647933",
+          "W4319988532",
+          "W4327810158",
+          "W4366208220",
+          "W4385403811",
+          "W4385430674",
+          "W4387560526",
+          "W4387688013",
+          "W4390872297",
+          "W4399695759",
+          "W4400342812",
+          "W4401414844",
+          "W4401415287",
+          "W4401793915",
+          "W4402354047",
+          "W4402671950",
+          "W4404307047",
+          "W4407361604",
+          "W4411458553",
+          "W4413145346",
+          "W4413917998",
+          "W4414674749",
+          "W4414761587",
+          "W4414898213",
+          "W4417097560",
+          "W4417308429",
+          "W4417308971",
+          "W7105605013",
+          "W7133211372",
+          "W7133220882",
+          "W7133236469",
+          "W7135071036",
+          "W7160153491",
+          "W7197018432",
+          "W7237370443"
+        ],
+        "related_works": [
+          "W7162535456",
+          "W4416157228",
+          "W7127724211",
+          "W7162331955",
+          "W7163318657",
+          "W7204458710",
+          "W7169576848",
+          "W4417101780",
+          "W4415955379",
+          "W4417474423"
+        ],
+        "discovery_source": [
+          "rising_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-08-31T08:51:43",
+        "last_considered_at": "2026-12-17T19:19:29+08:00",
+        "recommended_at": "2026-12-17T19:19:29+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-14T17:53:47",
+        "openalex_url": "https://openalex.org/W7161279999",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3693992",
+        "open_access_url": "https://doi.org/10.1109/lra.2026.3693992",
+        "pdf_url": null,
+        "research_fit": 32,
+        "video_potential": 35,
+        "matched_topics": [
+          "vla_robot_foundation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "historical_value_score": 77.6,
+        "historical_score_components": {
+          "research_relevance": 32.0,
+          "recency": 100.0,
+          "normalized_citation": 99.8,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 100.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.2%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 36.77",
+          "近年年均 OpenAlex 引用 20.5（无更早窗口可比较）",
+          "标题、类型或主题元数据命中综述/教程/知识地图规则",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": true,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": 86.3,
+        "rising_score_components": {
+          "research_relevance": 32.0,
+          "citation_velocity": 100.0,
+          "normalized_citation": 99.8,
+          "fwci": 100.0,
+          "observed_growth": 100.0
+        },
+        "rising_score_reasons": [
+          "Robotics context: robot, robots, robotics, manipulation, vision-language-action",
+          "research_fit 32 ≥ 12",
+          "Source restricted to robotics_core (S4210169774)",
+          "Publication age 214 days",
+          "Paper age 214 days; citation velocity uses a 90-day floor",
+          "Smoothed citation velocity 5.83 citations/month",
+          "Field/year normalized citation percentile 0.998",
+          "OpenAlex FWCI 36.77",
+          "Observed snapshot growth 0.516 citations/day"
+        ],
+        "rising_updated_at": "2026-12-15T01:53:29+08:00",
+        "rising_age_days": 214,
+        "rising_citation_velocity": 5.831,
+        "rising_observed_growth": {
+          "recent": {
+            "prior_captured_at": "2026-12-07T19:57:50+08:00",
+            "elapsed_days": 7.25,
+            "citation_delta": 3,
+            "citations_per_day": 0.414
+          },
+          "approximately_28_day": {
+            "prior_captured_at": "2026-11-16T18:04:01+08:00",
+            "elapsed_days": 28.33,
+            "citation_delta": 20,
+            "citations_per_day": 0.7061
+          },
+          "blended_citations_per_day": 0.5162
+        }
+      },
+      "core_topics": [
+        "vla_robot_foundation"
+      ],
+      "subtopics": [],
+      "document_type": "benchmark",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 86.3,
+      "recommendation_utility": 86.3,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2601.09512",
+        "base_id": "2601.09512",
+        "version": 1,
+        "title": "CLARE: Continual Learning for Vision-Language-Action Models via Autonomous Adapter Routing and Expansion",
+        "authors": [
+          "Ralf Römer",
+          "Y Zhang",
+          "Yuming Li",
+          "Angela P. Schoellig"
+        ],
+        "published": "2026-05-15T00:00:00Z",
+        "updated": "2026-05-15T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "To teach robots complex manipulation tasks, it is now common practice to fine-tune a pre-trained vision-language-action model (VLA) on task-specific data. However, since this recipe updates existing representations, it is unsuitable for long-term operation in the real world, where robots must continually adapt to new tasks and environments while retaining the knowledge they have already acquired. Existing continual learning methods for robotics commonly require storing previous data (exemplars), struggle with long task sequences, or rely on task identifiers for deployment. To address these limitations, we propose CLARE, a general, parameter-efficient framework for exemplar-free continual learning with VLAs. CLARE introduces lightweight modular adapters into selected VLA modules and autonomously expands the model only where necessary when learning a new task, guided by layer-wise feature similarity. During deployment, an autoencoder-based routing mechanism dynamically activates the most relevant adapters without requiring task labels. Through extensive experiments on the LIBERO benchmark and five real-world tasks, we show that CLARE achieves high performance on new tasks without catastrophic forgetting of earlier tasks, significantly outperforming even exemplar-based methods.",
+        "abs_url": "https://arxiv.org/abs/2601.09512",
+        "pdf_url": "https://arxiv.org/pdf/2601.09512",
+        "research_fit": 32,
+        "video_potential": 35,
+        "matched_topics": [
+          "vla_robot_foundation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "review_knowledge_map",
+      "reasons": [
+        "机器人语境：robot, robots, robotic, robotics, manipulation, humanoid, loco-manipulation",
+        "research_fit 51 ≥ 18",
+        "核心方向：humanoid_loco_manipulation, robot_learning_posttraining",
+        "特定关键词：humanoid locomotion, locomotion and manipulation, humanoid robotics, loco-manipulation, motion planning, contact planning, whole-body control",
+        "historical_value_score 79.4 ≥ 50.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 0.2%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 32.15",
+        "近年年均 OpenAlex 引用 12.0（无更早窗口可比较）",
+        "标题、类型或主题元数据命中综述/教程/知识地图规则",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-08-24T03:32:01",
+        "Detected subtopics: loco_manipulation, motion_planning, whole_body_control",
+        "Personal domain affinity: preferred (+6; matched humanoid, loco-manipulation)",
+        "Subtopic: loco_manipulation, whole_body_control",
+        "Recently recommended: 6 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = motion_planning",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 81.2 = base 79.4 + affinity +6 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7140452175",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7140452175",
+        "openalex_id": "W7140452175",
+        "base_arxiv_id": null,
+        "doi": "10.1109/tmech.2025.3579247",
+        "title": "Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning",
+        "authors": [
+          "Zhaoyuan Gu",
+          "Junheng Li",
+          "Wenlan Shen",
+          "Wenhao Yu",
+          "Zhaoming Xie",
+          "Stephen McCrory",
+          "Xianyi Cheng",
+          "Abdulaziz Shamsah",
+          "Robert J. Griffin",
+          "C. Karen Liu",
+          "Abderrahmane Kheddar",
+          "Xue Bin Peng",
+          "Yuke Zhu",
+          "Guanya Shi",
+          "Quan Nguyen",
+          "Gordon Cheng",
+          "Huijun Gao",
+          "Ye Zhao"
+        ],
+        "abstract": "Humanoid robots hold great potential to perform various human-level skills, involving unified locomotion and manipulation in real-world settings. Driven by advances in machine learning and the strength of existing model-based approaches, these capabilities have progressed rapidly, but often separately. This survey offers a comprehensive overview of the state-of-the-art in humanoid locomotion and manipulation, with a focus on control, planning, and learning methods. We first review the model-based methods that have been the backbone of humanoid robotics for the past three decades. We discuss contact planning, motion planning, and whole-body control, highlighting the tradeoffs between model fidelity and computational efficiency. Then, the focus is shifted to examine emerging learning-based methods, with an emphasis on reinforcement and imitation learning that enhance the robustness and versatility of loco-manipulation skills. Furthermore, we assess the potential of integrating foundation models with humanoid embodiments to enable the development of generalist humanoid agents. This survey also highlights the emerging role of tactile sensing, particularly whole-body tactile feedback, as a crucial modality for handling contact-rich interactions. Finally, we compare the strengths and limitations of model-based and learning-based paradigms from multiple perspectives, such as robustness, computational efficiency, versatility, and generalizability, and suggest potential solutions to existing challenges.",
+        "publication_date": "2026-03-26",
+        "publication_year": 2026,
+        "source_name": "IEEE/ASME Transactions on Mechatronics",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10879",
+            "display_name": "Robotic Locomotion and Control",
+            "score": 0.6565999984741211
+          },
+          {
+            "id": "https://openalex.org/T10709",
+            "display_name": "Social Robot Interaction and HRI",
+            "score": 0.10199999809265137
+          },
+          {
+            "id": "https://openalex.org/T12290",
+            "display_name": "Human Motion and Animation",
+            "score": 0.05209999904036522
+          }
+        ],
+        "cited_by_count": 12,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 12
+          }
+        ],
+        "fwci": 32.1547,
+        "citation_normalized_percentile": 0.99827416,
+        "referenced_works": [
+          "W102778925",
+          "W1502712385",
+          "W1504362584",
+          "W1560450306",
+          "W1617153945",
+          "W1639534865",
+          "W1891170951",
+          "W1945123189",
+          "W1963573260",
+          "W1970495039",
+          "W1973195195",
+          "W1974305624",
+          "W1979709633",
+          "W1995199698",
+          "W2019606703",
+          "W2021314974",
+          "W2029058516",
+          "W2033480951",
+          "W2042408133",
+          "W2055187690",
+          "W2061983716",
+          "W2067213437",
+          "W2084615382",
+          "W2087412549",
+          "W2087617385",
+          "W2096001037",
+          "W2101340954",
+          "W2102162941",
+          "W2104479525",
+          "W2112337604",
+          "W2123365775",
+          "W2123951871",
+          "W2128848325",
+          "W2129984848",
+          "W2133859362",
+          "W2141042553",
+          "W2143729862",
+          "W2147168033",
+          "W2150317946",
+          "W2153577013",
+          "W2155307968",
+          "W2158370675",
+          "W2158623817",
+          "W2158782408",
+          "W2160205694",
+          "W2164032318",
+          "W2171130677",
+          "W2210408922",
+          "W2280090643",
+          "W2335044248",
+          "W2399015533",
+          "W2409421274",
+          "W2413365548",
+          "W2461181622",
+          "W2491934829",
+          "W2562736583",
+          "W2567455162",
+          "W2588016079",
+          "W2739203437",
+          "W2752199592",
+          "W2755682944",
+          "W2763052367",
+          "W2775635818",
+          "W2806547618",
+          "W2812031262",
+          "W28293053",
+          "W2840346287",
+          "W2850053679",
+          "W2892206620",
+          "W2894766094",
+          "W2896690662",
+          "W2900391154",
+          "W2904019300",
+          "W2905541462",
+          "W2908802515",
+          "W2914653242",
+          "W2914981446",
+          "W2946514473",
+          "W2947984804",
+          "W2949582037",
+          "W2963315892",
+          "W2963669336",
+          "W2964114602",
+          "W2966691925",
+          "W2967936796",
+          "W2969111820",
+          "W2969147804",
+          "W2971268498",
+          "W2971856312",
+          "W2973229164",
+          "W2986578974",
+          "W2986736840",
+          "W2991032472",
+          "W2999253226",
+          "W3000152817",
+          "W3003535010",
+          "W3008303301",
+          "W3010768390",
+          "W3011137165",
+          "W3016956161",
+          "W3035967838",
+          "W3039843183",
+          "W3044967063",
+          "W3048474702",
+          "W3089535104",
+          "W3090143443",
+          "W3093175803",
+          "W3093481944",
+          "W3096831136",
+          "W3098142208",
+          "W3109186372",
+          "W3112669067",
+          "W3123619040",
+          "W3126321819",
+          "W3131628257",
+          "W3143373178",
+          "W3147968035",
+          "W3163283046",
+          "W3165940900",
+          "W3169802677",
+          "W3171189531",
+          "W3175270462",
+          "W3176539729",
+          "W3190941931",
+          "W3199300111",
+          "W3202328163",
+          "W3206363598",
+          "W4200493783",
+          "W4206215385",
+          "W4210990956",
+          "W4214863073",
+          "W4223604247",
+          "W4225774941",
+          "W4226129942",
+          "W4231136072",
+          "W4242210259",
+          "W4283206712",
+          "W4285028015",
+          "W4292231110",
+          "W4307572631",
+          "W4311448205",
+          "W4312783246",
+          "W4315490076",
+          "W4318953217",
+          "W4319787917",
+          "W4320920759",
+          "W4367016688",
+          "W4368755539",
+          "W4376109419",
+          "W4378697124",
+          "W4379507295",
+          "W4380606960",
+          "W4382935639",
+          "W4383097434",
+          "W4383097638",
+          "W4383108457",
+          "W4383108655",
+          "W4383108816",
+          "W4385027469",
+          "W4385062991",
+          "W4385245566",
+          "W4385430486",
+          "W4385430679",
+          "W4385486316",
+          "W4386038305",
+          "W4386065350",
+          "W4386136919",
+          "W4386766454",
+          "W4387197141",
+          "W4387623672",
+          "W4387666110",
+          "W4387682164",
+          "W4388505252",
+          "W4389160701",
+          "W4389339329",
+          "W4389400858",
+          "W4389666980",
+          "W4390480938",
+          "W4390480962",
+          "W4390872031",
+          "W4390938336",
+          "W4391305509",
+          "W4391309699",
+          "W4392650763",
+          "W4394674699",
+          "W4394872716",
+          "W4396243545",
+          "W4396910086",
+          "W4400582110",
+          "W4400946831",
+          "W4401109371",
+          "W4401413688",
+          "W4401413934",
+          "W4401414436",
+          "W4401414990",
+          "W4401415075",
+          "W4401415103",
+          "W4401415287",
+          "W4401416158",
+          "W4401416192",
+          "W4402350775",
+          "W4402353985",
+          "W4402354011",
+          "W4402354017",
+          "W4402354036",
+          "W4402354114",
+          "W4402354138",
+          "W4402727748",
+          "W4402890475",
+          "W4403337227",
+          "W4403741606",
+          "W4404711583",
+          "W4404953355",
+          "W4404953726",
+          "W4404953792",
+          "W4405785208",
+          "W4405786041",
+          "W4406779533",
+          "W4407403136",
+          "W4408998144",
+          "W4409395271",
+          "W4410879364",
+          "W4411599636",
+          "W4412605573",
+          "W4412971564",
+          "W4413918266",
+          "W4413925671",
+          "W4413947089",
+          "W4414051111",
+          "W4414079054",
+          "W4415072190",
+          "W4415121671",
+          "W4416553072",
+          "W4416748876",
+          "W4416749553",
+          "W566530810",
+          "W59441132",
+          "W7133196460",
+          "W7133235749",
+          "W770013183",
+          "W971303027"
+        ],
+        "related_works": [],
+        "discovery_source": [
+          "knowledge_map_search:humanoid locomotion manipulation survey",
+          "topic_search:humanoid locomotion and manipulation",
+          "topic_search:humanoid locomotion manipulation survey"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-08-04T00:25:08",
+        "last_considered_at": "2026-12-17T19:19:29+08:00",
+        "recommended_at": "2026-12-17T19:19:29+08:00",
+        "recommendation_count": 4,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-08-24T03:32:01",
+        "openalex_url": "https://openalex.org/W7140452175",
+        "landing_page_url": "https://doi.org/10.1109/tmech.2025.3579247",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 51,
+        "video_potential": 60,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_learning_posttraining",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "humanoid locomotion",
+          "locomotion and manipulation",
+          "humanoid robotics",
+          "loco-manipulation",
+          "imitation learning",
+          "motion planning",
+          "contact planning",
+          "whole-body control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "humanoid locomotion",
+              "locomotion and manipulation",
+              "humanoid robotics",
+              "loco-manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "motion planning",
+              "contact planning",
+              "whole-body control"
+            ],
+            "location": "abstract",
+            "points": 7.8
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotic, robotics, manipulation, humanoid, loco-manipulation"
+          }
+        ],
+        "historical_value_score": 79.4,
+        "historical_score_components": {
+          "research_relevance": 51.0,
+          "recency": 100.0,
+          "normalized_citation": 99.8,
+          "fwci": 100.0,
+          "citation_momentum": 60.0,
+          "seed_provenance": null,
+          "work_signal": 100.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.2%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 32.15",
+          "近年年均 OpenAlex 引用 12.0（无更早窗口可比较）",
+          "标题、类型或主题元数据命中综述/教程/知识地图规则",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": true,
+        "source_id": null,
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "humanoid_loco_manipulation",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [
+        "loco_manipulation",
+        "motion_planning",
+        "whole_body_control"
+      ],
+      "document_type": "survey",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 79.4,
+      "recommendation_utility": 81.2,
+      "days_since_same_subtopic": 2,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7140452175",
+        "base_id": "openalex:W7140452175",
+        "version": 1,
+        "title": "Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning",
+        "authors": [
+          "Zhaoyuan Gu",
+          "Junheng Li",
+          "Wenlan Shen",
+          "Wenhao Yu",
+          "Zhaoming Xie",
+          "Stephen McCrory",
+          "Xianyi Cheng",
+          "Abdulaziz Shamsah",
+          "Robert J. Griffin",
+          "C. Karen Liu",
+          "Abderrahmane Kheddar",
+          "Xue Bin Peng",
+          "Yuke Zhu",
+          "Guanya Shi",
+          "Quan Nguyen",
+          "Gordon Cheng",
+          "Huijun Gao",
+          "Ye Zhao"
+        ],
+        "published": "2026-03-26T00:00:00Z",
+        "updated": "2026-03-26T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Humanoid robots hold great potential to perform various human-level skills, involving unified locomotion and manipulation in real-world settings. Driven by advances in machine learning and the strength of existing model-based approaches, these capabilities have progressed rapidly, but often separately. This survey offers a comprehensive overview of the state-of-the-art in humanoid locomotion and manipulation, with a focus on control, planning, and learning methods. We first review the model-based methods that have been the backbone of humanoid robotics for the past three decades. We discuss contact planning, motion planning, and whole-body control, highlighting the tradeoffs between model fidelity and computational efficiency. Then, the focus is shifted to examine emerging learning-based methods, with an emphasis on reinforcement and imitation learning that enhance the robustness and versatility of loco-manipulation skills. Furthermore, we assess the potential of integrating foundation models with humanoid embodiments to enable the development of generalist humanoid agents. This survey also highlights the emerging role of tactile sensing, particularly whole-body tactile feedback, as a crucial modality for handling contact-rich interactions. Finally, we compare the strengths and limitations of model-based and learning-based paradigms from multiple perspectives, such as robustness, computational efficiency, versatility, and generalizability, and suggest potential solutions to existing challenges.",
+        "abs_url": "https://doi.org/10.1109/tmech.2025.3579247",
+        "pdf_url": "",
+        "research_fit": 51,
+        "video_potential": 60,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_learning_posttraining",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "humanoid locomotion",
+          "locomotion and manipulation",
+          "humanoid robotics",
+          "loco-manipulation",
+          "imitation learning",
+          "motion planning",
+          "contact planning",
+          "whole-body control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "humanoid locomotion",
+              "locomotion and manipulation",
+              "humanoid robotics",
+              "loco-manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "motion planning",
+              "contact planning",
+              "whole-body control"
+            ],
+            "location": "abstract",
+            "points": 7.8
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotic, robotics, manipulation, humanoid, loco-manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robots, robotics, manipulation",
+        "research_fit 30 ≥ 18",
+        "核心方向：world_model_embodied_reasoning",
+        "特定关键词：long-horizon manipulation",
+        "historical_value_score 42.1 ≥ 42.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 100.0%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 0.00",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-12-14T17:53:00",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 42.1 = base 42.1 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7242459398",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7242459398",
+        "openalex_id": "W7242459398",
+        "base_arxiv_id": null,
+        "doi": "10.1177/02783649261510087",
+        "title": "Differentiable skill optimisation for long-horizon manipulation of granular materials",
+        "authors": [
+          "Minglun Wei",
+          "Xintong Yang",
+          "Yu‐Kun Lai",
+          "Ze Ji"
+        ],
+        "abstract": "Granular material manipulation, especially transport tasks, poses significant challenges for robots due to discontinuous particle dynamics and long-horizon dependencies. Existing methods primarily rely on feedback heuristics or surrogate models, but combining accurate dynamics modelling with effective long-horizon optimisation remains challenging. We propose a differentiable optimisation framework for long-horizon granular transport, built on a high-fidelity granular material simulator. The framework is extended with parameterised skills and differentiable skill-to-action mappings. We further introduce a region-based loss that provides stable and task-aligned supervision, a staged backpropagation strategy that mitigates long-horizon optimisation challenges while preserving end-to-end training, and stabilisation techniques combining gradient clipping, correction, masking, and parameter interpolation. Experiments in simulation and on a real robot show that our method achieves lower loss, higher transport efficiency, and improved stability than a range of optimisation- and learning-based baselines, generalises across variations in material properties and target-region configurations in transport tasks, effectively addresses long-horizon objectives that have received limited attention in prior work, transfers reliably to real-world sand manipulation, and is supported by extensive ablations on the proposed loss, backpropagation scheme, and stabilisation components.",
+        "publication_date": "2026-12-03",
+        "publication_year": 2026,
+        "source_name": "The International Journal of Robotics Research",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.8848000168800354
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.1080000028014183
+          },
+          {
+            "id": "https://openalex.org/T10868",
+            "display_name": "Soft Robotics and Applications",
+            "score": 0.0008999999845400453
+          }
+        ],
+        "cited_by_count": 0,
+        "counts_by_year": [],
+        "fwci": 0.0,
+        "citation_normalized_percentile": 0.0,
+        "referenced_works": [
+          "W2022566626",
+          "W2110762409",
+          "W2112036188",
+          "W2141664020",
+          "W2150330033",
+          "W2173248099",
+          "W2465888780",
+          "W2468062401",
+          "W2754876573",
+          "W2781726626",
+          "W2787938642",
+          "W2794663059",
+          "W2810873357",
+          "W2895524695",
+          "W2899466959",
+          "W2902991331",
+          "W2970803838",
+          "W2977371611",
+          "W2978940263",
+          "W2982437637",
+          "W3007950057",
+          "W3012354956",
+          "W3034655405",
+          "W3101287459",
+          "W3127082165",
+          "W3134939669",
+          "W3185855727",
+          "W3204169784",
+          "W3207571032",
+          "W3208117044",
+          "W4224879709",
+          "W4285818216",
+          "W4310297571",
+          "W4311805697",
+          "W4312950351",
+          "W4322616306",
+          "W4323556769",
+          "W4384519313",
+          "W4385430450",
+          "W4385430528",
+          "W4386090379",
+          "W4386501368",
+          "W4387947630",
+          "W4388328734",
+          "W4388444310",
+          "W4389339365",
+          "W4389665473",
+          "W4393904128",
+          "W4399989579",
+          "W4401417270",
+          "W4403863376",
+          "W4404308601",
+          "W4404315869",
+          "W4408166072",
+          "W4410220565",
+          "W4413925306",
+          "W4415624389",
+          "W4415795468",
+          "W4416748702",
+          "W4416749568",
+          "W7238553037"
+        ],
+        "related_works": [
+          "W4226396459",
+          "W4388328734",
+          "W4389665517",
+          "W4401417270",
+          "W4404315869",
+          "W4413925306",
+          "W4414816911",
+          "W4415624389",
+          "W4416748702",
+          "W7055308545"
+        ],
+        "discovery_source": [
+          "journal_search:The International Journal of Robotics Research"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-12-07T11:56:58",
+        "last_considered_at": "2026-12-17T19:19:29+08:00",
+        "recommended_at": "2026-12-17T19:19:29+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-14T17:53:00",
+        "openalex_url": "https://openalex.org/W7242459398",
+        "landing_page_url": "https://doi.org/10.1177/02783649261510087",
+        "open_access_url": "https://orca.cardiff.ac.uk/id/eprint/191523/1/DifferentiableSkillOptimisation_IJRR.pdf",
+        "pdf_url": "https://orca.cardiff.ac.uk/id/eprint/191523/1/DifferentiableSkillOptimisation_IJRR.pdf",
+        "research_fit": 30,
+        "video_potential": 50,
+        "matched_topics": [
+          "world_model_embodied_reasoning"
+        ],
+        "matched_keywords": [
+          "long-horizon manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation"
+          }
+        ],
+        "historical_value_score": 42.1,
+        "historical_score_components": {
+          "research_relevance": 30.0,
+          "recency": 100.0,
+          "normalized_citation": 0.0,
+          "fwci": 0.0,
+          "citation_momentum": null,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 100.0%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 0.00",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S73484101",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "world_model_embodied_reasoning"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 42.1,
+      "recommendation_utility": 42.1,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7242459398",
+        "base_id": "openalex:W7242459398",
+        "version": 1,
+        "title": "Differentiable skill optimisation for long-horizon manipulation of granular materials",
+        "authors": [
+          "Minglun Wei",
+          "Xintong Yang",
+          "Yu‐Kun Lai",
+          "Ze Ji"
+        ],
+        "published": "2026-12-03T00:00:00Z",
+        "updated": "2026-12-03T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Granular material manipulation, especially transport tasks, poses significant challenges for robots due to discontinuous particle dynamics and long-horizon dependencies. Existing methods primarily rely on feedback heuristics or surrogate models, but combining accurate dynamics modelling with effective long-horizon optimisation remains challenging. We propose a differentiable optimisation framework for long-horizon granular transport, built on a high-fidelity granular material simulator. The framework is extended with parameterised skills and differentiable skill-to-action mappings. We further introduce a region-based loss that provides stable and task-aligned supervision, a staged backpropagation strategy that mitigates long-horizon optimisation challenges while preserving end-to-end training, and stabilisation techniques combining gradient clipping, correction, masking, and parameter interpolation. Experiments in simulation and on a real robot show that our method achieves lower loss, higher transport efficiency, and improved stability than a range of optimisation- and learning-based baselines, generalises across variations in material properties and target-region configurations in transport tasks, effectively addresses long-horizon objectives that have received limited attention in prior work, transfers reliably to real-world sand manipulation, and is supported by extensive ablations on the proposed loss, backpropagation scheme, and stabilisation components.",
+        "abs_url": "https://doi.org/10.1177/02783649261510087",
+        "pdf_url": "https://orca.cardiff.ac.uk/id/eprint/191523/1/DifferentiableSkillOptimisation_IJRR.pdf",
+        "research_fit": 30,
+        "video_potential": 50,
+        "matched_topics": [
+          "world_model_embodied_reasoning"
+        ],
+        "matched_keywords": [
+          "long-horizon manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
