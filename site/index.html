@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
-  <title>Paper Radar — 2026-12-17</title>
+  <title>Paper Radar — 2026-12-18</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/reader.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="shell header-row">
       <div class="title-block">
         <h1>Paper Radar</h1>
-        <p class="header-updated">2026-12-17 19:19</p>
+        <p class="header-updated">2026-12-18 18:44</p>
       </div>
     </div>
   </header>
@@ -31,159 +31,198 @@
     </div>
 
     <section class="recommendations" aria-label="Today's selected papers">
-      <article class="paper-card" id="arxiv:2612.26856" data-paper-id="arxiv:2612.26856" data-category="frontier_recent">
+      <article class="paper-card" id="arxiv:2612.28606" data-paper-id="arxiv:2612.28606" data-category="frontier_recent">
         <div class="card-topline">
           <span class="category category--frontier_recent">前沿新论文</span>
-          <span class="arxiv-id">2612.26856v1</span>
+          <span class="arxiv-id">2612.28606v1</span>
         </div>
-        <h3>GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation</h3>
-        <p class="authors">GigaBrain Team, Angen Ye, Guan Huang, Hengyu Zhong, Kai Liu, Lv Feng, Pengfei Yi, Weijie Ke, Xiaofeng Wang, Xinze Chen, Yang Wang, Yifei Nie, Yun Ye, Zheng Zhu</p>
+        <h3>Graph2Act-VLA: Enhancing Long-Horizon Manipulation with Object-Centric Graph Representations of Stage Goals</h3>
+        <p class="authors">Shuai Shao, Yao Li, Chenxi Li, Yuxuan Xiao, WeiKai Shi, Wuyang Zhang</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-12-16 23:58 Asia/Shanghai</span>
+          <span><b>Published</b> 2026-12-17 21:07 Asia/Shanghai</span>
           <span><b>Categories</b> cs.RO</span>
         </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>GigaBrain-R0 targets precise manipulation by adapting learned skills to deployment poses, contacts, and execution errors through online reinforcement learning. Its two-stage design builds a manipulation prior with joint action and task-progress supervision, then freezes the VLA and progress branch while updating a lightweight actor-critic; Human-in-the-Loop and Agent-in-the-Loop modes support Recursive Self-Improvement, with a fixed GPT-6 Astra supervisor assessing outcomes, resetting scenes, and handling unexpected states. Training-time real-time chunking conditions later action generation on committed commands so inference and execution overlap. Across five tasks and multiple robot platforms, all reported online runs reached a trailing window of 10 successful attempts between episodes 27 and 49, and at least 10 consecutive trials per task yielded success rates close to 100%; inspect the supervisor&#39;s role and the chunking interface.</p>
+          <p>Graph2Act-VLA targets long-horizon manipulation, where semantic subtasks lack object-state constraints and subgoal images carry irrelevant background. It represents each stage goal as a Subgoal Object-State Graph with object-position nodes and pairwise spatial edges, then uses an Object-Slot Goal Prediction (OSGP) module to encode goals as tokens and a Coarse Motion Guidance (CMG) module to predict coarse 3D waypoints before fine action chunks. The abstract reports mean success rates of 62.4% across seven simulation tasks and 73.5% across four real-world tasks, exceeding the strongest baselines by 9.7 and 22.5 percentage points. Inspect how graph goals are grounded and how coarse waypoints constrain action generation.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 前沿新论文</span>
-            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Robot Learning &amp; Policy Post-Training</span>
-<span><b>Utility</b> 49.0 (base 49.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, World Models &amp; Embodied Reasoning</span>
+<span><b>Utility</b> 82.0 (base 82.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
           </div>
           <ul>
-<li>research_fit 49 ≥ 40</li><li>Core topics matched: vla_robot_foundation, robot_learning_posttraining</li><li>Specific keywords matched: VLA</li><li>Diversity topic: vla_robot_foundation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 49.0 = base 49.0 + affinity +0 + redundancy -0</li>          </ul>
+<li>research_fit 82 ≥ 40</li><li>Core topics matched: vla_robot_foundation, world_model_embodied_reasoning</li><li>Specific keywords matched: VLA, vision-language-action, action expert, long-horizon manipulation</li><li>Diversity topic: vla_robot_foundation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 82.0 = base 82.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Precise robotic manipulation requires adapting learned skills to the poses, contacts, and execution errors encountered in deployment. We present GigaBrain-R0, a flexible and effective online reinforcement learning framework for precise robotic manipulation that supports both Human-in-the-Loop (HIL) and Agent-in-the-Loop (AIL), with AIL enabling Recursive Self-Improvement (RSI). For robotic RSI, we use a fixed GPT-6 Astra supervisor to assess task outcomes, reset the scene and robot arm, and handle unexpected states, enabling continuous experience collection and autonomous evolution. GigaBrain-R0 consists of two stages: offline preparation and online learning. During offline preparation, joint action and task-progress supervision establishes a manipulation prior, reusable task features, and progress estimates. Online learning freezes the VLA and progress branch and updates a lightweight actor-critic from new interaction. Training-time real-time chunking (RTC) conditions subsequent action generation on committed commands after online adjustment, allowing inference and execution to overlap. Experiments cover five precise manipulation tasks across multiple robot platforms, including the AgileX PiPER, AgileX PiPER-X, and Maker H01. All reported online runs reach a trailing window of 10 successful attempts, first attained between episodes 27 and 49. As a demonstration of performance, we performed at least 10 consecutive trials for each task, achieving a success rate close to 100% across all tasks. Recorded RSI sequences further demonstrate repeated practice, scene-dependent resets, and exception handling. The results demonstrate that the proposed framework can improve precise robotic manipulation through continuous interaction under both human supervision and autonomous supervision. Training code will be released.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>Recent Vision-Language-Action (VLA) models have explored intermediate subgoal representations to guide action generation in long-horizon manipulation. However, existing representations face a fundamental trade-off: semantic subtasks provide concise task descriptions but lack explicit object-state and spatial constraints at the subgoal stage, whereas subgoal images capture complete target object configurations but introduce task-irrelevant background information. To address these limitations, we propose Graph2Act-VLA, a VLA model that learns object-centric stage goals to guide coarse-to-fine action generation. Specifically, we represent each stage goal as a Subgoal Object-State Graph, where nodes encode target object positions and edges capture pairwise spatial relations, providing a compact representation of desired object configurations without reconstructing entire target scenes. An Object-Slot Goal Prediction (OSGP) module encodes these structured goals into intermediate tokens for VLA policy conditioning. To translate object-level goals into actionable motion guidance, a Coarse Motion Guidance (CMG) module in the action expert predicts coarse 3D waypoints towards the stage goal, which guide fine-grained action chunk generation. Extensive experiments across seven simulation tasks and four long-horizon real-world tasks demonstrate that Graph2Act-VLA achieves mean manipulation success rates of 62.4% and 73.5%, respectively, outperforming the strongest baselines by 9.7 and 22.5 percentage points. Ablation studies further validate the benefits of structured subgoal representations and coarse-to-fine action generation.</p></details>
         <div class="actions">
-          <a href="https://arxiv.org/abs/2612.26856v1" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://arxiv.org/pdf/2612.26856v1" target="_blank" rel="noopener noreferrer">PDF</a>
-          <a href="https://arxiv.org/bibtex/2612.26856" target="_blank" rel="noopener noreferrer">BibTeX</a>
+          <a href="https://arxiv.org/abs/2612.28606v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.28606v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.28606" target="_blank" rel="noopener noreferrer">BibTeX</a>
         </div>
-        <button type="button" class="save-button" data-paper-id="arxiv:2612.26856" data-title="GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.28606" data-title="Graph2Act-VLA: Enhancing Long-Horizon Manipulation with Object-Centric Graph Representations of Stage Goals" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.26856" data-title="GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.28606" data-title="Graph2Act-VLA: Enhancing Long-Horizon Manipulation with Object-Centric Graph Representations of Stage Goals" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
         <span class="dismiss-hint" role="status"></span>
       </article>
-      <article class="paper-card" id="openalex:W7161279999" data-paper-id="openalex:W7161279999" data-category="rising_recent">
+      <article class="paper-card" id="arxiv:2612.29261" data-paper-id="arxiv:2612.29261" data-category="frontier_recent">
         <div class="card-topline">
-          <span class="category category--rising_recent">近期升温</span>
-          <span class="arxiv-id">W7161279999</span>
+          <span class="category category--frontier_recent">前沿新论文</span>
+          <span class="arxiv-id">2612.29261v1</span>
         </div>
-        <h3>CLARE: Continual Learning for Vision-Language-Action Models via Autonomous Adapter Routing and Expansion</h3>
-        <p class="authors">Ralf Römer, Y Zhang, Yuming Li, Angela P. Schoellig</p>
+        <h3>Imitative Autonomous Play for Robotic World Model Data Collection</h3>
+        <p class="authors">Albert J. Zhai, Huang Huang, Yide Shentu, Philipp Wu</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-05-15</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
+          <span><b>Published</b> 2026-12-18 01:55 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO, cs.CV, cs.LG</span>
+        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>CLARE addresses continual learning for vision-language-action models, where task-specific fine-tuning can overwrite existing representations and existing methods often need stored exemplars, struggle with long task sequences, or require task identifiers. The framework inserts lightweight modular adapters into selected VLA modules and autonomously expands the model only where layer-wise feature similarity indicates necessity; an autoencoder-based routing mechanism activates relevant adapters at deployment without task labels. Experiments on the LIBERO benchmark and five real-world tasks report high performance on new tasks without catastrophic forgetting of earlier tasks, outperforming even exemplar-based methods. The technical point to inspect is how adapter expansion and routing are triggered and evaluated under long task sequences.</p>
+          <p>This paper addresses the cost of collecting diverse exploratory play data for training robot world models, which otherwise relies on human teleoperation. It investigates learning an autonomous play policy from a small amount of human-teleoperated play using behavior cloning, then measures the training utility of data collected by these imitative auto-play (IAP) policies against teleoperated play data. The abstract reports that IAP offers a promising pathway toward more efficient data collection with reduced human involvement, without quantitative results. The point to inspect is how training utility is measured and how much teleoperated data the imitative policy requires.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
-            <span><b>Category</b> 近期升温</span>
-            <span><b>Core topics</b> VLA &amp; Robot Foundation Models</span>
-<span><b>Utility</b> 86.3 (base 86.3)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 41</span>            <span><b>Rising score</b> 86.3</span>
-            <span><b>Paper age</b> 214 days</span>
-            <span><b>Citation percentile</b> 0.998</span>
-            <span><b>FWCI</b> 36.77</span>
-            <span><b>Citation velocity</b> 5.83 citations/month</span>
-            <span><b>Observed growth</b> 0.516 citations/day</span>
+            <span><b>Category</b> 前沿新论文</span>
+            <span><b>Core topics</b> World Models &amp; Embodied Reasoning, Robot Learning &amp; Policy Post-Training</span>
+<span><b>Utility</b> 63.0 (base 63.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
           </div>
           <ul>
-<li>rising_score 86.3 ≥ 55.0</li><li>Robotics context: robot, robots, robotics, manipulation, vision-language-action</li><li>research_fit 32 ≥ 12</li><li>Source restricted to robotics_core (S4210169774)</li><li>Publication age 214 days</li><li>Paper age 214 days; citation velocity uses a 90-day floor</li><li>Smoothed citation velocity 5.83 citations/month</li><li>Field/year normalized citation percentile 0.998</li><li>OpenAlex FWCI 36.77</li><li>Observed snapshot growth 0.516 citations/day</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 86.3 = base 86.3 + affinity +0 + redundancy -0</li>          </ul>
+<li>research_fit 63 ≥ 40</li><li>Core topics matched: world_model_embodied_reasoning, robot_learning_posttraining</li><li>Specific keywords matched: robotic world model</li><li>Diversity topic: world_model_embodied_reasoning</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 63.0 = base 63.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>To teach robots complex manipulation tasks, it is now common practice to fine-tune a pre-trained vision-language-action model (VLA) on task-specific data. However, since this recipe updates existing representations, it is unsuitable for long-term operation in the real world, where robots must continually adapt to new tasks and environments while retaining the knowledge they have already acquired. Existing continual learning methods for robotics commonly require storing previous data (exemplars), struggle with long task sequences, or rely on task identifiers for deployment. To address these limitations, we propose CLARE, a general, parameter-efficient framework for exemplar-free continual learning with VLAs. CLARE introduces lightweight modular adapters into selected VLA modules and autonomously expands the model only where necessary when learning a new task, guided by layer-wise feature similarity. During deployment, an autoencoder-based routing mechanism dynamically activates the most relevant adapters without requiring task labels. Through extensive experiments on the LIBERO benchmark and five real-world tasks, we show that CLARE achieves high performance on new tasks without catastrophic forgetting of earlier tasks, significantly outperforming even exemplar-based methods.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>World models enable robots to predict the dynamics of their environment, opening up new avenues for policy improvement and evaluation. One of the most important drivers for the accuracy of a world model is its training data -- a robust dynamics model requires training data that covers a diverse spectrum of physical interactions. A viable method for acquiring such training data is collecting exploratory &#34;play&#34; data through teleoperation. However, this is a costly approach due to the human labor required. In this work, we investigate the possibility of learning an autonomous play policy from a small amount of human-teleoperated play, using modern behavior cloning techniques. We measure the training utility of the data collected by such imitative auto-play (IAP) policies and compare it to teleoperated play data. The results show that IAP provides a promising pathway towards more efficient data collection with reduced human involvement.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7161279999" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2601.09512" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://doi.org/10.1109/lra.2026.3693992" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2601.09512" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7161279999" data-title="CLARE: Continual Learning for Vision-Language-Action Models via Autonomous Adapter Routing and Expansion" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <a href="https://arxiv.org/abs/2612.29261v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.29261v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.29261" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.29261" data-title="Imitative Autonomous Play for Robotic World Model Data Collection" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7161279999" data-title="CLARE: Continual Learning for Vision-Language-Action Models via Autonomous Adapter Routing and Expansion" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.29261" data-title="Imitative Autonomous Play for Robotic World Model Data Collection" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
         <span class="dismiss-hint" role="status"></span>
       </article>
-      <article class="paper-card" id="openalex:W7140452175" data-paper-id="openalex:W7140452175" data-category="review_knowledge_map">
+      <article class="paper-card" id="openalex:W7164186133" data-paper-id="openalex:W7164186133" data-category="journal_recent">
         <div class="card-topline">
-          <span class="category category--review_knowledge_map">综述 / 知识地图</span>
-          <span class="arxiv-id">W7140452175</span>
+          <span class="category category--journal_recent">期刊新论文</span>
+          <span class="arxiv-id">W7164186133</span>
         </div>
-        <h3>Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning</h3>
-        <p class="authors">Zhaoyuan Gu, Junheng Li, Wenlan Shen, Wenhao Yu, Zhaoming Xie, Stephen McCrory, Xianyi Cheng, Abdulaziz Shamsah, Robert J. Griffin, C. Karen Liu, Abderrahmane Kheddar, Xue Bin Peng, Yuke Zhu, Guanya Shi, Quan Nguyen, Gordon Cheng, Huijun Gao, Ye Zhao</p>
+        <h3>TacForeSight: Force-Guided Tactile Latent Prediction for Contact-Rich Manipulation</h3>
+        <p class="authors">Yujie Zang, Yuhang Zheng, 聂显, Yupeng Zheng, Shuai Tian, Songen Gu, Weize Li, Chen Gao, Zining Wang, Shuicheng Yan, Wenchao Ding</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-03-26</span>
-<span><b>Source</b> IEEE/ASME Transactions on Mechatronics</span><span><b>Reading focus</b> loco_manipulation, motion_planning, whole_body_control</span>        </div>
+          <span><b>Published</b> 2026-11-10</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> tactile_manipulation</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>This survey reviews humanoid locomotion and manipulation with a focus on control, planning, and learning, noting that these capabilities have often progressed separately. It covers model-based contact planning, motion planning, and whole-body control, including tradeoffs between model fidelity and computational efficiency, then examines reinforcement and imitation learning for robustness and versatility. It also assesses integrating foundation models with humanoid embodiments for generalist agents and highlights whole-body tactile feedback for contact-rich interactions. The synthesis compares model-based and learning-based paradigms across robustness, computational efficiency, versatility, and generalizability, and suggests solutions to existing challenges; use it as a knowledge map for loco-manipulation control and planning.</p>
+          <p>TacForeSight addresses contact-rich manipulation under dynamic contact transitions and complex surface geometries, where prior tactile or force-conditioned imitation methods rarely model the asymmetric spatiotemporal roles of global force and local tactile sensing. Its TacForce Predictor forecasts short-horizon tactile latent dynamics from dual-finger tactile observations conditioned on high-frequency wrist force and torque, while a Predictive Tactile-Conditioned Policy uses predicted latents as contact priors and fuses visuo-tactile features through tactile-guided gating. Real-robot experiments on five tasks and three perturbation settings show consistent gains over baselines, especially under dynamic disturbances, though no numbers are reported. Inspect the latent prediction horizon and real-time inference cost.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 期刊新论文</span>
+            <span><b>Core topics</b> Robot Learning &amp; Policy Post-Training, Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Subtopics</b> tactile_manipulation</span><span><b>Utility</b> 41.0 (base 41.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 33</span>          </div>
+          <ul>
+<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 41 ≥ 35</li><li>Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation</li><li>Specific keywords matched: contact-rich manipulation, visuo-tactile</li><li>Detected subtopics: tactile_manipulation</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 41.0 = base 41.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Contact-rich manipulation requires robots to continuously perceive and regulate evolving physical interactions under dynamic contact transitions or complex surface geometries. Recent imitation learning methods improve contact-aware control by incorporating tactile or force feedback, but they rarely model the asymmetric spatiotemporal roles of global force and local tactile sensing. To address this, we propose TacForeSight, a lightweight force-conditioned tactile foresight framework for real-time manipulation. The core component is TacForce Predictor, a force-conditioned tactile latent predictor that predicts short-horizon tactile latent dynamics from dual-finger tactile observations conditioned on high-frequency wrist force and torque signals. Another key component, the Predictive Tactile-Conditioned Policy, leverages the predicted latents as anticipatory contact priors, models the current-to-future tactile evolution via cross-attention, and adaptively fuses visuo-tactile features through a tactile-guided gating module. By forecasting purely within a compact latent space, TacForeSight enables proactive contact reasoning with efficient real-time inference suitable for high-frequency manipulation control. Real-robot experiments on five representative tasks and three in-process perturbation settings show that TacForeSight consistently outperforms baselines, especially under dynamic disturbances. All models and datasets will be made publicly available on the project website athttps://tacforesight.github.io/ProjectPage.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7164186133" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2606.11184" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2606.11184" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3751971" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2606.11184" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7164186133" data-title="TacForeSight: Force-Guided Tactile Latent Prediction for Contact-Rich Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7164186133" data-title="TacForeSight: Force-Guided Tactile Latent Prediction for Contact-Rich Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="arxiv:2612.28804" data-paper-id="arxiv:2612.28804" data-category="model_based_recent">
+        <div class="card-topline">
+          <span class="category category--model_based_recent">方法前沿</span>
+          <span class="arxiv-id">2612.28804v1</span>
+        </div>
+        <h3>SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning</h3>
+        <p class="authors">Zinan Liu, Zhaolin Men, Chengbo Yan, Qiutian Li, Yawei Li, Cheston Tan, Lin Wang</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-12-17 22:36 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO, cs.LG, cs.NE</span>
+<span><b>Reading focus</b> world_action_model, trajectory_optimization</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>SpikeWAM targets efficient closed-loop goal-reaching with world-action models, where repeated image encoding and trajectory optimization make frequent correction expensive. It couples a goal-conditioned inverse module that proposes action sequences with a recurrent forward predictor that evaluates candidates through latent rollouts, and adds Spike Population Search (SPS) to reoptimize the unexecuted plan over a shrinking horizon with a constant search budget; a training-free sigma-delta conversion of the frozen visual encoder enables incremental perception. On four LeWM goal-reaching tasks it reports 95.8% to 100% success, 10.0 to 31.0 percentage points above the default LeWM planner, with 43.9x fewer imagined transitions and 581x lower modelled energy. Inspect the spiking search and conversion assumptions.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 方法前沿</span>
+            <span><b>Core topics</b> World Models &amp; Embodied Reasoning</span>
+<span><b>Subtopics</b> world_action_model, trajectory_optimization</span><span><b>Utility</b> 53.8 (base 58.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>Recent overlap</b> -4.2</span>          </div>
+          <ul>
+<li>Recent model-based robotics paper: published within 14 days</li><li>Robotics context: robots</li><li>Strong method signals: trajectory_optimization</li><li>research_fit 58 ≥ 28</li><li>Detected subtopics: world_action_model, trajectory_optimization</li><li>Personal domain affinity: neutral (+0)</li><li>Subtopic: trajectory_optimization</li><li>Recently recommended: 5 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = world_action_model</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 53.8 = base 58.0 + affinity +0 + redundancy -4.2</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>World-action models (WAMs) enable robots to anticipate action outcomes but typically process closed-loop feedback in independent steps. This necessitates repeated image encoding and trajectory optimization, making frequent correction computationally expensive. By contrast, biological sensorimotor control efficiently combines sensory coding with internal prediction for adaptive behavior. Inspired by this, we propose SpikeWAM, a novel spiking world-action model for efficient goal-reaching under tight computational budgets. Our key idea is a coupled spiking forward-inverse architecture, where a goal-conditioned inverse module proposes an initial action sequence and a recurrent forward predictor evaluates candidates via independent latent rollouts. To refine these proposals, we introduce Spike Population Search (SPS), which leverages first-spike sampling and comparison-driven membrane updates to reoptimize the unexecuted plan over a shrinking horizon with a constant search budget. To minimize overhead, a training-free sigma-delta conversion of the frozen visual encoder enables incremental perception by reusing computation across observations. On four LeWM goal-reaching tasks, SpikeWAM achieves 95.8% to 100% success, outperforming the default LeWM planner by 10.0 to 31.0 percentage points while reducing imagined transitions by 43.9x and modelled energy by 581x (13.4 mJ per episode). On the multi-object OGBench-Scene, it exceeds a retrained LeWM by 8.3 points on goal-changing states at 443x lower energy. Under a ten-step observation delay, it maintains 92.8% to 93.6% success on PushT and Reacher, versus at most 9.6% and 50.8% without a world model. Project page: https://empactlab.github.io/SpikeWAM</p></details>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.28804v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.28804v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.28804" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.28804" data-title="SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.28804" data-title="SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W4403337227" data-paper-id="openalex:W4403337227" data-category="review_knowledge_map">
+        <div class="card-topline">
+          <span class="category category--review_knowledge_map">综述 / 知识地图</span>
+          <span class="arxiv-id">W4403337227</span>
+        </div>
+        <h3>Diffusion policy: Visuomotor policy learning via action diffusion</h3>
+        <p class="authors">Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin Burchfiel, Russ Tedrake, Shuran Song</p>
+        <div class="metadata">
+          <span><b>Published</b> 2024-10-11</span>
+<span><b>Source</b> The International Journal of Robotics Research</span><span><b>Reading focus</b> diffusion_flow_policy</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>Diffusion Policy represents a robot visuomotor policy as a conditional denoising diffusion process, learning the gradient of the action-distribution score function and iteratively optimizing actions through stochastic Langevin dynamics steps at inference. The paper benchmarks this formulation across 15 tasks from 4 robot manipulation benchmarks and reports an average improvement of 46.9% over existing state-of-the-art robot learning methods. It also presents technical components including receding horizon control, visual conditioning, and a time-series diffusion transformer, and argues the formulation handles multimodal action distributions, high-dimensional action spaces, and training stability. Inspect the benchmark protocol and the receding-horizon action execution details.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 综述 / 知识地图</span>
-            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Learning &amp; Policy Post-Training</span>
-<span><b>Subtopics</b> loco_manipulation, motion_planning, whole_body_control</span><span><b>Utility</b> 81.2 (base 79.4)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>Recent overlap</b> -4.2</span><span><b>OpenAlex citations</b> 12</span>          </div>
+            <span><b>Core topics</b> Robot Learning &amp; Policy Post-Training</span>
+<span><b>Subtopics</b> diffusion_flow_policy</span><span><b>Utility</b> 76.4 (base 76.4)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 469</span>          </div>
           <ul>
-<li>机器人语境：robot, robots, robotic, robotics, manipulation, humanoid, loco-manipulation</li><li>research_fit 51 ≥ 18</li><li>核心方向：humanoid_loco_manipulation, robot_learning_posttraining</li><li>特定关键词：humanoid locomotion, locomotion and manipulation, humanoid robotics, loco-manipulation, motion planning, contact planning, whole-body control</li><li>historical_value_score 79.4 ≥ 50.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 0.2%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 32.15</li><li>近年年均 OpenAlex 引用 12.0（无更早窗口可比较）</li><li>标题、类型或主题元数据命中综述/教程/知识地图规则</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-08-24T03:32:01</li><li>Detected subtopics: loco_manipulation, motion_planning, whole_body_control</li><li>Personal domain affinity: preferred (+6; matched humanoid, loco-manipulation)</li><li>Subtopic: loco_manipulation, whole_body_control</li><li>Recently recommended: 6 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = motion_planning</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 81.2 = base 79.4 + affinity +6 + redundancy -4.2</li>          </ul>
+<li>机器人语境：robot, robots, robotics, manipulation, robot learning, visuomotor</li><li>research_fit 28 ≥ 18</li><li>核心方向：robot_learning_posttraining</li><li>特定关键词：visuomotor policy, diffusion policy, action diffusion</li><li>historical_value_score 76.4 ≥ 50.0</li><li>发表于 2024 年</li><li>同领域同年份引用标准化位于前 0.1%</li><li>阅读时效分 100/100（论文年龄 2 年）</li><li>OpenAlex FWCI 108.28</li><li>近 2 年年均引用 225.5；此前 2 年年均 9.0</li><li>由 1 个独立种子论文的单层引用图发现</li><li>标题、类型或主题元数据命中综述/教程/知识地图规则</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-08-24T03:32:15</li><li>Detected subtopics: diffusion_flow_policy</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 76.4 = base 76.4 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Humanoid robots hold great potential to perform various human-level skills, involving unified locomotion and manipulation in real-world settings. Driven by advances in machine learning and the strength of existing model-based approaches, these capabilities have progressed rapidly, but often separately. This survey offers a comprehensive overview of the state-of-the-art in humanoid locomotion and manipulation, with a focus on control, planning, and learning methods. We first review the model-based methods that have been the backbone of humanoid robotics for the past three decades. We discuss contact planning, motion planning, and whole-body control, highlighting the tradeoffs between model fidelity and computational efficiency. Then, the focus is shifted to examine emerging learning-based methods, with an emphasis on reinforcement and imitation learning that enhance the robustness and versatility of loco-manipulation skills. Furthermore, we assess the potential of integrating foundation models with humanoid embodiments to enable the development of generalist humanoid agents. This survey also highlights the emerging role of tactile sensing, particularly whole-body tactile feedback, as a crucial modality for handling contact-rich interactions. Finally, we compare the strengths and limitations of model-based and learning-based paradigms from multiple perspectives, such as robustness, computational efficiency, versatility, and generalizability, and suggest potential solutions to existing challenges.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>This paper introduces Diffusion Policy, a new way of generating robot behavior by representing a robot’s visuomotor policy as a conditional denoising diffusion process. We benchmark Diffusion Policy across 15 different tasks from 4 different robot manipulation benchmarks and find that it consistently outperforms existing state-of-the-art robot learning methods with an average improvement of 46.9%. Diffusion Policy learns the gradient of the action-distribution score function and iteratively optimizes with respect to this gradient field during inference via a series of stochastic Langevin dynamics steps. We find that the diffusion formulation yields powerful advantages when used for robot policies, including gracefully handling multimodal action distributions, being suitable for high-dimensional action spaces, and exhibiting impressive training stability. To fully unlock the potential of diffusion models for visuomotor policy learning on physical robots, this paper presents a set of key technical contributions including the incorporation of receding horizon control, visual conditioning, and the time-series diffusion transformer. We hope this work will help motivate a new generation of policy learning techniques that are able to leverage the powerful generative modeling capabilities of diffusion models. Code, data, and training details are available (diffusion-policy.cs.columbia.edu).</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7140452175" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/tmech.2025.3579247" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7140452175" data-title="Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W4403337227" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1177/02783649241273668" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W4403337227" data-title="Diffusion policy: Visuomotor policy learning via action diffusion" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7140452175" data-title="Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="openalex:W7242459398" data-paper-id="openalex:W7242459398" data-category="high_impact_historical">
-        <div class="card-topline">
-          <span class="category category--high_impact_historical">领域内高影响力</span>
-          <span class="arxiv-id">W7242459398</span>
-        </div>
-        <h3>Differentiable skill optimisation for long-horizon manipulation of granular materials</h3>
-        <p class="authors">Minglun Wei, Xintong Yang, Yu‐Kun Lai, Ze Ji</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-12-03</span>
-<span><b>Source</b> The International Journal of Robotics Research</span>        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>This method addresses long-horizon transport of granular materials, where discontinuous particle dynamics and long-horizon dependencies challenge feedback heuristics and surrogate models. It proposes a differentiable optimisation framework built on a high-fidelity granular material simulator, extended with parameterised skills and differentiable skill-to-action mappings, a region-based loss for stable task-aligned supervision, staged backpropagation that preserves end-to-end training, and stabilisation via gradient clipping, correction, masking, and parameter interpolation. Experiments in simulation and on a real robot report lower loss, higher transport efficiency, and improved stability than optimisation- and learning-based baselines, with generalisation across material properties and target-region configurations and transfer to real-world sand manipulation. Inspect the staged backpropagation and stabilisation components.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 领域内高影响力</span>
-            <span><b>Core topics</b> World Models &amp; Embodied Reasoning</span>
-<span><b>Utility</b> 42.1 (base 42.1)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 0</span>          </div>
-          <ul>
-<li>机器人语境：robot, robots, robotics, manipulation</li><li>research_fit 30 ≥ 18</li><li>核心方向：world_model_embodied_reasoning</li><li>特定关键词：long-horizon manipulation</li><li>historical_value_score 42.1 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 100.0%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 0.00</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-12-14T17:53:00</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 42.1 = base 42.1 + affinity +0 + redundancy -0</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Granular material manipulation, especially transport tasks, poses significant challenges for robots due to discontinuous particle dynamics and long-horizon dependencies. Existing methods primarily rely on feedback heuristics or surrogate models, but combining accurate dynamics modelling with effective long-horizon optimisation remains challenging. We propose a differentiable optimisation framework for long-horizon granular transport, built on a high-fidelity granular material simulator. The framework is extended with parameterised skills and differentiable skill-to-action mappings. We further introduce a region-based loss that provides stable and task-aligned supervision, a staged backpropagation strategy that mitigates long-horizon optimisation challenges while preserving end-to-end training, and stabilisation techniques combining gradient clipping, correction, masking, and parameter interpolation. Experiments in simulation and on a real robot show that our method achieves lower loss, higher transport efficiency, and improved stability than a range of optimisation- and learning-based baselines, generalises across variations in material properties and target-region configurations in transport tasks, effectively addresses long-horizon objectives that have received limited attention in prior work, transfers reliably to real-world sand manipulation, and is supported by extensive ablations on the proposed loss, backpropagation scheme, and stabilisation components.</p></details>
-        <div class="actions">
-<a href="https://openalex.org/W7242459398" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://orca.cardiff.ac.uk/id/eprint/191523/1/DifferentiableSkillOptimisation_IJRR.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1177/02783649261510087" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7242459398" data-title="Differentiable skill optimisation for long-horizon manipulation of granular materials" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7242459398" data-title="Differentiable skill optimisation for long-horizon manipulation of granular materials" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W4403337227" data-title="Diffusion policy: Visuomotor policy learning via action diffusion" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>

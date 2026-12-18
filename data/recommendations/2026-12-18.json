@@ -1,0 +1,1187 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T18:44:45+08:00",
+  "mode": "incremental",
+  "candidate_count": 4148,
+  "historical_candidate_count": 875,
+  "recommendation_count": 5,
+  "category_counts": {
+    "frontier_recent": 2,
+    "high_impact_historical": 0,
+    "journal_recent": 1,
+    "model_based_recent": 1,
+    "review_knowledge_map": 1,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.28606",
+      "title": "Graph2Act-VLA: Enhancing Long-Horizon Manipulation with Object-Centric Graph Representations of Stage Goals",
+      "takeaway": "Graph2Act-VLA targets long-horizon manipulation, where semantic subtasks lack object-state constraints and subgoal images carry irrelevant background. It represents each stage goal as a Subgoal Object-State Graph with object-position nodes and pairwise spatial edges, then uses an Object-Slot Goal Prediction (OSGP) module to encode goals as tokens and a Coarse Motion Guidance (CMG) module to predict coarse 3D waypoints before fine action chunks. The abstract reports mean success rates of 62.4% across seven simulation tasks and 73.5% across four real-world tasks, exceeding the strongest baselines by 9.7 and 22.5 percentage points. Inspect how graph goals are grounded and how coarse waypoints constrain action generation.",
+      "generated_at": "2026-12-18T10:51:25",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.29261",
+      "title": "Imitative Autonomous Play for Robotic World Model Data Collection",
+      "takeaway": "This paper addresses the cost of collecting diverse exploratory play data for training robot world models, which otherwise relies on human teleoperation. It investigates learning an autonomous play policy from a small amount of human-teleoperated play using behavior cloning, then measures the training utility of data collected by these imitative auto-play (IAP) policies against teleoperated play data. The abstract reports that IAP offers a promising pathway toward more efficient data collection with reduced human involvement, without quantitative results. The point to inspect is how training utility is measured and how much teleoperated data the imitative policy requires.",
+      "generated_at": "2026-12-18T10:51:25",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7164186133",
+      "title": "TacForeSight: Force-Guided Tactile Latent Prediction for Contact-Rich Manipulation",
+      "takeaway": "TacForeSight addresses contact-rich manipulation under dynamic contact transitions and complex surface geometries, where prior tactile or force-conditioned imitation methods rarely model the asymmetric spatiotemporal roles of global force and local tactile sensing. Its TacForce Predictor forecasts short-horizon tactile latent dynamics from dual-finger tactile observations conditioned on high-frequency wrist force and torque, while a Predictive Tactile-Conditioned Policy uses predicted latents as contact priors and fuses visuo-tactile features through tactile-guided gating. Real-robot experiments on five tasks and three perturbation settings show consistent gains over baselines, especially under dynamic disturbances, though no numbers are reported. Inspect the latent prediction horizon and real-time inference cost.",
+      "generated_at": "2026-12-18T10:51:25",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.28804",
+      "title": "SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning",
+      "takeaway": "SpikeWAM targets efficient closed-loop goal-reaching with world-action models, where repeated image encoding and trajectory optimization make frequent correction expensive. It couples a goal-conditioned inverse module that proposes action sequences with a recurrent forward predictor that evaluates candidates through latent rollouts, and adds Spike Population Search (SPS) to reoptimize the unexecuted plan over a shrinking horizon with a constant search budget; a training-free sigma-delta conversion of the frozen visual encoder enables incremental perception. On four LeWM goal-reaching tasks it reports 95.8% to 100% success, 10.0 to 31.0 percentage points above the default LeWM planner, with 43.9x fewer imagined transitions and 581x lower modelled energy. Inspect the spiking search and conversion assumptions.",
+      "generated_at": "2026-12-18T10:51:25",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W4403337227",
+      "title": "Diffusion policy: Visuomotor policy learning via action diffusion",
+      "takeaway": "Diffusion Policy represents a robot visuomotor policy as a conditional denoising diffusion process, learning the gradient of the action-distribution score function and iteratively optimizing actions through stochastic Langevin dynamics steps at inference. The paper benchmarks this formulation across 15 tasks from 4 robot manipulation benchmarks and reports an average improvement of 46.9% over existing state-of-the-art robot learning methods. It also presents technical components including receding horizon control, visual conditioning, and a time-series diffusion transformer, and argues the formulation handles multimodal action distributions, high-dimensional action spaces, and training stability. Inspect the benchmark protocol and the receding-horizon action execution details.",
+      "generated_at": "2026-12-18T10:51:25",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 82 ≥ 40",
+        "Core topics matched: vla_robot_foundation, world_model_embodied_reasoning",
+        "Specific keywords matched: VLA, vision-language-action, action expert, long-horizon manipulation",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 82.0 = base 82.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.28606",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "world_model_embodied_reasoning"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 82.0,
+      "recommendation_utility": 82.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.28606v1",
+        "base_id": "2612.28606",
+        "version": 1,
+        "title": "Graph2Act-VLA: Enhancing Long-Horizon Manipulation with Object-Centric Graph Representations of Stage Goals",
+        "authors": [
+          "Shuai Shao",
+          "Yao Li",
+          "Chenxi Li",
+          "Yuxuan Xiao",
+          "WeiKai Shi",
+          "Wuyang Zhang"
+        ],
+        "published": "2026-12-17T13:07:21Z",
+        "updated": "2026-12-17T13:07:21Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Recent Vision-Language-Action (VLA) models have explored intermediate subgoal representations to guide action generation in long-horizon manipulation. However, existing representations face a fundamental trade-off: semantic subtasks provide concise task descriptions but lack explicit object-state and spatial constraints at the subgoal stage, whereas subgoal images capture complete target object configurations but introduce task-irrelevant background information. To address these limitations, we propose Graph2Act-VLA, a VLA model that learns object-centric stage goals to guide coarse-to-fine action generation. Specifically, we represent each stage goal as a Subgoal Object-State Graph, where nodes encode target object positions and edges capture pairwise spatial relations, providing a compact representation of desired object configurations without reconstructing entire target scenes. An Object-Slot Goal Prediction (OSGP) module encodes these structured goals into intermediate tokens for VLA policy conditioning. To translate object-level goals into actionable motion guidance, a Coarse Motion Guidance (CMG) module in the action expert predicts coarse 3D waypoints towards the stage goal, which guide fine-grained action chunk generation. Extensive experiments across seven simulation tasks and four long-horizon real-world tasks demonstrate that Graph2Act-VLA achieves mean manipulation success rates of 62.4% and 73.5%, respectively, outperforming the strongest baselines by 9.7 and 22.5 percentage points. Ablation studies further validate the benefits of structured subgoal representations and coarse-to-fine action generation.",
+        "abs_url": "https://arxiv.org/abs/2612.28606v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.28606v1",
+        "research_fit": 82,
+        "video_potential": 45,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "world_model_embodied_reasoning"
+        ],
+        "matched_keywords": [
+          "VLA",
+          "vision-language-action",
+          "action expert",
+          "long-horizon manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "VLA",
+              "vision-language-action",
+              "action expert"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 20.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation"
+            ],
+            "location": "title",
+            "points": 18.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Benchmark or comparison",
+            "keywords": [
+              "ablation"
+            ],
+            "location": "abstract",
+            "points": 6.5
+          }
+        ]
+      }
+    },
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 63 ≥ 40",
+        "Core topics matched: world_model_embodied_reasoning, robot_learning_posttraining",
+        "Specific keywords matched: robotic world model",
+        "Diversity topic: world_model_embodied_reasoning",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 63.0 = base 63.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.29261",
+      "historical_paper": null,
+      "core_topics": [
+        "world_model_embodied_reasoning",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 63.0,
+      "recommendation_utility": 63.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.29261v1",
+        "base_id": "2612.29261",
+        "version": 1,
+        "title": "Imitative Autonomous Play for Robotic World Model Data Collection",
+        "authors": [
+          "Albert J. Zhai",
+          "Huang Huang",
+          "Yide Shentu",
+          "Philipp Wu"
+        ],
+        "published": "2026-12-17T17:55:10Z",
+        "updated": "2026-12-17T17:55:10Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "summary": "World models enable robots to predict the dynamics of their environment, opening up new avenues for policy improvement and evaluation. One of the most important drivers for the accuracy of a world model is its training data -- a robust dynamics model requires training data that covers a diverse spectrum of physical interactions. A viable method for acquiring such training data is collecting exploratory \"play\" data through teleoperation. However, this is a costly approach due to the human labor required. In this work, we investigate the possibility of learning an autonomous play policy from a small amount of human-teleoperated play, using modern behavior cloning techniques. We measure the training utility of the data collected by such imitative auto-play (IAP) policies and compare it to teleoperated play data. The results show that IAP provides a promising pathway towards more efficient data collection with reduced human involvement.",
+        "abs_url": "https://arxiv.org/abs/2612.29261v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29261v1",
+        "research_fit": 63,
+        "video_potential": 22,
+        "matched_topics": [
+          "world_model_embodied_reasoning",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "robotic world model",
+          "behavior cloning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "robotic world model"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "behavior cloning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robots",
+              "robotic",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robots",
+              "robotic",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robots, robotic, teleoperation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 15.8
+          },
+          {
+            "kind": "video_signal",
+            "label": "Benchmark or comparison",
+            "keywords": [
+              "evaluation"
+            ],
+            "location": "abstract",
+            "points": 6.5
+          }
+        ]
+      }
+    },
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: IEEE Robotics and Automation Letters",
+        "research_fit 41 ≥ 35",
+        "Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation",
+        "Specific keywords matched: contact-rich manipulation, visuo-tactile",
+        "Detected subtopics: tactile_manipulation",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 41.0 = base 41.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7164186133",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7164186133",
+        "openalex_id": "W7164186133",
+        "base_arxiv_id": "2606.11184",
+        "doi": "10.1109/lra.2026.3751971",
+        "title": "TacForeSight: Force-Guided Tactile Latent Prediction for Contact-Rich Manipulation",
+        "authors": [
+          "Yujie Zang",
+          "Yuhang Zheng",
+          "聂显",
+          "Yupeng Zheng",
+          "Shuai Tian",
+          "Songen Gu",
+          "Weize Li",
+          "Chen Gao",
+          "Zining Wang",
+          "Shuicheng Yan",
+          "Wenchao Ding"
+        ],
+        "abstract": "Contact-rich manipulation requires robots to continuously perceive and regulate evolving physical interactions under dynamic contact transitions or complex surface geometries. Recent imitation learning methods improve contact-aware control by incorporating tactile or force feedback, but they rarely model the asymmetric spatiotemporal roles of global force and local tactile sensing. To address this, we propose TacForeSight, a lightweight force-conditioned tactile foresight framework for real-time manipulation. The core component is TacForce Predictor, a force-conditioned tactile latent predictor that predicts short-horizon tactile latent dynamics from dual-finger tactile observations conditioned on high-frequency wrist force and torque signals. Another key component, the Predictive Tactile-Conditioned Policy, leverages the predicted latents as anticipatory contact priors, models the current-to-future tactile evolution via cross-attention, and adaptively fuses visuo-tactile features through a tactile-guided gating module. By forecasting purely within a compact latent space, TacForeSight enables proactive contact reasoning with efficient real-time inference suitable for high-frequency manipulation control. Real-robot experiments on five representative tasks and three in-process perturbation settings show that TacForeSight consistently outperforms baselines, especially under dynamic disturbances. All models and datasets will be made publicly available on the project website athttps://tacforesight.github.io/ProjectPage.",
+        "publication_date": "2026-11-10",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9984999895095825
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.0010999999940395355
+          },
+          {
+            "id": "https://openalex.org/T11687",
+            "display_name": "Teleoperation and Haptic Systems",
+            "score": 0.00019999999494757503
+          }
+        ],
+        "cited_by_count": 33,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 33
+          }
+        ],
+        "fwci": 37.0447,
+        "citation_normalized_percentile": 0.99796826,
+        "referenced_works": [
+          "W2000098312",
+          "W2074936002",
+          "W2519091744",
+          "W2626778328",
+          "W2775635818",
+          "W3094502228",
+          "W4252189904",
+          "W4283721947",
+          "W4303647933",
+          "W4366208220",
+          "W4390872297",
+          "W4394972242",
+          "W4403337227",
+          "W4407759177",
+          "W4409426912",
+          "W4410204269",
+          "W4413917780",
+          "W4414050525",
+          "W4415029221",
+          "W4415037842",
+          "W4416338927",
+          "W4416887510",
+          "W4417082102",
+          "W4417296640",
+          "W6910610241",
+          "W7084138839",
+          "W7118005701",
+          "W7124462858",
+          "W7125496427",
+          "W7126012586",
+          "W7126180855",
+          "W7128055863",
+          "W7128621746",
+          "W7129743129",
+          "W7131641145",
+          "W7133198499",
+          "W7136130211",
+          "W7138018414",
+          "W7138116831",
+          "W7139961659",
+          "W7140141371",
+          "W7155494670",
+          "W7160832405",
+          "W7167248979"
+        ],
+        "related_works": [
+          "W7221797392",
+          "W7171535589",
+          "W7167798204",
+          "W7164026271",
+          "W7172172563",
+          "W7211877574",
+          "W7213940238",
+          "W7139961659",
+          "W7118005701",
+          "W7172398188"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-12-14T17:53:02",
+        "last_considered_at": "2026-12-18T18:44:45+08:00",
+        "recommended_at": "2026-12-18T18:44:45+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-14T17:53:02",
+        "openalex_url": "https://openalex.org/W7164186133",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3751971",
+        "open_access_url": "https://arxiv.org/abs/2606.11184",
+        "pdf_url": "https://arxiv.org/pdf/2606.11184",
+        "research_fit": 41,
+        "video_potential": 53,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "imitation learning",
+          "contact-rich manipulation",
+          "visuo-tactile"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation",
+              "visuo-tactile"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation, teleoperation"
+          }
+        ],
+        "historical_value_score": 78.4,
+        "historical_score_components": {
+          "research_relevance": 41.0,
+          "recency": 100.0,
+          "normalized_citation": 99.8,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.2%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 37.04",
+          "近年年均 OpenAlex 引用 33.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "tactile_manipulation"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 41.0,
+      "recommendation_utility": 41.0,
+      "days_since_same_subtopic": 8,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2606.11184",
+        "base_id": "2606.11184",
+        "version": 1,
+        "title": "TacForeSight: Force-Guided Tactile Latent Prediction for Contact-Rich Manipulation",
+        "authors": [
+          "Yujie Zang",
+          "Yuhang Zheng",
+          "聂显",
+          "Yupeng Zheng",
+          "Shuai Tian",
+          "Songen Gu",
+          "Weize Li",
+          "Chen Gao",
+          "Zining Wang",
+          "Shuicheng Yan",
+          "Wenchao Ding"
+        ],
+        "published": "2026-11-10T00:00:00Z",
+        "updated": "2026-11-10T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Contact-rich manipulation requires robots to continuously perceive and regulate evolving physical interactions under dynamic contact transitions or complex surface geometries. Recent imitation learning methods improve contact-aware control by incorporating tactile or force feedback, but they rarely model the asymmetric spatiotemporal roles of global force and local tactile sensing. To address this, we propose TacForeSight, a lightweight force-conditioned tactile foresight framework for real-time manipulation. The core component is TacForce Predictor, a force-conditioned tactile latent predictor that predicts short-horizon tactile latent dynamics from dual-finger tactile observations conditioned on high-frequency wrist force and torque signals. Another key component, the Predictive Tactile-Conditioned Policy, leverages the predicted latents as anticipatory contact priors, models the current-to-future tactile evolution via cross-attention, and adaptively fuses visuo-tactile features through a tactile-guided gating module. By forecasting purely within a compact latent space, TacForeSight enables proactive contact reasoning with efficient real-time inference suitable for high-frequency manipulation control. Real-robot experiments on five representative tasks and three in-process perturbation settings show that TacForeSight consistently outperforms baselines, especially under dynamic disturbances. All models and datasets will be made publicly available on the project website athttps://tacforesight.github.io/ProjectPage.",
+        "abs_url": "https://arxiv.org/abs/2606.11184",
+        "pdf_url": "https://arxiv.org/pdf/2606.11184",
+        "research_fit": 41,
+        "video_potential": 53,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "imitation learning",
+          "contact-rich manipulation",
+          "visuo-tactile"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation",
+              "visuo-tactile"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation, teleoperation"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "model_based_recent",
+      "reasons": [
+        "Recent model-based robotics paper: published within 14 days",
+        "Robotics context: robots",
+        "Strong method signals: trajectory_optimization",
+        "research_fit 58 ≥ 28",
+        "Detected subtopics: world_action_model, trajectory_optimization",
+        "Personal domain affinity: neutral (+0)",
+        "Subtopic: trajectory_optimization",
+        "Recently recommended: 5 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = world_action_model",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 53.8 = base 58.0 + affinity +0 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.28804",
+      "historical_paper": null,
+      "core_topics": [
+        "world_model_embodied_reasoning"
+      ],
+      "subtopics": [
+        "world_action_model",
+        "trajectory_optimization"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 58.0,
+      "recommendation_utility": 53.8,
+      "days_since_same_subtopic": 5,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.28804v1",
+        "base_id": "2612.28804",
+        "version": 1,
+        "title": "SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning",
+        "authors": [
+          "Zinan Liu",
+          "Zhaolin Men",
+          "Chengbo Yan",
+          "Qiutian Li",
+          "Yawei Li",
+          "Cheston Tan",
+          "Lin Wang"
+        ],
+        "published": "2026-12-17T14:36:32Z",
+        "updated": "2026-12-17T14:36:32Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.LG",
+          "cs.NE"
+        ],
+        "summary": "World-action models (WAMs) enable robots to anticipate action outcomes but typically process closed-loop feedback in independent steps. This necessitates repeated image encoding and trajectory optimization, making frequent correction computationally expensive. By contrast, biological sensorimotor control efficiently combines sensory coding with internal prediction for adaptive behavior. Inspired by this, we propose SpikeWAM, a novel spiking world-action model for efficient goal-reaching under tight computational budgets. Our key idea is a coupled spiking forward-inverse architecture, where a goal-conditioned inverse module proposes an initial action sequence and a recurrent forward predictor evaluates candidates via independent latent rollouts. To refine these proposals, we introduce Spike Population Search (SPS), which leverages first-spike sampling and comparison-driven membrane updates to reoptimize the unexecuted plan over a shrinking horizon with a constant search budget. To minimize overhead, a training-free sigma-delta conversion of the frozen visual encoder enables incremental perception by reusing computation across observations. On four LeWM goal-reaching tasks, SpikeWAM achieves 95.8% to 100% success, outperforming the default LeWM planner by 10.0 to 31.0 percentage points while reducing imagined transitions by 43.9x and modelled energy by 581x (13.4 mJ per episode). On the multi-object OGBench-Scene, it exceeds a retrained LeWM by 8.3 points on goal-changing states at 443x lower energy. Under a ten-step observation delay, it maintains 92.8% to 93.6% success on PushT and Reacher, versus at most 9.6% and 50.8% without a world model. Project page: https://empactlab.github.io/SpikeWAM",
+        "abs_url": "https://arxiv.org/abs/2612.28804v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.28804v1",
+        "research_fit": 58,
+        "video_potential": 21,
+        "matched_topics": [
+          "world_model_embodied_reasoning",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "world action model",
+          "trajectory optimization"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "world action model"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "trajectory optimization"
+            ],
+            "location": "abstract",
+            "points": 7.8
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robots"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robots"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robots"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 14.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Benchmark or comparison",
+            "keywords": [
+              "comparison"
+            ],
+            "location": "abstract",
+            "points": 6.5
+          }
+        ]
+      }
+    },
+    {
+      "category": "review_knowledge_map",
+      "reasons": [
+        "机器人语境：robot, robots, robotics, manipulation, robot learning, visuomotor",
+        "research_fit 28 ≥ 18",
+        "核心方向：robot_learning_posttraining",
+        "特定关键词：visuomotor policy, diffusion policy, action diffusion",
+        "historical_value_score 76.4 ≥ 50.0",
+        "发表于 2024 年",
+        "同领域同年份引用标准化位于前 0.1%",
+        "阅读时效分 100/100（论文年龄 2 年）",
+        "OpenAlex FWCI 108.28",
+        "近 2 年年均引用 225.5；此前 2 年年均 9.0",
+        "由 1 个独立种子论文的单层引用图发现",
+        "标题、类型或主题元数据命中综述/教程/知识地图规则",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-08-24T03:32:15",
+        "Detected subtopics: diffusion_flow_policy",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 76.4 = base 76.4 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4403337227",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4403337227",
+        "openalex_id": "W4403337227",
+        "base_arxiv_id": null,
+        "doi": "10.1177/02783649241273668",
+        "title": "Diffusion policy: Visuomotor policy learning via action diffusion",
+        "authors": [
+          "Cheng Chi",
+          "Zhenjia Xu",
+          "Siyuan Feng",
+          "Eric Cousineau",
+          "Yilun Du",
+          "Benjamin Burchfiel",
+          "Russ Tedrake",
+          "Shuran Song"
+        ],
+        "abstract": "This paper introduces Diffusion Policy, a new way of generating robot behavior by representing a robot’s visuomotor policy as a conditional denoising diffusion process. We benchmark Diffusion Policy across 15 different tasks from 4 different robot manipulation benchmarks and find that it consistently outperforms existing state-of-the-art robot learning methods with an average improvement of 46.9%. Diffusion Policy learns the gradient of the action-distribution score function and iteratively optimizes with respect to this gradient field during inference via a series of stochastic Langevin dynamics steps. We find that the diffusion formulation yields powerful advantages when used for robot policies, including gracefully handling multimodal action distributions, being suitable for high-dimensional action spaces, and exhibiting impressive training stability. To fully unlock the potential of diffusion models for visuomotor policy learning on physical robots, this paper presents a set of key technical contributions including the incorporation of receding horizon control, visual conditioning, and the time-series diffusion transformer. We hope this work will help motivate a new generation of policy learning techniques that are able to leverage the powerful generative modeling capabilities of diffusion models. Code, data, and training details are available (diffusion-policy.cs.columbia.edu).",
+        "publication_date": "2024-10-11",
+        "publication_year": 2024,
+        "source_name": "The International Journal of Robotics Research",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.9954000115394592
+          }
+        ],
+        "cited_by_count": 469,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 194
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 257
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 15
+          },
+          {
+            "year": 2023,
+            "cited_by_count": 3
+          }
+        ],
+        "fwci": 108.2831,
+        "citation_normalized_percentile": 0.99974303,
+        "referenced_works": [
+          "W1515020792",
+          "W1560270123",
+          "W1579853615",
+          "W1901129140",
+          "W1986014385",
+          "W1994530392",
+          "W2108598243",
+          "W2112474089",
+          "W2182977695",
+          "W2194775991",
+          "W2612690371",
+          "W2760103357",
+          "W2949924544",
+          "W2954040150",
+          "W2963669336",
+          "W2964157221",
+          "W2991276239",
+          "W2994446013",
+          "W3011813374",
+          "W3016361525",
+          "W3035524453",
+          "W3039055967",
+          "W3090369311",
+          "W3099815795",
+          "W3103334733",
+          "W3203588980",
+          "W4212774754",
+          "W4250482878",
+          "W4312610897",
+          "W4312824283",
+          "W4383109488",
+          "W4385403811",
+          "W4385430497",
+          "W4386075980"
+        ],
+        "related_works": [
+          "W2001405890",
+          "W2358668433",
+          "W2376932109",
+          "W2382290278",
+          "W2390279801",
+          "W2748952813",
+          "W4391375266",
+          "W4396696052",
+          "W4396701345",
+          "W4402327032"
+        ],
+        "discovery_source": [
+          "seed_graph:citing_works"
+        ],
+        "seed_paper_id": [
+          "openalex:W4385403811"
+        ],
+        "discovered_at": "2026-08-06T04:28:13",
+        "last_considered_at": "2026-12-18T18:44:45+08:00",
+        "recommended_at": "2026-12-18T18:44:45+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-08-24T03:32:15",
+        "openalex_url": "https://openalex.org/W4403337227",
+        "landing_page_url": "https://doi.org/10.1177/02783649241273668",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 28,
+        "video_potential": 39,
+        "matched_topics": [
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "visuomotor policy",
+          "diffusion policy",
+          "action diffusion",
+          "robot learning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "visuomotor policy",
+              "diffusion policy",
+              "action diffusion",
+              "robot learning"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "visuomotor"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "visuomotor"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation, robot learning, visuomotor"
+          }
+        ],
+        "historical_value_score": 76.4,
+        "historical_score_components": {
+          "research_relevance": 28.0,
+          "recency": 100.0,
+          "normalized_citation": 100.0,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": 60.0,
+          "work_signal": 100.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2024 年",
+          "同领域同年份引用标准化位于前 0.1%",
+          "阅读时效分 100/100（论文年龄 2 年）",
+          "OpenAlex FWCI 108.28",
+          "近 2 年年均引用 225.5；此前 2 年年均 9.0",
+          "由 1 个独立种子论文的单层引用图发现",
+          "标题、类型或主题元数据命中综述/教程/知识地图规则",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": true,
+        "source_id": null,
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [
+        "diffusion_flow_policy"
+      ],
+      "document_type": "benchmark",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 76.4,
+      "recommendation_utility": 76.4,
+      "days_since_same_subtopic": 8,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W4403337227",
+        "base_id": "openalex:W4403337227",
+        "version": 1,
+        "title": "Diffusion policy: Visuomotor policy learning via action diffusion",
+        "authors": [
+          "Cheng Chi",
+          "Zhenjia Xu",
+          "Siyuan Feng",
+          "Eric Cousineau",
+          "Yilun Du",
+          "Benjamin Burchfiel",
+          "Russ Tedrake",
+          "Shuran Song"
+        ],
+        "published": "2024-10-11T00:00:00Z",
+        "updated": "2024-10-11T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "This paper introduces Diffusion Policy, a new way of generating robot behavior by representing a robot’s visuomotor policy as a conditional denoising diffusion process. We benchmark Diffusion Policy across 15 different tasks from 4 different robot manipulation benchmarks and find that it consistently outperforms existing state-of-the-art robot learning methods with an average improvement of 46.9%. Diffusion Policy learns the gradient of the action-distribution score function and iteratively optimizes with respect to this gradient field during inference via a series of stochastic Langevin dynamics steps. We find that the diffusion formulation yields powerful advantages when used for robot policies, including gracefully handling multimodal action distributions, being suitable for high-dimensional action spaces, and exhibiting impressive training stability. To fully unlock the potential of diffusion models for visuomotor policy learning on physical robots, this paper presents a set of key technical contributions including the incorporation of receding horizon control, visual conditioning, and the time-series diffusion transformer. We hope this work will help motivate a new generation of policy learning techniques that are able to leverage the powerful generative modeling capabilities of diffusion models. Code, data, and training details are available (diffusion-policy.cs.columbia.edu).",
+        "abs_url": "https://doi.org/10.1177/02783649241273668",
+        "pdf_url": "",
+        "research_fit": 28,
+        "video_potential": 39,
+        "matched_topics": [
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "visuomotor policy",
+          "diffusion policy",
+          "action diffusion",
+          "robot learning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "visuomotor policy",
+              "diffusion policy",
+              "action diffusion",
+              "robot learning"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "visuomotor"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "visuomotor"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation, robot learning, visuomotor"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
