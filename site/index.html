@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
-  <title>Paper Radar — 2026-12-19</title>
+  <title>Paper Radar — 2026-12-20</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/reader.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="shell header-row">
       <div class="title-block">
         <h1>Paper Radar</h1>
-        <p class="header-updated">2026-12-19 18:15</p>
+        <p class="header-updated">2026-12-20 18:20</p>
       </div>
     </div>
   </header>
@@ -31,75 +31,38 @@
     </div>
 
     <section class="recommendations" aria-label="Today's selected papers">
-      <article class="paper-card" id="openalex:W7223082020" data-paper-id="openalex:W7223082020" data-category="journal_recent">
-        <div class="card-topline">
-          <span class="category category--journal_recent">期刊新论文</span>
-          <span class="arxiv-id">W7223082020</span>
-        </div>
-        <h3>SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation</h3>
-        <p class="authors">Zhengjie Shu, Tongye Xu, Haoran Wang, Yitong Li, Wenkang Hu, Lai Jiang, Xincheng Tang, Wei Li, Jia Pan, Ruigang Yang</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-10-21</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> sim_to_real</span>        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>SpinSoft targets continuous, highly dynamic cloth manipulation, specifically keeping a handkerchief aloft and rotating via visual feedback, where prior work emphasized folding, smoothing, or short open-loop flinging. The method uses two-phase reinforcement learning: a cyclic base policy learned from an expert reference trajectory in rigid-body simulation through motion imitation, then a frozen base policy with a bounded residual policy trained in deformable-cloth simulation using PointNet-encoded point clouds and an asymmetric actor-critic with privileged state. Sim-to-real measures include actuator delays, observation noise, and cloth material randomization. Reported evidence is deployment on a real Piper arm without fine-tuning, raising trials sustaining spinning for at least 7 s from 30.3% under Mimic Only to 63.6%, with mean partial spinning duration of 22.7 s and zero-shot transfer across handkerchiefs of varying material and geometry; inspect the residual-policy bounds and sim-to-real randomization choices.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 期刊新论文</span>
-            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Data Scaling &amp; Sim-to-Real</span>
-<span><b>Subtopics</b> sim_to_real</span><span><b>Utility</b> 43.0 (base 43.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 0</span>          </div>
-          <ul>
-<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 43 ≥ 35</li><li>Core topics matched: humanoid_loco_manipulation, robot_data_scaling_sim2real</li><li>Specific keywords matched: motion imitation</li><li>Detected subtopics: sim_to_real</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 43.0 = base 43.0 + affinity +0 + redundancy -0</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Continuous, highly dynamic, closed-loop manipulation of deformable objects has received limited attention; prior work has focused mainly on folding and smoothing, while dynamic approaches often use short, open-loop actions such as flinging. We study handkerchief spinning, where a 6-DOF arm keeps cloth aloft, spread, and rotating at high angular velocity over extended periods using visual feedback. We present SpinSoft, a two-phase reinforcement learning framework that decouples the problem into a proprioceptive motion prior and a vision-conditioned residual correction. Phase 1 learns a cyclic base policy from an expert-demonstrated reference trajectory in rigid-body simulation via motion imitation. Phase 2 freezes this cyclic base policy and trains a bounded residual policy in deformable-cloth simulation, using PointNet-encoded point clouds and an asymmetric actor-critic with privileged simulation state. To improve sim-to-real transfer, we model actuator delays, add noise to the observations, and randomize cloth material properties during training. When deployed on a real Piper arm without real-world fine-tuning, SpinSoft increases the fraction of trials sustaining spinning for at least 7 s from 30.3% under Mimic Only to 63.6%, achieves a mean partial spinning duration of 22.7 s, and transfers zero-shot across handkerchiefs of varying material and geometry.</p></details>
-        <div class="actions">
-<a href="https://openalex.org/W7223082020" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3746034" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7223082020" data-title="SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7223082020" data-title="SpinSoft: Residual Policy Learning From Motion Imitation for Continuous Highly Dynamic Cloth Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="openalex:W7169778200" data-paper-id="openalex:W7169778200" data-category="high_impact_historical">
+      <article class="paper-card" id="openalex:W7125772046" data-paper-id="openalex:W7125772046" data-category="high_impact_historical">
         <div class="card-topline">
           <span class="category category--high_impact_historical">领域内高影响力</span>
-          <span class="arxiv-id">W7169778200</span>
+          <span class="arxiv-id">W7125772046</span>
         </div>
-        <h3>Safe and Scalable Multi-Drone Payload Transport via CBF-Based Reinforcement Learning With Zero-Shot Sim-to-Real Transfer</h3>
-        <p class="authors">Jaeyoun Choi, Oswin So, Songyuan Zhang, Cooper Taylor, Chuchu Fan</p>
+        <h3>PEAfowl: Perception-Enhanced Multi-View Vision-Language-Action for Bimanual Manipulation</h3>
+        <p class="authors">Qingyu Fan, Zhaoxiang Li, Yi Lu, Yi Lu, Qiu Shen, Qiu Shen, Xiaoxiao Long, Yinghao Cai, Tao Lu, Shuo Wang, Xun Cao</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-07-20</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> sim_to_real, safety_critical_control</span>        </div>
+          <span><b>Published</b> 2026-08-21</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> bimanual_manipulation</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>This paper addresses safe and scalable multi-drone cooperative payload transport, where coupled drone, cable, and payload dynamics complicate coordination and safety. It introduces a minimal 2D abstraction intended to preserve task-relevant drone-payload coupling while remaining computationally efficient for large-scale learning, and trains a fully distributed policy via Discrete Graph Control Barrier Function Proximal Policy Optimization (DGPPO) with domain randomization over team size and physical parameters. The abstract reports zero-shot sim-to-real transfer without fine-tuning, real-world evaluations where one learned policy generalizes across team sizes and task scenarios, and multi-group hardware experiments with other drone teams as moving obstacles. The technical point to inspect is how the 2D abstraction and CBF-based policy construction support safety and scalability claims.</p>
+          <p>PEAfowl targets bimanual manipulation in cluttered scenes, where vision-language-action policies must stay stable under occlusion, viewpoint changes, and scene variation. The method replaces view-agnostic token concatenation with per-token depth distributions, differentiable 3D lifting, and local cross-view neighbor aggregation, and replaces global language conditioning with a Perceiver-style text-aware readout over frozen CLIP visual features; a training-only depth-distillation head adds geometric priors without inference overhead. On RoboTwin 2.0 under domain randomization, the abstract reports a 23.0 pp success-rate gain over the strongest baseline, plus improved real-robot performance. Inspect how cross-view alignment and depth distillation are ablated.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 领域内高影响力</span>
-            <span><b>Core topics</b> Robot Data Scaling &amp; Sim-to-Real</span>
-<span><b>Subtopics</b> sim_to_real, safety_critical_control</span><span><b>Utility</b> 60.1 (base 60.1)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Subtopics</b> bimanual_manipulation</span><span><b>Utility</b> 59.1 (base 53.1)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
 <span><b>OpenAlex citations</b> 0</span>          </div>
           <ul>
-<li>机器人语境：robotics, sim-to-real</li><li>research_fit 40 ≥ 18</li><li>核心方向：robot_data_scaling_sim2real</li><li>特定关键词：domain randomization, CBF, control barrier function</li><li>historical_value_score 60.1 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 14.6%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 0.00</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-09-14T08:04:06</li><li>Detected subtopics: sim_to_real, safety_critical_control</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 60.1 = base 60.1 + affinity +0 + redundancy -0</li>          </ul>
+<li>机器人语境：robot, robotics, manipulation, vision-language-action</li><li>research_fit 60 ≥ 18</li><li>核心方向：vla_robot_foundation, dexterous_multimodal_manipulation</li><li>特定关键词：vision-language-action, VLA, bimanual manipulation</li><li>historical_value_score 53.1 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 95.3%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 0.00</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-10-19T08:01:27</li><li>Detected subtopics: bimanual_manipulation</li><li>Personal domain affinity: preferred (+6; matched bimanual manipulation)</li><li>recommendation_utility 59.1 = base 53.1 + affinity +6 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Multi-drone payload transportation has emerged as a promising research paradigm with potential applications in construction, logistics, and disaster response. However, the complex coupled dynamics among drones, cables, and payloads pose significant challenges, and existing approaches remain limited in safety and scalability, particularly in dynamic and unstructured environments. In this work, we propose a learning-based framework for safe and scalable multi-drone cooperative payload transport. We introduce a minimal 2D abstraction that preserves the task-relevant drone-payload coupling required for coordination and safety, while remaining computationally efficient for large-scale learning. Using domain randomization over team size and physical parameters, we train a fully distributed policy via Discrete Graph Control Barrier Function Proximal Policy Optimization (DGPPO), enabling robust zero-shot sim-to-real transfer without fine-tuning. Extensive real-world evaluations demonstrate that a single learned policy generalizes across varying team sizes and task scenarios. Furthermore, multi-group hardware experiments show that the same policy can safely operate in dynamic environments, where other drone teams act as moving obstacles. These results indicate that the proposed framework enables efficient, safe, and scalable multi-drone payload transportation with strong generalization to complex real-world conditions.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>Bimanual manipulation in cluttered scenes requires policies that remain stable under occlusions, viewpoint changes and scene variations. Existing vision-language-action models often lack such robustness because (i) multi-view features are fused via view-agnostic token concatenation, yielding limited cross-view spatial representations, and (ii) language is injected as global conditioning, resulting in coarse instruction grounding. In this paper, we introduce PEAfowl, a perception-enhanced multi-view VLA policy for bimanual manipulation. For spatial perception, PEAfowl predicts per-token depth distributions, performs differentiable 3D lifting, and aggregates local cross-view neighbors to form geometrically grounded, cross-view aligned representations. For language utilization, we propose to replace global conditioning with a Perceiver-style text-aware readout over frozen CLIP visual features, enabling iterative evidence accumulation. To better exploit commodity RGB-D sensing despite noisy and incomplete depth, PEAfowl&#39;s depth-distribution lifting naturally supports training-only depth distillation, where a pretrained depth teacher supervises the depth-distribution head to inject refined geometric priors without adding inference overhead. On RoboTwin 2.0 under domain-randomized setting, PEAfowl improves the strongest baseline by 23.0 pp in success rate, and physical experiments further demonstrate improved performance on the evaluated real-robot tasks. Project website: https://peafowlvla.github.io/.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7169778200" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2607.20665" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2607.20665" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3715346" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2607.20665" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7169778200" data-title="Safe and Scalable Multi-Drone Payload Transport via CBF-Based Reinforcement Learning With Zero-Shot Sim-to-Real Transfer" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7125772046" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2601.17885" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2601.17885" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3726379" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2601.17885" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7125772046" data-title="PEAfowl: Perception-Enhanced Multi-View Vision-Language-Action for Bimanual Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7169778200" data-title="Safe and Scalable Multi-Drone Payload Transport via CBF-Based Reinforcement Learning With Zero-Shot Sim-to-Real Transfer" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7125772046" data-title="PEAfowl: Perception-Enhanced Multi-View Vision-Language-Action for Bimanual Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
