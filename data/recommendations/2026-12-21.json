@@ -1,0 +1,727 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T20:13:53+08:00",
+  "mode": "incremental",
+  "candidate_count": 3430,
+  "historical_candidate_count": 910,
+  "recommendation_count": 2,
+  "category_counts": {
+    "frontier_recent": 0,
+    "high_impact_historical": 1,
+    "journal_recent": 1,
+    "model_based_recent": 0,
+    "review_knowledge_map": 0,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "openalex:W7151620876",
+      "title": "What Should the Operator See? Evaluating Visualization Modalities for XR Robot Teleoperation",
+      "takeaway": "This paper asks what an operator should see in immersive XR robot teleoperation and compares four visualization configurations in a VR telepresence system for contact-rich manipulation. The system fuses three RGB-D cameras into a workspace-aligned point cloud, applies semantic filtering to concentrate the headset's point budget on task-relevant geometry, and adds a wrist-mounted RGB stream for local detail. In a within-subject study with 31 participants across cup insertion, T-shape assembly, and wire-loop placement, PC+RGB gave the lowest mean completion time (44.13 s) and the highest observed success rate (97.31%), with workload, usability, and preference also favoring point-cloud configurations. Inspect the task set, failure handling, and leader–follower setup when judging transfer.",
+      "generated_at": "2026-12-21T12:19:48",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7222940980",
+      "title": "Robotic Ultra-Long-Horizon Manipulation Skills via Human-Guided Lifelong Code Generation",
+      "takeaway": "This paper targets unreliable ultra-long-horizon robotic manipulation when LLMs generate executable code under ambiguity, noisy generations, and limited context. LYRA distills human feedback into modular, reusable skills, stores learned skills and execution examples in external memory, uses retrieval-augmented generation to select relevant knowledge, and relies on user hints when retrieval is insufficient while incrementally extending skills without losing prior behavior. Experiments on Ravens, Franka Kitchen, LIBERO-long, MetaWorld, and real-world tasks report a 0.93 success rate, up to 27% higher than baselines, and a 42% improvement in correction efficiency, and the method solves “build a house” requiring planning over 20 primitives. Inspect how human hints are collected and how skill retention is evaluated.",
+      "generated_at": "2026-12-21T12:19:48",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: IEEE Robotics and Automation Letters",
+        "research_fit 54 ≥ 35",
+        "Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation, robot_data_scaling_sim2real",
+        "Specific keywords matched: contact-rich manipulation, robot teleoperation",
+        "Detected subtopics: none",
+        "Personal domain affinity: peripheral (-3; matched search and rescue)",
+        "recommendation_utility 51.0 = base 54.0 + affinity -3 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7151620876",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7151620876",
+        "openalex_id": "W7151620876",
+        "base_arxiv_id": "2604.03730",
+        "doi": "10.1109/lra.2026.3761311",
+        "title": "What Should the Operator See? Evaluating Visualization Modalities for XR Robot Teleoperation",
+        "authors": [
+          "Enes Ulas Dincer",
+          "Manuel Zaremski",
+          "Alexandra Nick",
+          "Elias Wucher",
+          "Barbara Deml",
+          "Gerhard M. Neumann"
+        ],
+        "abstract": "Robot teleoperation is critical for applications such as remote maintenance, fleet robotics, search and rescue, and data collection for robot learning. Recent general-purpose XR frameworks have made immersive, point-cloud-based teleoperation broadly accessible, yet a central design question remains open:what should the operator actually see? In particular, the practical effect of different XR visualization strategies on manipulation performance remains insufficiently understood under a real control loop. We address this question with a VR telepresence system tailored to contact-rich manipulation: geometry from three RGB-D cameras is fused into a workspace-aligned point cloud, semantic filtering concentrates the point budget of a standalone headset on task-relevant geometry, and a wrist-mounted RGB stream supplies high-resolution local detail where point-cloud fidelity is limited. In a controlled within-subject study with 31 participants, we compared four visualization configurations—multi-view RGB streams (RGBs), fused point cloud (PC), point cloud with wrist-mounted RGB (PC+RGB), and ego-centric stereo video (OpenTeleVision, OT)—across cup insertion, T-shape assembly, and wire-loop placement. Failed trials were assigned the 120 s task limit in the primary completion-time analysis. PC+RGB yielded the lowest overall mean completion time (44.13 s), compared with PC (51.66 s), OT (56.54 s), and RGBs (70.26 s), and achieved the highest observed success rate (97.31%). Workload, usability, and preference results also favored the point-cloud-based configurations. These findings support combining global 3D scene structure with high-resolution local RGB detail in the tested leader–follower teleoperation setup1.",
+        "publication_date": "2026-12-07",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T11687",
+            "display_name": "Teleoperation and Haptic Systems",
+            "score": 0.9994999766349792
+          },
+          {
+            "id": "https://openalex.org/T10648",
+            "display_name": "Virtual Reality Applications and Impacts",
+            "score": 0.00019999999494757503
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 9.999999747378752e-05
+          }
+        ],
+        "cited_by_count": 2,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 2
+          }
+        ],
+        "fwci": 2.3846,
+        "citation_normalized_percentile": 0.84193239,
+        "referenced_works": [
+          "W2136757566",
+          "W2157289187",
+          "W2210983268",
+          "W2508673826",
+          "W2593994643",
+          "W2794740256",
+          "W2909246528",
+          "W3037533266",
+          "W3081746998",
+          "W3135848044",
+          "W3194155402",
+          "W3211310664",
+          "W4200102537",
+          "W4226140731",
+          "W4318953217",
+          "W4378807214",
+          "W4388500111",
+          "W4392633390",
+          "W4392633877",
+          "W4392781441",
+          "W4399007511",
+          "W4399694401",
+          "W4399723078",
+          "W4400342723",
+          "W4405786150",
+          "W4405786737",
+          "W4406783977",
+          "W4407231296",
+          "W4408848845",
+          "W4409591312",
+          "W4409887201",
+          "W4415540554",
+          "W4417080738",
+          "W7099058653",
+          "W7115585149",
+          "W7131891550"
+        ],
+        "related_works": [
+          "W1851127480",
+          "W7220459582",
+          "W4409762594",
+          "W3197344313",
+          "W4294300349",
+          "W2966611292",
+          "W6910625843",
+          "W3095847798",
+          "W3135785928",
+          "W2904016543"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-12-21T09:27:24",
+        "last_considered_at": "2026-12-21T20:13:53+08:00",
+        "recommended_at": "2026-12-21T20:13:53+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-21T09:27:24",
+        "openalex_url": "https://openalex.org/W7151620876",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3761311",
+        "open_access_url": "https://arxiv.org/abs/2604.03730",
+        "pdf_url": "https://arxiv.org/pdf/2604.03730",
+        "research_fit": 54,
+        "video_potential": 25,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "robot learning",
+          "contact-rich manipulation",
+          "robot teleoperation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "robot teleoperation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, robot learning, teleoperation"
+          }
+        ],
+        "historical_value_score": 68.5,
+        "historical_score_components": {
+          "research_relevance": 54.0,
+          "recency": 100.0,
+          "normalized_citation": 84.2,
+          "fwci": 79.5,
+          "citation_momentum": 10.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 15.8%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 2.38",
+          "近年年均 OpenAlex 引用 2.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation",
+        "robot_data_scaling_sim2real"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "peripheral",
+      "domain_affinity_adjustment": -3.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 54.0,
+      "recommendation_utility": 51.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2604.03730",
+        "base_id": "2604.03730",
+        "version": 1,
+        "title": "What Should the Operator See? Evaluating Visualization Modalities for XR Robot Teleoperation",
+        "authors": [
+          "Enes Ulas Dincer",
+          "Manuel Zaremski",
+          "Alexandra Nick",
+          "Elias Wucher",
+          "Barbara Deml",
+          "Gerhard M. Neumann"
+        ],
+        "published": "2026-12-07T00:00:00Z",
+        "updated": "2026-12-07T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Robot teleoperation is critical for applications such as remote maintenance, fleet robotics, search and rescue, and data collection for robot learning. Recent general-purpose XR frameworks have made immersive, point-cloud-based teleoperation broadly accessible, yet a central design question remains open:what should the operator actually see? In particular, the practical effect of different XR visualization strategies on manipulation performance remains insufficiently understood under a real control loop. We address this question with a VR telepresence system tailored to contact-rich manipulation: geometry from three RGB-D cameras is fused into a workspace-aligned point cloud, semantic filtering concentrates the point budget of a standalone headset on task-relevant geometry, and a wrist-mounted RGB stream supplies high-resolution local detail where point-cloud fidelity is limited. In a controlled within-subject study with 31 participants, we compared four visualization configurations—multi-view RGB streams (RGBs), fused point cloud (PC), point cloud with wrist-mounted RGB (PC+RGB), and ego-centric stereo video (OpenTeleVision, OT)—across cup insertion, T-shape assembly, and wire-loop placement. Failed trials were assigned the 120 s task limit in the primary completion-time analysis. PC+RGB yielded the lowest overall mean completion time (44.13 s), compared with PC (51.66 s), OT (56.54 s), and RGBs (70.26 s), and achieved the highest observed success rate (97.31%). Workload, usability, and preference results also favored the point-cloud-based configurations. These findings support combining global 3D scene structure with high-resolution local RGB detail in the tested leader–follower teleoperation setup1.",
+        "abs_url": "https://arxiv.org/abs/2604.03730",
+        "pdf_url": "https://arxiv.org/pdf/2604.03730",
+        "research_fit": 54,
+        "video_potential": 25,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "robot learning",
+          "contact-rich manipulation",
+          "robot teleoperation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "robot teleoperation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, robot learning, teleoperation"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics, manipulation",
+        "research_fit 30 ≥ 18",
+        "核心方向：world_model_embodied_reasoning",
+        "特定关键词：long-horizon manipulation",
+        "historical_value_score 74.9 ≥ 42.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 0.5%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 22.45",
+        "近年年均 OpenAlex 引用 20.0（无更早窗口可比较）",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-12-14T17:53:02",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 74.9 = base 74.9 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7222940980",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7222940980",
+        "openalex_id": "W7222940980",
+        "base_arxiv_id": "2509.18597",
+        "doi": "10.1109/lra.2026.3744999",
+        "title": "Robotic Ultra-Long-Horizon Manipulation Skills via Human-Guided Lifelong Code Generation",
+        "authors": [
+          "Yuan Meng",
+          "Zhenguo Sun",
+          "Max Fest",
+          "Xiangtong Yao",
+          "Xukun Li",
+          "Zhenshan Bing",
+          "Alois Knoll"
+        ],
+        "abstract": "Large language models (LLMs) can translate natural-language instructions for robotic manipulation into executable code, but ambiguity, noisy generations, and limited context windows make ultra-long-horizon tasks unreliable. Closed-loop approaches that rely only on LLM feedback also struggle because LLMs have limited robotic reasoning, even when task errors are obvious to humans. Feedback is often stored in representations that generalize poorly to unseen tasks and can cause catastrophic forgetting as new corrections accumulate. We propose LYRA, a human-guided lifelong skill learning and code generation framework that distills human feedback into modular, reusable skills and incrementally extends their functionality across successive interactions while preserving previously learned behavior. External memory stores learned skills and execution examples; retrieval-augmented generation selects relevant knowledge, while user hints guide reuse when retrieval is insufficient, supporting ultra-long-horizon execution. Experiments on Ravens, Franka Kitchen, LIBERO-long, MetaWorld, and real-world tasks show a 0.93 success rate, up to 27% higher than baselines, and a 42% improvement in correction efficiency. LYRA also robustly solves “build a house”, which requires planning over 20 primitives.",
+        "publication_date": "2026-10-19",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9937000274658203
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.0038999998942017555
+          },
+          {
+            "id": "https://openalex.org/T10906",
+            "display_name": "AI-based Problem Solving and Planning",
+            "score": 0.0015999999595806003
+          }
+        ],
+        "cited_by_count": 20,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 20
+          }
+        ],
+        "fwci": 22.4513,
+        "citation_normalized_percentile": 0.99524861,
+        "referenced_works": [
+          "W2981344907",
+          "W2981701630",
+          "W3096099141",
+          "W4225576545",
+          "W4378505261",
+          "W4383097638",
+          "W4387802732",
+          "W4391272787",
+          "W4393160747",
+          "W4399695759",
+          "W4401415119",
+          "W4401417251",
+          "W4402354151",
+          "W4407163958",
+          "W4408891889",
+          "W4413917664",
+          "W4414079054",
+          "W4416049924",
+          "W4416420989",
+          "W7133220882",
+          "W7134968332",
+          "W7140328093",
+          "W7171640749"
+        ],
+        "related_works": [
+          "W3215163890",
+          "W4416049924",
+          "W7155022579",
+          "W7162770963",
+          "W7165686697",
+          "W7167488900",
+          "W7172265379",
+          "W7196926233",
+          "W7204555901",
+          "W7220672404"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-02T09:50:06",
+        "last_considered_at": "2026-12-21T20:13:53+08:00",
+        "recommended_at": "2026-12-21T20:13:53+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-14T17:53:02",
+        "openalex_url": "https://openalex.org/W7222940980",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3744999",
+        "open_access_url": "https://arxiv.org/abs/2509.18597",
+        "pdf_url": "https://arxiv.org/pdf/2509.18597",
+        "research_fit": 30,
+        "video_potential": 35,
+        "matched_topics": [
+          "world_model_embodied_reasoning"
+        ],
+        "matched_keywords": [
+          "long-horizon manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation"
+          }
+        ],
+        "historical_value_score": 74.9,
+        "historical_score_components": {
+          "research_relevance": 30.0,
+          "recency": 100.0,
+          "normalized_citation": 99.5,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.5%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 22.45",
+          "近年年均 OpenAlex 引用 20.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "world_model_embodied_reasoning"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 74.9,
+      "recommendation_utility": 74.9,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2509.18597",
+        "base_id": "2509.18597",
+        "version": 1,
+        "title": "Robotic Ultra-Long-Horizon Manipulation Skills via Human-Guided Lifelong Code Generation",
+        "authors": [
+          "Yuan Meng",
+          "Zhenguo Sun",
+          "Max Fest",
+          "Xiangtong Yao",
+          "Xukun Li",
+          "Zhenshan Bing",
+          "Alois Knoll"
+        ],
+        "published": "2026-10-19T00:00:00Z",
+        "updated": "2026-10-19T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Large language models (LLMs) can translate natural-language instructions for robotic manipulation into executable code, but ambiguity, noisy generations, and limited context windows make ultra-long-horizon tasks unreliable. Closed-loop approaches that rely only on LLM feedback also struggle because LLMs have limited robotic reasoning, even when task errors are obvious to humans. Feedback is often stored in representations that generalize poorly to unseen tasks and can cause catastrophic forgetting as new corrections accumulate. We propose LYRA, a human-guided lifelong skill learning and code generation framework that distills human feedback into modular, reusable skills and incrementally extends their functionality across successive interactions while preserving previously learned behavior. External memory stores learned skills and execution examples; retrieval-augmented generation selects relevant knowledge, while user hints guide reuse when retrieval is insufficient, supporting ultra-long-horizon execution. Experiments on Ravens, Franka Kitchen, LIBERO-long, MetaWorld, and real-world tasks show a 0.93 success rate, up to 27% higher than baselines, and a 42% improvement in correction efficiency. LYRA also robustly solves “build a house”, which requires planning over 20 primitives.",
+        "abs_url": "https://arxiv.org/abs/2509.18597",
+        "pdf_url": "https://arxiv.org/pdf/2509.18597",
+        "research_fit": 30,
+        "video_potential": 35,
+        "matched_topics": [
+          "world_model_embodied_reasoning"
+        ],
+        "matched_keywords": [
+          "long-horizon manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
