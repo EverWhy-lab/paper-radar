@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
+  <title>Paper Radar — 2026-12-22</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/reader.css">
+</head>
+<body data-repo="EverWhy-lab/paper-radar">
+  <header class="site-header">
+    <div class="shell header-row">
+      <div class="title-block">
+        <h1>Paper Radar</h1>
+        <p class="header-updated">2026-12-22 19:58</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <div class="navigation-row">
+      <div class="nav-left">
+        <a class="favorites-link" href="../history.html">History</a>
+        <a class="favorites-link" href="../favorites.html">Favorites</a>
+        <button type="button" class="sync-button" id="sync-feedback" hidden>同步反馈</button>
+        <span class="dismiss-hint" id="sync-hint" role="status"></span>
+      </div>
+    </div>
+
+    <section class="recommendations" aria-label="Today's selected papers">
+      <article class="paper-card" id="arxiv:2612.35193" data-paper-id="arxiv:2612.35193" data-category="frontier_recent">
+        <div class="card-topline">
+          <span class="category category--frontier_recent">前沿新论文</span>
+          <span class="arxiv-id">2612.35193v1</span>
+        </div>
+        <h3>DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision</h3>
+        <p class="authors">Yonghao Wang, Yunpeng Zhang, Dalong Du, Shuai Shen, Yang Li</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-12-22 00:51 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO</span>
+        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>DR-JEPA addresses long-horizon language-conditioned manipulation when vision is unreliable, using a lightweight JEPA world model that jointly learns forward and inverse dynamics in a shared latent space. It decomposes tasks into subgoals reached via inverse dynamics without expert imitation or online search, while a forward predictor maintains a belief state corrected by observations so the robot can act through missing, delayed, or corrupted frames. The abstract reports a single 30M-parameter model handling all 40 LIBERO tasks, 75.7% average success with one image every 50 steps, and 58.9% success under stale streams in LIBERO-VPro. Inspect how belief-state correction and subgoal prediction interact.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 前沿新论文</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, World Models &amp; Embodied Reasoning, Robot Learning &amp; Policy Post-Training</span>
+<span><b>Utility</b> 86.0 (base 86.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+          </div>
+          <ul>
+<li>research_fit 86 ≥ 40</li><li>Core topics matched: vla_robot_foundation, world_model_embodied_reasoning, robot_learning_posttraining</li><li>Specific keywords matched: vision-language-action, long-horizon manipulation, inverse dynamics</li><li>Diversity topic: vla_robot_foundation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 86.0 = base 86.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>JEPA world models learn to predict the consequences of actions in a compact latent space. However, most existing methods focus on short-horizon visual goal reaching. Recent methods combine JEPA with behavior cloning to solve more complex tasks, making it difficult to isolate the contribution of the world model itself. Moreover, the predictive ability of JEPA remains underused during execution, which still relies heavily on the latest observation. We propose DR-JEPA, a lightweight JEPA world model that jointly learns forward and inverse dynamics to build a shared latent space for prediction and control. In this space, DR-JEPA decomposes long-horizon language-conditioned tasks into subgoals and reaches them through inverse dynamics, without imitating expert actions or performing online search. During execution, the forward predictor estimates the robot&#39;s current state from executed actions, as in dead reckoning. This estimate, which we call the belief state, is corrected by new observations and guides both subgoal prediction and action generation. The robot can thus continue acting when frames are missing, delayed, or corrupted. With only 30M parameters, a single DR-JEPA model handles all 40 tasks across four LIBERO suites and is further validated on OGBench and Push-T. Even with one image every 50 steps, twice the subgoal horizon, it still achieves 75.7% average success on LIBERO. Under stale camera streams in LIBERO-VPro, it achieves the highest success rate (58.9%) among vision-language-action models and world action models, using only a single camera. Code is available at https://anonymous.4open.science/r/DR-JEPA.</p></details>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.35193v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.35193v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.35193" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.35193" data-title="DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.35193" data-title="DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="arxiv:2612.35153" data-paper-id="arxiv:2612.35153" data-category="frontier_recent">
+        <div class="card-topline">
+          <span class="category category--frontier_recent">前沿新论文</span>
+          <span class="arxiv-id">2612.35153v1</span>
+        </div>
+        <h3>REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation</h3>
+        <p class="authors">Xinyuan Lv, Zhen Zhao, Bowei Zhang, Shuanghao Bai, Xinhua Wang, Shufang Zhang, Jian Tang, Lei Sun, Zhengping Che</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-12-22 00:34 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO</span>
+<span><b>Reading focus</b> world_action_model, humanoid_whole_body</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>REARVIEW targets long-horizon humanoid whole-body manipulation, where short recent-frame windows lose task cues as the torso turns and similar views recur across stages. It builds a fixed-size context for action generation: a streaming memory with a fixed number of slots updates only when content is routed and a learned gate accepts the write, while the world model selects one key future moment and feeds its latent frame to the policy without decoding. Both selections are learned from the action loss without relevance annotations, and the world model can run asynchronously. The abstract reports a 24.3-point average stage-completion improvement over the strongest baseline; inspect the memory gating and key-moment selection.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 前沿新论文</span>
+            <span><b>Core topics</b> World Models &amp; Embodied Reasoning, Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Subtopics</b> world_action_model, humanoid_whole_body</span><span><b>Utility</b> 81.8 (base 80.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+<span><b>Recent overlap</b> -4.2</span>          </div>
+          <ul>
+<li>research_fit 80 ≥ 40</li><li>Core topics matched: world_model_embodied_reasoning, humanoid_loco_manipulation</li><li>Specific keywords matched: world action model, whole-body manipulation</li><li>Diversity topic: world_model_embodied_reasoning</li><li>Detected subtopics: world_action_model, humanoid_whole_body</li><li>Personal domain affinity: preferred (+6; matched humanoid, whole-body manipulation, whole body manipulation)</li><li>Subtopic: world_action_model</li><li>Recently recommended: 4 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = humanoid_whole_body</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 81.8 = base 80.0 + affinity +6 + redundancy -4.2</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>World-action models (WAMs) generate robot actions from predictions of how a scene will evolve. Most WAMs condition on only a short window of recent frames, which is insufficient for long-horizon humanoid whole-body manipulation. As a humanoid turns its torso, task-relevant cues leave the head-camera view, and similar views recur at different task stages. Retaining the full history is impractical, as context length and latency grow with the episode, and conditioning on every predicted future frame is costly and largely redundant. Yet the next action usually depends on only a few past events and on the next key moment of the task. We therefore propose REARVIEW, a humanoid WAM that learns to construct a fixed-size context for action generation. For the past, a streaming memory with a fixed number of slots updates a slot only when new content is routed to it and a learned gate accepts the write, so early events persist at a constant memory size. For the future, REARVIEW selects one key moment from the world model&#39;s prediction and feeds its latent frame to the policy without decoding it. Both selections are learned from the action loss, without relevance annotations. Because the selected moment changes slowly within a task stage, the world model can run asynchronously at a lower rate without stalling control. Experiments on a suite of humanoid tasks show that REARVIEW improves the average stage-completion score by 24.3 points over the strongest baseline.</p></details>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.35153v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.35153v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.35153" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.35153" data-title="REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.35153" data-title="REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7224248833" data-paper-id="openalex:W7224248833" data-category="journal_recent">
+        <div class="card-topline">
+          <span class="category category--journal_recent">期刊新论文</span>
+          <span class="arxiv-id">W7224248833</span>
+        </div>
+        <h3>DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation</h3>
+        <p class="authors">Zhaokun Yue, Junyu Wang, Ling Tong, Bo Zhou, Kun Qian</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-10-29</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>DT-TacVLA addresses contact-rich manipulation, where vision-centric VLA perception struggles with contact establishment, in-hand slip, and normal and shear interactions. Built on SmolVLA, it uses dual-timescale tactile fusion: a slow semantic pathway fuses tactile image sequences with VLM features through semantic-guided gating to produce reusable task-contact context, and a fast reflex pathway encodes current tactile marker displacements into compact tokens injected into the action expert via a Tactile-Marker Adapter. Across power plug insertion, USB connector insertion, and test tube placement, the abstract reports higher success rates than vision-only VLA baselines and ablation variants. Inspect how slow context conditions fast action-chunk modulation.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 期刊新论文</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Utility</b> 60.0 (base 60.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 0</span>          </div>
+          <ul>
+<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 60 ≥ 35</li><li>Core topics matched: vla_robot_foundation, dexterous_multimodal_manipulation</li><li>Specific keywords matched: vision-language-action, VLA, action expert, contact-rich manipulation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 60.0 = base 60.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Vision-Language-Action (VLA) models exhibit strong semantic understanding and policy generalization, yet their predominantly vision-centric perception struggles to characterize key contact states such as contact establishment, in-hand slip, and normal and shear contact interactions. This limits their performance in contact-rich manipulation. In this paper, we proposeDT-TacVLA(Dual-Timescale Tactile-Enhanced VLA), a dual-timescale tactile fusion framework built on top of SmolVLA that processes tactile inputs along two complementary slow and fast pathways. Theslow semantic pathwayoperates at a lower update rate and adaptively fuses tactile image sequences with VLM features through a semantic-guided gating mechanism, producing a task-contact context that can be reused across multiple fast reflex updates. Thefast reflex pathwayis updated multiple times within each slow-context window. Under the fixed slow-context conditioning, it encodes the current tactile marker displacements into compact tokens and injects them into the action expert through a Tactile-Marker Adapter, modulating the action chunk with real-time contact feedback. Across three contact-rich real-world manipulation tasks, including power plug insertion, USB connector insertion, and test tube placement, DT-TacVLA consistently achieves higher success rates than vision-only VLA baselines and its ablation variants.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7224248833" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3748688" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7224248833" data-title="DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7224248833" data-title="DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7160837583" data-paper-id="openalex:W7160837583" data-category="rising_recent">
+        <div class="card-topline">
+          <span class="category category--rising_recent">近期升温</span>
+          <span class="arxiv-id">W7160837583</span>
+        </div>
+        <h3>OSMO: Open-Source Tactile Glove for Human-to-Robot Skill Transfer</h3>
+        <p class="authors">Jessica Yin, Haozhi Qi, Youngsun Wi, Sayantan Kundu, Mike Lambeta, William Yang, Changhao Wang, Tingfan Wu, Jitendra Malik, Tess Hellebrekers</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-05-11</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>OSMO is an open-source wearable tactile glove for human-to-robot skill transfer, motivated by the fact that human video demonstrations lack contact signals. The glove has 12 three-axis tactile sensors across fingertips and palm and is designed to be compatible with hand-tracking methods for in-the-wild collection. Equipping both human and robot with the same glove is intended to reduce the visual and tactile embodiment gap and transfer continuous shear and normal force feedback without image inpainting or vision-based force inference. The abstract reports that a policy trained exclusively on human demonstrations executes a real-world wiping task requiring sustained contact pressure with 72% success, outperforming vision-only baselines. Inspect the human-robot glove correspondence and contact failure modes.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 近期升温</span>
+            <span><b>Core topics</b> Dexterous &amp; Multimodal Manipulation, Robot Data Scaling &amp; Sim-to-Real</span>
+<span><b>Utility</b> 78.0 (base 78.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 39</span>            <span><b>Rising score</b> 78.0</span>
+            <span><b>Paper age</b> 224 days</span>
+            <span><b>Citation percentile</b> 0.999</span>
+            <span><b>FWCI</b> 41.54</span>
+            <span><b>Citation velocity</b> 5.30 citations/month</span>
+            <span><b>Observed growth</b> 0.321 citations/day</span>
+          </div>
+          <ul>
+<li>rising_score 78.0 ≥ 55.0</li><li>Robotics context: robot, robotics, manipulation, robot policy, teleoperation</li><li>research_fit 26 ≥ 12</li><li>Source restricted to robotics_core (S4210169774)</li><li>Publication age 224 days</li><li>Paper age 224 days; citation velocity uses a 90-day floor</li><li>Smoothed citation velocity 5.30 citations/month</li><li>Field/year normalized citation percentile 0.999</li><li>OpenAlex FWCI 41.54</li><li>Observed snapshot growth 0.321 citations/day</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 78.0 = base 78.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Human video demonstrations provide abundant training data for learning robot policies, but video alone cannot capture the rich contact signals critical for mastering manipulation. We introduce OSMO, an open-source wearable tactile glove designed for human-to-robot skill transfer. The glove features 12 three-axis tactile sensors across the fingertips and palm and is designed to be compatible with state-of-the-art hand-tracking methods for in-the-wild data collection. We demonstrate that a robot policy trained exclusively on human demonstrations collected with OSMO,without any real robot data, is capable of executing a challenging contact-rich manipulation task. By equipping both the human and the robot with the same glove, OSMO minimizes the visual and tactile embodiment gap, enabling the transfer of continuous shear and normal force feedback while avoiding the need for image inpainting or other vision-based force inference. On a real-world wiping task requiring sustained contact pressure, our tactile-aware policy achieves a 72% success rate, outperforming vision-only baselines by eliminating contact-related failure modes. We release complete hardware designs, firmware, and assembly instructions to support community adoption.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7160837583" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2512.08920" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2512.08920" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3692034" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2512.08920" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7160837583" data-title="OSMO: Open-Source Tactile Glove for Human-to-Robot Skill Transfer" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7160837583" data-title="OSMO: Open-Source Tactile Glove for Human-to-Robot Skill Transfer" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W3185776277" data-paper-id="openalex:W3185776277" data-category="high_impact_historical">
+        <div class="card-topline">
+          <span class="category category--high_impact_historical">领域内高影响力</span>
+          <span class="arxiv-id">W3185776277</span>
+        </div>
+        <h3>Legged Robot State Estimation With Dynamic Contact Event Information</h3>
+        <p class="authors">Joon-Ha Kim, Seungwoo Hong, Gwanghyeon Ji, Seung-Hun Jeon, Jemin Hwangbo, Jun-Ho Oh, Hae-Won Park</p>
+        <div class="metadata">
+          <span><b>Published</b> 2021-06-30</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> robot_state_estimation</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This paper formulates legged robot state estimation as a Maximum A Posteriori problem solved with the Gauss-Newton algorithm, using Schur Complement marginalization to keep the problem fixed size. Cost-function components and Jacobians are derived on the SO(3) manifold, with states reparameterized as nominal state plus variation, and a slip rejection method is proposed to reduce errors from fault modeling of kinematics. The abstract reports verification by comparison with the Invariant Extended Kalman Filter (IEKF) in real robot experiments across various environments, without reporting quantitative numbers. Inspect the slip rejection mechanism and how contact event information enters the estimator.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 领域内高影响力</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Subtopics</b> robot_state_estimation</span><span><b>Utility</b> 60.4 (base 60.4)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 48</span>          </div>
+          <ul>
+<li>机器人语境：robot, robotic, robotics, manipulation</li><li>research_fit 22 ≥ 18</li><li>核心方向：humanoid_loco_manipulation</li><li>特定关键词：robot state estimation</li><li>historical_value_score 60.4 ≥ 42.0</li><li>发表于 2021 年</li><li>同领域同年份引用标准化位于前 15.7%</li><li>阅读时效分 90/100（论文年龄 5 年）</li><li>OpenAlex FWCI 1.82</li><li>近 2 年年均引用 11.5；此前 2 年年均 8.5</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-08-04T06:56:03</li><li>Detected subtopics: robot_state_estimation</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 60.4 = base 60.4 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>This letter presents a state estimation algorithm for the legged robot by defining the problem as a Maximum A Posteriori (MAP) estimation problem and solving the problem with the Gauss-Newton algorithm. Moreover, marginalization by the Schur Complement method is adopted to make a fixed size problem. Each component of the cost function and its Jacobian are derived utilizing the SO(3) manifold structure, while we reparameterize the state with nominal state and variation to make linear algebra and vector calculus applied properly. Furthermore, a slip rejection method is proposed to reduce the erroneous effect of fault modeling of kinematics models. The proposed algorithm is verified by comparison with the Invariant Extended Kalman Filter (IEKF) in real robot experiments on various environments.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W3185776277" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2021.3093876" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W3185776277" data-title="Legged Robot State Estimation With Dynamic Contact Event Information" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W3185776277" data-title="Legged Robot State Estimation With Dynamic Contact Event Information" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var repo = document.body.getAttribute("data-repo") || "";
+      function readList(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; }
+      }
+      function writeList(key, list) {
+        localStorage.setItem(key, JSON.stringify(list));
+      }
+      function pendingItems() {
+        return readList("paper-radar-pending");
+      }
+      function filledKey(type) {
+        return type === "favorite" ? "paper-radar-favorited" : "paper-radar-dismissed";
+      }
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".dismiss-button, .save-button"));
+      function markFilled(button) {
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+      }
+      function clearFilled(button) {
+        button.classList.remove("active");
+        button.setAttribute("aria-pressed", "false");
+      }
+      function showHint(hint, text) {
+        if (!hint) { return; }
+        hint.textContent = text;
+        hint.classList.add("show");
+        clearTimeout(hint._hintTimer);
+        hint._hintTimer = setTimeout(function () {
+          hint.classList.remove("show");
+        }, 2600);
+      }
+      var syncButton = document.getElementById("sync-feedback");
+      var syncHint = document.getElementById("sync-hint");
+      function refreshSync() {
+        var count = pendingItems().length;
+        if (syncButton) {
+          syncButton.hidden = count === 0;
+          syncButton.textContent = "同步反馈 (" + count + ")";
+        }
+      }
+      function typeOf(button) {
+        return button.classList.contains("save-button") ? "favorite" : "not-interested";
+      }
+      buttons.forEach(function (button) {
+        var type = typeOf(button);
+        var id = button.getAttribute("data-paper-id");
+        if (readList(filledKey(type)).indexOf(id) !== -1) {
+          markFilled(button);
+        }
+      });
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var type = typeOf(button);
+          var id = button.getAttribute("data-paper-id");
+          var title = button.getAttribute("data-title") || "";
+          var list = readList(filledKey(type));
+          var items = pendingItems();
+          var hint = button.parentElement.querySelector(".dismiss-hint");
+          if (button.classList.contains("active")) {
+            clearFilled(button);
+            var index = list.indexOf(id);
+            if (index !== -1) {
+              list.splice(index, 1);
+              writeList(filledKey(type), list);
+            }
+            items = items.filter(function (item) {
+              return !(item.id === id && item.type === type);
+            });
+            writeList("paper-radar-pending", items);
+            showHint(hint, "已撤销本设备标记");
+            refreshSync();
+            return;
+          }
+          markFilled(button);
+          if (list.indexOf(id) === -1) {
+            list.push(id);
+            writeList(filledKey(type), list);
+          }
+          if (!items.some(function (item) { return item.id === id && item.type === type; })) {
+            items.push({ id: id, type: type, title: title });
+            writeList("paper-radar-pending", items);
+          }
+          showHint(hint, type === "favorite" ? "已收藏 · 点击「同步反馈」后保存" : "已标记 · 点击「同步反馈」后提交");
+          refreshSync();
+        });
+      });
+      if (syncButton) {
+        syncButton.addEventListener("click", function () {
+          var items = pendingItems();
+          if (items.length === 0 || !repo) { return; }
+          var lines = items.map(function (item) {
+            return item.type + " " + item.id + " — " + item.title;
+          });
+          var url = "https://github.com/" + repo + "/issues/new?title=" +
+            encodeURIComponent("feedback: batch") +
+            "&body=" + encodeURIComponent(lines.join("\n") + "\n\nThis issue is created automatically by the paper page.");
+          writeList("paper-radar-pending", []);
+          refreshSync();
+          window.open(url, "_blank", "noopener");
+          showHint(syncHint, "已打开提交页面，提交后生效");
+        });
+      }
+      refreshSync();
+    })();
+  </script>
+</body>
+</html>

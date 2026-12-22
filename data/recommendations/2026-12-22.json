@@ -1,0 +1,1431 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T19:58:57+08:00",
+  "mode": "incremental",
+  "candidate_count": 4220,
+  "historical_candidate_count": 910,
+  "recommendation_count": 5,
+  "category_counts": {
+    "frontier_recent": 2,
+    "high_impact_historical": 1,
+    "journal_recent": 1,
+    "model_based_recent": 0,
+    "review_knowledge_map": 0,
+    "rising_recent": 1
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.35193",
+      "title": "DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision",
+      "takeaway": "DR-JEPA addresses long-horizon language-conditioned manipulation when vision is unreliable, using a lightweight JEPA world model that jointly learns forward and inverse dynamics in a shared latent space. It decomposes tasks into subgoals reached via inverse dynamics without expert imitation or online search, while a forward predictor maintains a belief state corrected by observations so the robot can act through missing, delayed, or corrupted frames. The abstract reports a single 30M-parameter model handling all 40 LIBERO tasks, 75.7% average success with one image every 50 steps, and 58.9% success under stale streams in LIBERO-VPro. Inspect how belief-state correction and subgoal prediction interact.",
+      "generated_at": "2026-12-22T12:16:58",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.35153",
+      "title": "REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation",
+      "takeaway": "REARVIEW targets long-horizon humanoid whole-body manipulation, where short recent-frame windows lose task cues as the torso turns and similar views recur across stages. It builds a fixed-size context for action generation: a streaming memory with a fixed number of slots updates only when content is routed and a learned gate accepts the write, while the world model selects one key future moment and feeds its latent frame to the policy without decoding. Both selections are learned from the action loss without relevance annotations, and the world model can run asynchronously. The abstract reports a 24.3-point average stage-completion improvement over the strongest baseline; inspect the memory gating and key-moment selection.",
+      "generated_at": "2026-12-22T12:16:58",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7224248833",
+      "title": "DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation",
+      "takeaway": "DT-TacVLA addresses contact-rich manipulation, where vision-centric VLA perception struggles with contact establishment, in-hand slip, and normal and shear interactions. Built on SmolVLA, it uses dual-timescale tactile fusion: a slow semantic pathway fuses tactile image sequences with VLM features through semantic-guided gating to produce reusable task-contact context, and a fast reflex pathway encodes current tactile marker displacements into compact tokens injected into the action expert via a Tactile-Marker Adapter. Across power plug insertion, USB connector insertion, and test tube placement, the abstract reports higher success rates than vision-only VLA baselines and ablation variants. Inspect how slow context conditions fast action-chunk modulation.",
+      "generated_at": "2026-12-22T12:16:58",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7160837583",
+      "title": "OSMO: Open-Source Tactile Glove for Human-to-Robot Skill Transfer",
+      "takeaway": "OSMO is an open-source wearable tactile glove for human-to-robot skill transfer, motivated by the fact that human video demonstrations lack contact signals. The glove has 12 three-axis tactile sensors across fingertips and palm and is designed to be compatible with hand-tracking methods for in-the-wild collection. Equipping both human and robot with the same glove is intended to reduce the visual and tactile embodiment gap and transfer continuous shear and normal force feedback without image inpainting or vision-based force inference. The abstract reports that a policy trained exclusively on human demonstrations executes a real-world wiping task requiring sustained contact pressure with 72% success, outperforming vision-only baselines. Inspect the human-robot glove correspondence and contact failure modes.",
+      "generated_at": "2026-12-22T12:16:58",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W3185776277",
+      "title": "Legged Robot State Estimation With Dynamic Contact Event Information",
+      "takeaway": "This paper formulates legged robot state estimation as a Maximum A Posteriori problem solved with the Gauss-Newton algorithm, using Schur Complement marginalization to keep the problem fixed size. Cost-function components and Jacobians are derived on the SO(3) manifold, with states reparameterized as nominal state plus variation, and a slip rejection method is proposed to reduce errors from fault modeling of kinematics. The abstract reports verification by comparison with the Invariant Extended Kalman Filter (IEKF) in real robot experiments across various environments, without reporting quantitative numbers. Inspect the slip rejection mechanism and how contact event information enters the estimator.",
+      "generated_at": "2026-12-22T12:16:58",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 86 ≥ 40",
+        "Core topics matched: vla_robot_foundation, world_model_embodied_reasoning, robot_learning_posttraining",
+        "Specific keywords matched: vision-language-action, long-horizon manipulation, inverse dynamics",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 86.0 = base 86.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.35193",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "world_model_embodied_reasoning",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 86.0,
+      "recommendation_utility": 86.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.35193v1",
+        "base_id": "2612.35193",
+        "version": 1,
+        "title": "DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision",
+        "authors": [
+          "Yonghao Wang",
+          "Yunpeng Zhang",
+          "Dalong Du",
+          "Shuai Shen",
+          "Yang Li"
+        ],
+        "published": "2026-12-21T16:51:08Z",
+        "updated": "2026-12-21T16:51:08Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "JEPA world models learn to predict the consequences of actions in a compact latent space. However, most existing methods focus on short-horizon visual goal reaching. Recent methods combine JEPA with behavior cloning to solve more complex tasks, making it difficult to isolate the contribution of the world model itself. Moreover, the predictive ability of JEPA remains underused during execution, which still relies heavily on the latest observation. We propose DR-JEPA, a lightweight JEPA world model that jointly learns forward and inverse dynamics to build a shared latent space for prediction and control. In this space, DR-JEPA decomposes long-horizon language-conditioned tasks into subgoals and reaches them through inverse dynamics, without imitating expert actions or performing online search. During execution, the forward predictor estimates the robot's current state from executed actions, as in dead reckoning. This estimate, which we call the belief state, is corrected by new observations and guides both subgoal prediction and action generation. The robot can thus continue acting when frames are missing, delayed, or corrupted. With only 30M parameters, a single DR-JEPA model handles all 40 tasks across four LIBERO suites and is further validated on OGBench and Push-T. Even with one image every 50 steps, twice the subgoal horizon, it still achieves 75.7% average success on LIBERO. Under stale camera streams in LIBERO-VPro, it achieves the highest success rate (58.9%) among vision-language-action models and world action models, using only a single camera. Code is available at https://anonymous.4open.science/r/DR-JEPA.",
+        "abs_url": "https://arxiv.org/abs/2612.35193v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.35193v1",
+        "research_fit": 86,
+        "video_potential": 40,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "world_model_embodied_reasoning",
+          "robot_learning_posttraining",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "long-horizon manipulation",
+          "behavior cloning",
+          "inverse dynamics"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "behavior cloning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "inverse dynamics"
+            ],
+            "location": "abstract",
+            "points": 7.8
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 21.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation"
+            ],
+            "location": "title",
+            "points": 18.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 80 ≥ 40",
+        "Core topics matched: world_model_embodied_reasoning, humanoid_loco_manipulation",
+        "Specific keywords matched: world action model, whole-body manipulation",
+        "Diversity topic: world_model_embodied_reasoning",
+        "Detected subtopics: world_action_model, humanoid_whole_body",
+        "Personal domain affinity: preferred (+6; matched humanoid, whole-body manipulation, whole body manipulation)",
+        "Subtopic: world_action_model",
+        "Recently recommended: 4 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = humanoid_whole_body",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 81.8 = base 80.0 + affinity +6 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.35153",
+      "historical_paper": null,
+      "core_topics": [
+        "world_model_embodied_reasoning",
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [
+        "world_action_model",
+        "humanoid_whole_body"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 80.0,
+      "recommendation_utility": 81.8,
+      "days_since_same_subtopic": 4,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.35153v1",
+        "base_id": "2612.35153",
+        "version": 1,
+        "title": "REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation",
+        "authors": [
+          "Xinyuan Lv",
+          "Zhen Zhao",
+          "Bowei Zhang",
+          "Shuanghao Bai",
+          "Xinhua Wang",
+          "Shufang Zhang",
+          "Jian Tang",
+          "Lei Sun",
+          "Zhengping Che"
+        ],
+        "published": "2026-12-21T16:34:27Z",
+        "updated": "2026-12-21T16:34:27Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "World-action models (WAMs) generate robot actions from predictions of how a scene will evolve. Most WAMs condition on only a short window of recent frames, which is insufficient for long-horizon humanoid whole-body manipulation. As a humanoid turns its torso, task-relevant cues leave the head-camera view, and similar views recur at different task stages. Retaining the full history is impractical, as context length and latency grow with the episode, and conditioning on every predicted future frame is costly and largely redundant. Yet the next action usually depends on only a few past events and on the next key moment of the task. We therefore propose REARVIEW, a humanoid WAM that learns to construct a fixed-size context for action generation. For the past, a streaming memory with a fixed number of slots updates a slot only when new content is routed to it and a learned gate accepts the write, so early events persist at a constant memory size. For the future, REARVIEW selects one key moment from the world model's prediction and feeds its latent frame to the policy without decoding it. Both selections are learned from the action loss, without relevance annotations. Because the selected moment changes slowly within a task stage, the world model can run asynchronously at a lower rate without stalling control. Experiments on a suite of humanoid tasks show that REARVIEW improves the average stage-completion score by 24.3 points over the strongest baseline.",
+        "abs_url": "https://arxiv.org/abs/2612.35153v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.35153v1",
+        "research_fit": 80,
+        "video_potential": 58,
+        "matched_topics": [
+          "world_model_embodied_reasoning",
+          "humanoid_loco_manipulation"
+        ],
+        "matched_keywords": [
+          "world action model",
+          "whole-body manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "world action model"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "whole-body manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation",
+              "humanoid",
+              "whole-body manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation",
+              "humanoid",
+              "whole-body manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation, humanoid, whole-body manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 20.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Visually distinctive platform",
+            "keywords": [
+              "humanoid"
+            ],
+            "location": "title",
+            "points": 20.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation",
+              "whole-body"
+            ],
+            "location": "title",
+            "points": 18.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: IEEE Robotics and Automation Letters",
+        "research_fit 60 ≥ 35",
+        "Core topics matched: vla_robot_foundation, dexterous_multimodal_manipulation",
+        "Specific keywords matched: vision-language-action, VLA, action expert, contact-rich manipulation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 60.0 = base 60.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7224248833",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7224248833",
+        "openalex_id": "W7224248833",
+        "base_arxiv_id": null,
+        "doi": "10.1109/lra.2026.3748688",
+        "title": "DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation",
+        "authors": [
+          "Zhaokun Yue",
+          "Junyu Wang",
+          "Ling Tong",
+          "Bo Zhou",
+          "Kun Qian"
+        ],
+        "abstract": "Vision-Language-Action (VLA) models exhibit strong semantic understanding and policy generalization, yet their predominantly vision-centric perception struggles to characterize key contact states such as contact establishment, in-hand slip, and normal and shear contact interactions. This limits their performance in contact-rich manipulation. In this paper, we proposeDT-TacVLA(Dual-Timescale Tactile-Enhanced VLA), a dual-timescale tactile fusion framework built on top of SmolVLA that processes tactile inputs along two complementary slow and fast pathways. Theslow semantic pathwayoperates at a lower update rate and adaptively fuses tactile image sequences with VLM features through a semantic-guided gating mechanism, producing a task-contact context that can be reused across multiple fast reflex updates. Thefast reflex pathwayis updated multiple times within each slow-context window. Under the fixed slow-context conditioning, it encodes the current tactile marker displacements into compact tokens and injects them into the action expert through a Tactile-Marker Adapter, modulating the action chunk with real-time contact feedback. Across three contact-rich real-world manipulation tasks, including power plug insertion, USB connector insertion, and test tube placement, DT-TacVLA consistently achieves higher success rates than vision-only VLA baselines and its ablation variants.",
+        "publication_date": "2026-10-29",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9994999766349792
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.0003000000142492354
+          },
+          {
+            "id": "https://openalex.org/T11714",
+            "display_name": "Multimodal Machine Learning Applications",
+            "score": 9.999999747378752e-05
+          }
+        ],
+        "cited_by_count": 0,
+        "counts_by_year": [],
+        "fwci": 0.0,
+        "citation_normalized_percentile": 0.0,
+        "referenced_works": [
+          "W2775635818",
+          "W3168867926",
+          "W4385473486",
+          "W4403337227",
+          "W4405265847",
+          "W4407874080",
+          "W4412079960",
+          "W4414079054",
+          "W4414690772",
+          "W4414898213",
+          "W4414940030",
+          "W4415947131",
+          "W7118005701",
+          "W7122803719",
+          "W7123336214",
+          "W7126012586",
+          "W7128621746",
+          "W7133198499",
+          "W7134897025",
+          "W7136130211",
+          "W7138465127",
+          "W7140282542",
+          "W7147246742",
+          "W7154585155",
+          "W7164821077",
+          "W7167224584",
+          "W7196979008"
+        ],
+        "related_works": [
+          "W4414050525",
+          "W7118005701",
+          "W7138099466",
+          "W7160832405",
+          "W7166871254",
+          "W7167224584",
+          "W7167683977",
+          "W7171513667",
+          "W7215053177",
+          "W7220470568"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-23T11:04:27",
+        "last_considered_at": "2026-12-22T19:58:57+08:00",
+        "recommended_at": "2026-12-22T19:58:57+08:00",
+        "recommendation_count": 3,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-21T09:27:25",
+        "openalex_url": "https://openalex.org/W7224248833",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3748688",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 60,
+        "video_potential": 49,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "action expert",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA",
+              "action expert"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "historical_value_score": 52.3,
+        "historical_score_components": {
+          "research_relevance": 60.0,
+          "recency": 100.0,
+          "normalized_citation": 0.0,
+          "fwci": 0.0,
+          "citation_momentum": null,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 100.0%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 0.00",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "vla_robot_foundation",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 60.0,
+      "recommendation_utility": 60.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7224248833",
+        "base_id": "openalex:W7224248833",
+        "version": 1,
+        "title": "DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation",
+        "authors": [
+          "Zhaokun Yue",
+          "Junyu Wang",
+          "Ling Tong",
+          "Bo Zhou",
+          "Kun Qian"
+        ],
+        "published": "2026-10-29T00:00:00Z",
+        "updated": "2026-10-29T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Vision-Language-Action (VLA) models exhibit strong semantic understanding and policy generalization, yet their predominantly vision-centric perception struggles to characterize key contact states such as contact establishment, in-hand slip, and normal and shear contact interactions. This limits their performance in contact-rich manipulation. In this paper, we proposeDT-TacVLA(Dual-Timescale Tactile-Enhanced VLA), a dual-timescale tactile fusion framework built on top of SmolVLA that processes tactile inputs along two complementary slow and fast pathways. Theslow semantic pathwayoperates at a lower update rate and adaptively fuses tactile image sequences with VLM features through a semantic-guided gating mechanism, producing a task-contact context that can be reused across multiple fast reflex updates. Thefast reflex pathwayis updated multiple times within each slow-context window. Under the fixed slow-context conditioning, it encodes the current tactile marker displacements into compact tokens and injects them into the action expert through a Tactile-Marker Adapter, modulating the action chunk with real-time contact feedback. Across three contact-rich real-world manipulation tasks, including power plug insertion, USB connector insertion, and test tube placement, DT-TacVLA consistently achieves higher success rates than vision-only VLA baselines and its ablation variants.",
+        "abs_url": "https://doi.org/10.1109/lra.2026.3748688",
+        "pdf_url": "",
+        "research_fit": 60,
+        "video_potential": 49,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "action expert",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA",
+              "action expert"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "rising_recent",
+      "reasons": [
+        "rising_score 78.0 ≥ 55.0",
+        "Robotics context: robot, robotics, manipulation, robot policy, teleoperation",
+        "research_fit 26 ≥ 12",
+        "Source restricted to robotics_core (S4210169774)",
+        "Publication age 224 days",
+        "Paper age 224 days; citation velocity uses a 90-day floor",
+        "Smoothed citation velocity 5.30 citations/month",
+        "Field/year normalized citation percentile 0.999",
+        "OpenAlex FWCI 41.54",
+        "Observed snapshot growth 0.321 citations/day",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 78.0 = base 78.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7160837583",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7160837583",
+        "openalex_id": "W7160837583",
+        "base_arxiv_id": "2512.08920",
+        "doi": "10.1109/lra.2026.3692034",
+        "title": "OSMO: Open-Source Tactile Glove for Human-to-Robot Skill Transfer",
+        "authors": [
+          "Jessica Yin",
+          "Haozhi Qi",
+          "Youngsun Wi",
+          "Sayantan Kundu",
+          "Mike Lambeta",
+          "William Yang",
+          "Changhao Wang",
+          "Tingfan Wu",
+          "Jitendra Malik",
+          "Tess Hellebrekers"
+        ],
+        "abstract": "Human video demonstrations provide abundant training data for learning robot policies, but video alone cannot capture the rich contact signals critical for mastering manipulation. We introduce OSMO, an open-source wearable tactile glove designed for human-to-robot skill transfer. The glove features 12 three-axis tactile sensors across the fingertips and palm and is designed to be compatible with state-of-the-art hand-tracking methods for in-the-wild data collection. We demonstrate that a robot policy trained exclusively on human demonstrations collected with OSMO,without any real robot data, is capable of executing a challenging contact-rich manipulation task. By equipping both the human and the robot with the same glove, OSMO minimizes the visual and tactile embodiment gap, enabling the transfer of continuous shear and normal force feedback while avoiding the need for image inpainting or other vision-based force inference. On a real-world wiping task requiring sustained contact pressure, our tactile-aware policy achieves a 72% success rate, outperforming vision-only baselines by eliminating contact-related failure modes. We release complete hardware designs, firmware, and assembly instructions to support community adoption.",
+        "publication_date": "2026-05-11",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9945999979972839
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.00279999990016222
+          },
+          {
+            "id": "https://openalex.org/T11687",
+            "display_name": "Teleoperation and Haptic Systems",
+            "score": 0.0017000000225380063
+          }
+        ],
+        "cited_by_count": 39,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 39
+          }
+        ],
+        "fwci": 41.5427,
+        "citation_normalized_percentile": 0.99853637,
+        "referenced_works": [
+          "W1901129140",
+          "W1989226924",
+          "W2107281367",
+          "W2109606373",
+          "W2122220338",
+          "W2744653421",
+          "W2760103357",
+          "W2775635818",
+          "W2793598667",
+          "W2947434510",
+          "W2964121744",
+          "W3008303301",
+          "W3036167779",
+          "W3138117074",
+          "W3210461608",
+          "W4224911886",
+          "W4283788863",
+          "W4312903454",
+          "W4322616306",
+          "W4366208220",
+          "W4385430674",
+          "W4388013307",
+          "W4389666848",
+          "W4391313209",
+          "W4401307635",
+          "W4401415291",
+          "W4401417162",
+          "W4402354127",
+          "W4402704593",
+          "W4402753857",
+          "W4403337227",
+          "W4403575186",
+          "W4403575288",
+          "W4403788204",
+          "W4403813939",
+          "W4403888324",
+          "W4404348677",
+          "W4404356127",
+          "W4405785186",
+          "W4409720721",
+          "W4410204269",
+          "W4413146161",
+          "W4413147556",
+          "W4413147696",
+          "W4413147880",
+          "W4413925044",
+          "W4413925665",
+          "W4413926047",
+          "W4413945195",
+          "W4414050711",
+          "W4414050753",
+          "W4414050936",
+          "W4414050938",
+          "W4414899003",
+          "W4414937524",
+          "W4415058782",
+          "W4415524461",
+          "W4416070655",
+          "W4416307812",
+          "W4416550724",
+          "W4416623172",
+          "W4416749560",
+          "W4417309017",
+          "W4417485419",
+          "W6929507203",
+          "W7080137006",
+          "W7116300926",
+          "W7237370443"
+        ],
+        "related_works": [
+          "W7167224584",
+          "W7221153265",
+          "W2726053746",
+          "W7167683977",
+          "W7160905866",
+          "W1533017091",
+          "W7220860323",
+          "W2726124224",
+          "W4414050455",
+          "W3005444784"
+        ],
+        "discovery_source": [
+          "rising_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-09T10:09:02",
+        "last_considered_at": "2026-12-22T19:58:57+08:00",
+        "recommended_at": "2026-12-22T19:58:57+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-21T09:28:32",
+        "openalex_url": "https://openalex.org/W7160837583",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3692034",
+        "open_access_url": "http://arxiv.org/abs/2512.08920",
+        "pdf_url": "https://arxiv.org/pdf/2512.08920",
+        "research_fit": 26,
+        "video_potential": 43,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "contact-rich manipulation",
+          "robot data"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "robot data"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, robot policy, teleoperation"
+          }
+        ],
+        "historical_value_score": 73.7,
+        "historical_score_components": {
+          "research_relevance": 26.0,
+          "recency": 100.0,
+          "normalized_citation": 99.9,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.1%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 41.54",
+          "近年年均 OpenAlex 引用 39.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": 78.0,
+        "rising_score_components": {
+          "research_relevance": 26.0,
+          "citation_velocity": 100.0,
+          "normalized_citation": 99.9,
+          "fwci": 100.0,
+          "observed_growth": 64.2
+        },
+        "rising_score_reasons": [
+          "Robotics context: robot, robotics, manipulation, robot policy, teleoperation",
+          "research_fit 26 ≥ 12",
+          "Source restricted to robotics_core (S4210169774)",
+          "Publication age 224 days",
+          "Paper age 224 days; citation velocity uses a 90-day floor",
+          "Smoothed citation velocity 5.30 citations/month",
+          "Field/year normalized citation percentile 0.999",
+          "OpenAlex FWCI 41.54",
+          "Observed snapshot growth 0.321 citations/day"
+        ],
+        "rising_updated_at": "2026-12-21T17:28:09+08:00",
+        "rising_age_days": 224,
+        "rising_citation_velocity": 5.299,
+        "rising_observed_growth": {
+          "recent": {
+            "prior_captured_at": "2026-12-15T01:53:29+08:00",
+            "elapsed_days": 6.65,
+            "citation_delta": 2,
+            "citations_per_day": 0.3008
+          },
+          "approximately_28_day": {
+            "prior_captured_at": "2026-11-23T19:05:00+08:00",
+            "elapsed_days": 27.93,
+            "citation_delta": 10,
+            "citations_per_day": 0.358
+          },
+          "blended_citations_per_day": 0.3208
+        }
+      },
+      "core_topics": [
+        "dexterous_multimodal_manipulation",
+        "robot_data_scaling_sim2real"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 78.0,
+      "recommendation_utility": 78.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2512.08920",
+        "base_id": "2512.08920",
+        "version": 1,
+        "title": "OSMO: Open-Source Tactile Glove for Human-to-Robot Skill Transfer",
+        "authors": [
+          "Jessica Yin",
+          "Haozhi Qi",
+          "Youngsun Wi",
+          "Sayantan Kundu",
+          "Mike Lambeta",
+          "William Yang",
+          "Changhao Wang",
+          "Tingfan Wu",
+          "Jitendra Malik",
+          "Tess Hellebrekers"
+        ],
+        "published": "2026-05-11T00:00:00Z",
+        "updated": "2026-05-11T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Human video demonstrations provide abundant training data for learning robot policies, but video alone cannot capture the rich contact signals critical for mastering manipulation. We introduce OSMO, an open-source wearable tactile glove designed for human-to-robot skill transfer. The glove features 12 three-axis tactile sensors across the fingertips and palm and is designed to be compatible with state-of-the-art hand-tracking methods for in-the-wild data collection. We demonstrate that a robot policy trained exclusively on human demonstrations collected with OSMO,without any real robot data, is capable of executing a challenging contact-rich manipulation task. By equipping both the human and the robot with the same glove, OSMO minimizes the visual and tactile embodiment gap, enabling the transfer of continuous shear and normal force feedback while avoiding the need for image inpainting or other vision-based force inference. On a real-world wiping task requiring sustained contact pressure, our tactile-aware policy achieves a 72% success rate, outperforming vision-only baselines by eliminating contact-related failure modes. We release complete hardware designs, firmware, and assembly instructions to support community adoption.",
+        "abs_url": "https://arxiv.org/abs/2512.08920",
+        "pdf_url": "https://arxiv.org/pdf/2512.08920",
+        "research_fit": 26,
+        "video_potential": 43,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "contact-rich manipulation",
+          "robot data"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "robot data"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, robot policy, teleoperation"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics, manipulation",
+        "research_fit 22 ≥ 18",
+        "核心方向：humanoid_loco_manipulation",
+        "特定关键词：robot state estimation",
+        "historical_value_score 60.4 ≥ 42.0",
+        "发表于 2021 年",
+        "同领域同年份引用标准化位于前 15.7%",
+        "阅读时效分 90/100（论文年龄 5 年）",
+        "OpenAlex FWCI 1.82",
+        "近 2 年年均引用 11.5；此前 2 年年均 8.5",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-08-04T06:56:03",
+        "Detected subtopics: robot_state_estimation",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 60.4 = base 60.4 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W3185776277",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W3185776277",
+        "openalex_id": "W3185776277",
+        "base_arxiv_id": null,
+        "doi": "10.1109/lra.2021.3093876",
+        "title": "Legged Robot State Estimation With Dynamic Contact Event Information",
+        "authors": [
+          "Joon-Ha Kim",
+          "Seungwoo Hong",
+          "Gwanghyeon Ji",
+          "Seung-Hun Jeon",
+          "Jemin Hwangbo",
+          "Jun-Ho Oh",
+          "Hae-Won Park"
+        ],
+        "abstract": "This letter presents a state estimation algorithm for the legged robot by defining the problem as a Maximum A Posteriori (MAP) estimation problem and solving the problem with the Gauss-Newton algorithm. Moreover, marginalization by the Schur Complement method is adopted to make a fixed size problem. Each component of the cost function and its Jacobian are derived utilizing the SO(3) manifold structure, while we reparameterize the state with nominal state and variation to make linear algebra and vector calculus applied properly. Furthermore, a slip rejection method is proposed to reduce the erroneous effect of fault modeling of kinematics models. The proposed algorithm is verified by comparison with the Invariant Extended Kalman Filter (IEKF) in real robot experiments on various environments.",
+        "publication_date": "2021-06-30",
+        "publication_year": 2021,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10879",
+            "display_name": "Robotic Locomotion and Control",
+            "score": 0.9998999834060669
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9951000213623047
+          },
+          {
+            "id": "https://openalex.org/T10191",
+            "display_name": "Robotics and Sensor-Based Localization",
+            "score": 0.994700014591217
+          }
+        ],
+        "cited_by_count": 48,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 5
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 18
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 8
+          },
+          {
+            "year": 2023,
+            "cited_by_count": 9
+          },
+          {
+            "year": 2022,
+            "cited_by_count": 8
+          }
+        ],
+        "fwci": 1.816,
+        "citation_normalized_percentile": 0.84320364,
+        "referenced_works": [
+          "W1923779967",
+          "W1968315983",
+          "W1999684857",
+          "W2073288601",
+          "W2110662303",
+          "W2135492382",
+          "W2296360731",
+          "W2482726005",
+          "W2522393719",
+          "W2745859992",
+          "W2790753177",
+          "W2794127568",
+          "W2909157769",
+          "W2931843659",
+          "W2940914777",
+          "W2963465704",
+          "W2964168254",
+          "W2968213087",
+          "W2981924303",
+          "W3000625188",
+          "W3033353027",
+          "W3104529569",
+          "W3105048402",
+          "W3105214950",
+          "W3125449081",
+          "W3130162259",
+          "W3146325346",
+          "W4237726214",
+          "W4241015692",
+          "W6640156344",
+          "W6769753646",
+          "W6790582381"
+        ],
+        "related_works": [
+          "W2007405763",
+          "W3136087161",
+          "W2145980196",
+          "W2018238589",
+          "W1486373823",
+          "W1984283682",
+          "W2235865024",
+          "W1965257389",
+          "W3145558417",
+          "W2883743867"
+        ],
+        "discovery_source": [
+          "topic_search:robot state estimation"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-08-04T06:56:03",
+        "last_considered_at": "2026-12-22T19:58:57+08:00",
+        "recommended_at": "2026-12-22T19:58:57+08:00",
+        "recommendation_count": 3,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-08-04T06:56:03",
+        "openalex_url": "https://openalex.org/W3185776277",
+        "landing_page_url": "https://doi.org/10.1109/lra.2021.3093876",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 22,
+        "video_potential": 59,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "legged robot",
+          "robot state estimation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "legged robot"
+            ],
+            "location": "title",
+            "points": 9.9
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "robot state estimation"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation"
+          }
+        ],
+        "historical_value_score": 60.4,
+        "historical_score_components": {
+          "research_relevance": 22.0,
+          "recency": 90.0,
+          "normalized_citation": 84.3,
+          "fwci": 60.5,
+          "citation_momentum": 67.6,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2021 年",
+          "同领域同年份引用标准化位于前 15.7%",
+          "阅读时效分 90/100（论文年龄 5 年）",
+          "OpenAlex FWCI 1.82",
+          "近 2 年年均引用 11.5；此前 2 年年均 8.5",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": null,
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [
+        "robot_state_estimation"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 60.4,
+      "recommendation_utility": 60.4,
+      "days_since_same_subtopic": 8,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W3185776277",
+        "base_id": "openalex:W3185776277",
+        "version": 1,
+        "title": "Legged Robot State Estimation With Dynamic Contact Event Information",
+        "authors": [
+          "Joon-Ha Kim",
+          "Seungwoo Hong",
+          "Gwanghyeon Ji",
+          "Seung-Hun Jeon",
+          "Jemin Hwangbo",
+          "Jun-Ho Oh",
+          "Hae-Won Park"
+        ],
+        "published": "2021-06-30T00:00:00Z",
+        "updated": "2021-06-30T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "This letter presents a state estimation algorithm for the legged robot by defining the problem as a Maximum A Posteriori (MAP) estimation problem and solving the problem with the Gauss-Newton algorithm. Moreover, marginalization by the Schur Complement method is adopted to make a fixed size problem. Each component of the cost function and its Jacobian are derived utilizing the SO(3) manifold structure, while we reparameterize the state with nominal state and variation to make linear algebra and vector calculus applied properly. Furthermore, a slip rejection method is proposed to reduce the erroneous effect of fault modeling of kinematics models. The proposed algorithm is verified by comparison with the Invariant Extended Kalman Filter (IEKF) in real robot experiments on various environments.",
+        "abs_url": "https://doi.org/10.1109/lra.2021.3093876",
+        "pdf_url": "",
+        "research_fit": 22,
+        "video_potential": 59,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "legged robot",
+          "robot state estimation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "legged robot"
+            ],
+            "location": "title",
+            "points": 9.9
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "robot state estimation"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
