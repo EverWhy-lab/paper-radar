@@ -1,0 +1,997 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T19:45:21+08:00",
+  "mode": "incremental",
+  "candidate_count": 4317,
+  "historical_candidate_count": 910,
+  "recommendation_count": 4,
+  "category_counts": {
+    "frontier_recent": 2,
+    "high_impact_historical": 1,
+    "journal_recent": 1,
+    "model_based_recent": 0,
+    "review_knowledge_map": 0,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.37085",
+      "title": "ForceSteer: Force-Guided Noise and Compliance Steering for Real-World VLA Reinforcement Learning",
+      "takeaway": "ForceSteer targets real-world RL post-training of pretrained VLA models for contact-rich manipulation, where vision-only noise steering lacks force/torque feedback, high-dimensional action noise is explored inefficiently, and low-frequency action chunks respond slowly to contact changes. The framework initializes action noise using recent force/torque history with visual and proprioceptive observations, decomposes latent noise into consecutive low-dimensional blocks via autoregressive generation, and adds force-adaptive compliance control plus force-aware rewards penalizing excessive forces, fluctuations, and abrupt motions. Real-robot experiments across diverse contact-rich tasks are reported to improve task success rates over competing methods while reducing peak interaction forces in assembly; inspect how force history enters noise initialization and how compliance control interacts with chunked VLA actions.",
+      "generated_at": "2026-12-23T11:52:10",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2512.08188",
+      "title": "Embodied Tree of Thoughts: Deliberate Manipulation Planning with Embodied World Model",
+      "takeaway": "EToT addresses the weak physical grounding and long-horizon inconsistency of video-generation world models in manipulation planning by using a physics-based interactive digital twin as an embodied world model within a Real2Sim2Real framework. Planning is formulated as tree search with Priori Branching, which generates candidate paths from semantic and spatial analysis, and Reflective Branching, which uses VLMs to diagnose simulator execution failures and refine the tree with corrective actions, grounding plans in rigid-body dynamics and collision constraints. The authors report that EToT consistently outperforms baselines on short- and long-horizon manipulation tasks; inspect how simulator-grounded reflection is triggered and how VLM failure diagnosis is converted into corrective branches.",
+      "generated_at": "2026-12-23T11:52:10",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7172030138",
+      "title": "FA-RDP: A Frequency-Adaptive Reactive Diffusion Policy for Contact-Rich Manipulation",
+      "takeaway": "FA-RDP addresses the tension in contact-rich manipulation between preserving pre-contact action multimodality and reacting quickly to force feedback after contact, which fixed-frequency diffusion policies cannot resolve. A shared multi-frequency visual-force Transformer predicts action chunks at low and high frequencies, and a confidence indicator selects multi-step low-frequency sampling before contact and one-step high-frequency sampling as ambiguity decreases; Manifold Consistency Distillation reparameterizes the diffusion network to predict actions on the robot action manifold while retaining DDPM-based residual supervision. On four real-world contact-rich tasks, the authors report the highest success rate while preserving diverse pre-contact trajectory modes; inspect the confidence indicator and the distillation supervision.",
+      "generated_at": "2026-12-23T11:52:10",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7212156121",
+      "title": "TransDex: Interaction Geometry Enables Robust Visuo-Tactile Dexterous Manipulation of Transparent Objects",
+      "takeaway": "TransDex targets dexterous manipulation of transparent objects, where self-occlusion, depth noise, and depth loss create hand-object interaction geometric ambiguity. The method first uses self-supervised Transformer-based point cloud reconstruction pre-training to recover 3D object structure from dexterous-hand interaction point clouds under random noise and large-scale masking, then builds a 3D visuo-tactile fusion policy with fine-grained hierarchical perceptual encoding and multi-round attention that adaptively fuses robotic arm and dexterous hand features for differentiated motion prediction. Real-robot experiments are reported to outperform existing baselines and support generalization; inspect how tactile and depth cues are fused under transparency and how reconstruction pre-training transfers to the policy.",
+      "generated_at": "2026-12-23T11:52:10",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 65 ≥ 40",
+        "Core topics matched: vla_robot_foundation, dexterous_multimodal_manipulation",
+        "Specific keywords matched: VLA, vision-language-action, contact-rich manipulation",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 65.0 = base 65.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.37085",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 65.0,
+      "recommendation_utility": 65.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.37085v1",
+        "base_id": "2612.37085",
+        "version": 1,
+        "title": "ForceSteer: Force-Guided Noise and Compliance Steering for Real-World VLA Reinforcement Learning",
+        "authors": [
+          "Yuxuan Xiao",
+          "Changtong Chen",
+          "Yao Li",
+          "Shuai Shao",
+          "Weikai Shi",
+          "Zhimeng Zhao",
+          "Meng Wang",
+          "Ruoyu Pang",
+          "Jianmin Ji",
+          "Yanyong Zhang"
+        ],
+        "published": "2026-12-22T13:53:08Z",
+        "updated": "2026-12-22T13:53:08Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Recent work leverages effective reinforcement learning (RL) strategies to further improve pretrained Vision-Language-Action (VLA) models by steering action noise. However, applying such approaches to contact-rich manipulation faces three practical challenges. First, vision-only noise steering lacks explicit force/torque feedback to capture fine-grained contact dynamics that are important for action noise initialization. Second, directly steering action noise across high-dimensional action spaces and temporal horizons leads to inefficient exploration. Third, low-frequency action chunk generation limits timely responses to high-frequency contact variations during execution. To address these challenges, we propose ForceSteer, a force-aware real-world RL framework that enhances pretrained VLA models through force-guided action noise steering and adaptive compliance control. Specifically, to determine how to steer VLA actions under varying contact conditions, ForceSteer incorporates recent force/torque history alongside visual and proprioceptive observations into the noise initialization. Moreover, to improve exploration efficiency, we introduce an autoregressive noise generation mechanism that decomposes high-dimensional latent noise into consecutive low-dimensional blocks. During execution, to enable timely responses to contact variations, we develop a force-adaptive compliance control strategy that dynamically adjusts action execution using high-frequency force feedback. Additionally, we design force-aware rewards that penalize excessive interaction forces, force fluctuations, and abrupt motions to encourage safe and stable contact behavior. Extensive real-robot experiments on diverse contact-rich manipulation tasks demonstrate that ForceSteer outperforms competing methods in task success rates while reducing peak interaction forces in assembly tasks.",
+        "abs_url": "https://arxiv.org/abs/2612.37085v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.37085v1",
+        "research_fit": 65,
+        "video_potential": 58,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "VLA",
+          "vision-language-action",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "VLA",
+              "vision-language-action"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 16.2
+          },
+          {
+            "kind": "video_signal",
+            "label": "Physical robot demonstration",
+            "keywords": [
+              "real robot"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation"
+            ],
+            "location": "abstract",
+            "points": 11.7
+          },
+          {
+            "kind": "video_signal",
+            "label": "Learning policy",
+            "keywords": [
+              "reinforcement learning"
+            ],
+            "location": "title",
+            "points": 14.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 50 ≥ 40",
+        "Core topics matched: world_model_embodied_reasoning",
+        "Specific keywords matched: embodied world model, long-horizon manipulation",
+        "Diversity topic: world_model_embodied_reasoning",
+        "Detected subtopics: robot_world_model",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 50.0 = base 50.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2512.08188",
+      "historical_paper": null,
+      "core_topics": [
+        "world_model_embodied_reasoning"
+      ],
+      "subtopics": [
+        "robot_world_model"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 50.0,
+      "recommendation_utility": 50.0,
+      "days_since_same_subtopic": 20,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2512.08188v2",
+        "base_id": "2512.08188",
+        "version": 2,
+        "title": "Embodied Tree of Thoughts: Deliberate Manipulation Planning with Embodied World Model",
+        "authors": [
+          "Wenjiang Xu",
+          "Mingkang Zhang",
+          "Cindy Wang",
+          "Rui Fang",
+          "Lusong Li",
+          "Jing Xu",
+          "Jiayuan Gu",
+          "Zecui Zeng",
+          "Rui Chen"
+        ],
+        "published": "2025-12-09T02:36:26Z",
+        "updated": "2026-12-22T17:35:01Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.CV"
+        ],
+        "summary": "World models have emerged as a pivotal component in robot manipulation planning, enabling agents to predict future environmental states and reason about the consequences of actions before execution. While video-generation models are increasingly adopted, they often lack rigorous physical grounding, leading to hallucinations and a failure to maintain consistency in long-horizon physical constraints. To address these limitations, we propose Embodied Tree of Thoughts (EToT), a novel Real2Sim2Real planning framework that leverages a physics-based interactive digital twin as an embodied world model. EToT formulates manipulation planning as a tree search expanded through two synergistic mechanisms: (1) Priori Branching, which generates diverse candidate execution paths based on semantic and spatial analysis; and (2) Reflective Branching, which utilizes VLMs to diagnose execution failures within the simulator and iteratively refine the planning tree with corrective actions. By grounding high-level reasoning in a physics simulator, our framework ensures that generated plans adhere to rigid-body dynamics and collision constraints. We validate EToT on a suite of short- and long-horizon manipulation tasks, where it consistently outperforms baselines by effectively predicting physical dynamics and adapting to potential failures.",
+        "abs_url": "https://arxiv.org/abs/2512.08188v2",
+        "pdf_url": "https://arxiv.org/pdf/2512.08188v2",
+        "research_fit": 50,
+        "video_potential": 30,
+        "matched_topics": [
+          "world_model_embodied_reasoning"
+        ],
+        "matched_keywords": [
+          "embodied world model",
+          "long-horizon manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "embodied world model",
+              "long-horizon manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 12.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation"
+            ],
+            "location": "title",
+            "points": 18.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: IEEE Robotics and Automation Letters",
+        "research_fit 56 ≥ 35",
+        "Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation",
+        "Specific keywords matched: diffusion policy, contact-rich manipulation",
+        "Detected subtopics: diffusion_flow_policy",
+        "Personal domain affinity: neutral (+0)",
+        "Subtopic: diffusion_flow_policy",
+        "Recently recommended: 5 days ago",
+        "Redundancy penalty: -12",
+        "recommendation_utility 44.0 = base 56.0 + affinity +0 + redundancy -12"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7172030138",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7172030138",
+        "openalex_id": "W7172030138",
+        "base_arxiv_id": "2607.28596",
+        "doi": "10.1109/lra.2026.3761585",
+        "title": "FA-RDP: A Frequency-Adaptive Reactive Diffusion Policy for Contact-Rich Manipulation",
+        "authors": [
+          "Lifeng Zhuo",
+          "Wendi Chen",
+          "Han Xue",
+          "Shirun Tang",
+          "Jun Lv",
+          "Cewu Lu",
+          "Chuan Wen"
+        ],
+        "abstract": "In most contact-rich manipulation tasks, action multimodality and reactivity dominate different stages of a single episode. Before contact, multiple trajectories might be equally valid, making it important to preserve diverse action modes. After contact, geometric constraints and force limits narrow the solution space, while successful execution demands rapid responses to force feedback. However, standard diffusion policies use a fixed inference frequency and sampling steps throughout the episode, forcing a fundamental compromise: low-frequency, multi-step sampling better preserves pre-contact multimodality but responds slowly to force feedback, whereas high-frequency sampling improves reactivity but tends to collapse distinct pre-contact modes. To resolve this tradeoff, we presentFA-RDP, a frequency-adaptive reactive diffusion policy. A shared multi-frequency visual-force Transformer predicts action chunks at both low and high frequencies, while a confidence indicator dynamically selects multi-step low-frequency sampling before contact and one-step high-frequency sampling as action ambiguity decreases. We further introduce Manifold Consistency Distillation (MCD), which reparameterizes the diffusion network to predict actions on the robot action manifold while retaining DDPM-based residual supervision. Experiments on four real-world contact-rich manipulation tasks show that FA-RDP achieves the highest success rate while preserving diverse pre-contact trajectory modes. Project page and code:https://fa-rdp.github.io/.",
+        "publication_date": "2026-12-09",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9214000105857849
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.07639999687671661
+          },
+          {
+            "id": "https://openalex.org/T10868",
+            "display_name": "Soft Robotics and Applications",
+            "score": 0.00019999999494757503
+          }
+        ],
+        "cited_by_count": 6,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 6
+          }
+        ],
+        "fwci": 6.3912,
+        "citation_normalized_percentile": 0.96507536,
+        "referenced_works": [
+          "W3092442149",
+          "W4221159371",
+          "W4323076585",
+          "W4353111822",
+          "W4385430674",
+          "W4399401533",
+          "W4402354007",
+          "W4402354045",
+          "W4403337227",
+          "W4404348677",
+          "W4410204269",
+          "W4413146238",
+          "W4414050525",
+          "W4414050728",
+          "W4414674749",
+          "W4415037842",
+          "W4415202784",
+          "W4417258107",
+          "W4417297116",
+          "W4417298370",
+          "W4417314736",
+          "W7106013284",
+          "W7126185702",
+          "W7131641145",
+          "W7133198499",
+          "W7133333468",
+          "W7135376562",
+          "W7137980158",
+          "W7140282542",
+          "W7151957433",
+          "W7162439266",
+          "W7163353631",
+          "W7163911267",
+          "W7164001103",
+          "W7164381173",
+          "W7164573771",
+          "W7164883918",
+          "W7221775816",
+          "W7225106180"
+        ],
+        "related_works": [
+          "W4417297116",
+          "W7153896262",
+          "W4417314736",
+          "W7157118346",
+          "W7163880292",
+          "W4409426912",
+          "W4408166072",
+          "W6929354353",
+          "W7213900262",
+          "W7134988861"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-12-21T09:27:24",
+        "last_considered_at": "2026-12-23T19:45:21+08:00",
+        "recommended_at": "2026-12-23T19:45:21+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-21T09:27:24",
+        "openalex_url": "https://openalex.org/W7172030138",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3761585",
+        "open_access_url": "https://arxiv.org/abs/2607.28596",
+        "pdf_url": "https://arxiv.org/pdf/2607.28596",
+        "research_fit": 56,
+        "video_potential": 46,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "diffusion policy",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "diffusion policy"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation"
+          }
+        ],
+        "historical_value_score": 75.2,
+        "historical_score_components": {
+          "research_relevance": 56.0,
+          "recency": 100.0,
+          "normalized_citation": 96.5,
+          "fwci": 100.0,
+          "citation_momentum": 30.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 3.5%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 6.39",
+          "近年年均 OpenAlex 引用 6.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "diffusion_flow_policy"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -12.0,
+      "recommendation_base_score": 56.0,
+      "recommendation_utility": 44.0,
+      "days_since_same_subtopic": 5,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2607.28596",
+        "base_id": "2607.28596",
+        "version": 1,
+        "title": "FA-RDP: A Frequency-Adaptive Reactive Diffusion Policy for Contact-Rich Manipulation",
+        "authors": [
+          "Lifeng Zhuo",
+          "Wendi Chen",
+          "Han Xue",
+          "Shirun Tang",
+          "Jun Lv",
+          "Cewu Lu",
+          "Chuan Wen"
+        ],
+        "published": "2026-12-09T00:00:00Z",
+        "updated": "2026-12-09T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "In most contact-rich manipulation tasks, action multimodality and reactivity dominate different stages of a single episode. Before contact, multiple trajectories might be equally valid, making it important to preserve diverse action modes. After contact, geometric constraints and force limits narrow the solution space, while successful execution demands rapid responses to force feedback. However, standard diffusion policies use a fixed inference frequency and sampling steps throughout the episode, forcing a fundamental compromise: low-frequency, multi-step sampling better preserves pre-contact multimodality but responds slowly to force feedback, whereas high-frequency sampling improves reactivity but tends to collapse distinct pre-contact modes. To resolve this tradeoff, we presentFA-RDP, a frequency-adaptive reactive diffusion policy. A shared multi-frequency visual-force Transformer predicts action chunks at both low and high frequencies, while a confidence indicator dynamically selects multi-step low-frequency sampling before contact and one-step high-frequency sampling as action ambiguity decreases. We further introduce Manifold Consistency Distillation (MCD), which reparameterizes the diffusion network to predict actions on the robot action manifold while retaining DDPM-based residual supervision. Experiments on four real-world contact-rich manipulation tasks show that FA-RDP achieves the highest success rate while preserving diverse pre-contact trajectory modes. Project page and code:https://fa-rdp.github.io/.",
+        "abs_url": "https://arxiv.org/abs/2607.28596",
+        "pdf_url": "https://arxiv.org/pdf/2607.28596",
+        "research_fit": 56,
+        "video_potential": 46,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "diffusion policy",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "diffusion policy"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics, manipulation, dexterous manipulation, teleoperation",
+        "research_fit 28 ≥ 18",
+        "核心方向：dexterous_multimodal_manipulation",
+        "特定关键词：dexterous manipulation, visuo-tactile",
+        "historical_value_score 51.1 ≥ 42.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 43.2%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 0.00",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-11-09T10:08:10",
+        "Detected subtopics: dexterous_manipulation",
+        "Personal domain affinity: preferred (+6; matched dexterous manipulation)",
+        "recommendation_utility 57.1 = base 51.1 + affinity +6 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7212156121",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7212156121",
+        "openalex_id": "W7212156121",
+        "base_arxiv_id": null,
+        "doi": "10.1109/lra.2026.3732837",
+        "title": "TransDex: Interaction Geometry Enables Robust Visuo-Tactile Dexterous Manipulation of Transparent Objects",
+        "authors": [
+          "Fengguan Li",
+          "Yifan Ma",
+          "Chen Qian",
+          "Wentao Rao",
+          "Weiwei Shang"
+        ],
+        "abstract": "This paper presents TransDex, an interaction-geometry-aware 3D visuo-tactile fusion motor policy for dexterous manipulation of transparent objects. Dexterous manipulation enables complex tasks but is fundamentally challenged by hand–object interaction geometric ambiguity caused by self-occlusion, severe depth noise, and depth information loss when manipulating transparent objects. To overcome these challenges, we first propose a self-supervised point cloud reconstruction pre-training approach based on Transformer, which accurately recovers the 3D structure of objects from interaction point clouds of dexterous hands, even when random noise and large-scale masking are added. Building on this, TransDex is constructed in which perceptual encoding adopts a fine-grained hierarchical scheme and multi-round attention mechanisms adaptively fuse features of the robotic arm and dexterous hand to enable differentiated motion prediction. Experimental results conducted on a real robotic system demonstrate that TransDex outperforms existing baseline methods, which successfully validate the generalization capabilities of the proposed method.",
+        "publication_date": "2026-09-10",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9994999766349792
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 9.999999747378752e-05
+          },
+          {
+            "id": "https://openalex.org/T11687",
+            "display_name": "Teleoperation and Haptic Systems",
+            "score": 9.999999747378752e-05
+          }
+        ],
+        "cited_by_count": 0,
+        "counts_by_year": [],
+        "fwci": 0.0,
+        "citation_normalized_percentile": 0.56804133,
+        "referenced_works": [
+          "W4285505783",
+          "W4312601209",
+          "W4387790087",
+          "W4400647643",
+          "W4401417123",
+          "W4401487947",
+          "W4402354045",
+          "W4402354127",
+          "W4403337227",
+          "W4404020317",
+          "W4405785353",
+          "W4411232397",
+          "W4413917566",
+          "W4414050432",
+          "W4416748546",
+          "W4416750291",
+          "W4417485419",
+          "W7125780081",
+          "W7125897937",
+          "W7134848214"
+        ],
+        "related_works": [
+          "W2510488492",
+          "W3005444784",
+          "W6987675799",
+          "W7014876662",
+          "W7135433082",
+          "W7138132543",
+          "W7172389050",
+          "W7220835260",
+          "W7220841913",
+          "W7220864824"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-09-28T08:53:38",
+        "last_considered_at": "2026-12-23T19:45:21+08:00",
+        "recommended_at": "2026-12-23T19:45:21+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-11-09T10:08:10",
+        "openalex_url": "https://openalex.org/W7212156121",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3732837",
+        "open_access_url": "https://doi.org/10.1109/lra.2026.3732837",
+        "pdf_url": null,
+        "research_fit": 28,
+        "video_potential": 34,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "dexterous manipulation",
+          "visuo-tactile",
+          "dexterous hand"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "dexterous manipulation",
+              "visuo-tactile",
+              "dexterous hand"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "dexterous manipulation",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "dexterous manipulation",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, dexterous manipulation, teleoperation"
+          }
+        ],
+        "historical_value_score": 51.1,
+        "historical_score_components": {
+          "research_relevance": 28.0,
+          "recency": 100.0,
+          "normalized_citation": 56.8,
+          "fwci": 0.0,
+          "citation_momentum": null,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 43.2%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 0.00",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "dexterous_manipulation"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 51.1,
+      "recommendation_utility": 57.1,
+      "days_since_same_subtopic": 8,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7212156121",
+        "base_id": "openalex:W7212156121",
+        "version": 1,
+        "title": "TransDex: Interaction Geometry Enables Robust Visuo-Tactile Dexterous Manipulation of Transparent Objects",
+        "authors": [
+          "Fengguan Li",
+          "Yifan Ma",
+          "Chen Qian",
+          "Wentao Rao",
+          "Weiwei Shang"
+        ],
+        "published": "2026-09-10T00:00:00Z",
+        "updated": "2026-09-10T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "This paper presents TransDex, an interaction-geometry-aware 3D visuo-tactile fusion motor policy for dexterous manipulation of transparent objects. Dexterous manipulation enables complex tasks but is fundamentally challenged by hand–object interaction geometric ambiguity caused by self-occlusion, severe depth noise, and depth information loss when manipulating transparent objects. To overcome these challenges, we first propose a self-supervised point cloud reconstruction pre-training approach based on Transformer, which accurately recovers the 3D structure of objects from interaction point clouds of dexterous hands, even when random noise and large-scale masking are added. Building on this, TransDex is constructed in which perceptual encoding adopts a fine-grained hierarchical scheme and multi-round attention mechanisms adaptively fuse features of the robotic arm and dexterous hand to enable differentiated motion prediction. Experimental results conducted on a real robotic system demonstrate that TransDex outperforms existing baseline methods, which successfully validate the generalization capabilities of the proposed method.",
+        "abs_url": "https://doi.org/10.1109/lra.2026.3732837",
+        "pdf_url": "",
+        "research_fit": 28,
+        "video_potential": 34,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "dexterous manipulation",
+          "visuo-tactile",
+          "dexterous hand"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "dexterous manipulation",
+              "visuo-tactile",
+              "dexterous hand"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "dexterous manipulation",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "dexterous manipulation",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, dexterous manipulation, teleoperation"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
