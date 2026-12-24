@@ -1,0 +1,1496 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T19:51:47+08:00",
+  "mode": "incremental",
+  "candidate_count": 4394,
+  "historical_candidate_count": 910,
+  "recommendation_count": 5,
+  "category_counts": {
+    "frontier_recent": 2,
+    "high_impact_historical": 1,
+    "journal_recent": 0,
+    "model_based_recent": 0,
+    "review_knowledge_map": 1,
+    "rising_recent": 1
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.39159",
+      "title": "LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control",
+      "takeaway": "LatentBFM targets zero-shot humanoid whole-body control by replacing Forward-Backward representations with TD-JEPA, jointly learning state and task representations through future-latent prediction and relaxing orthonormality constraints for a richer latent space. Because online TD-JEPA can yield a non-isotropic, drifting latent space, the method adds a shared reference metric M_ref across training and inference to form a unified zero-shot interface with smoothly weighted reward readout. In 29-DoF Unitree G1 simulation, the abstract reports 270 of 300 pose goals versus 241 for UFO-192M, joint tracking error of 8.02° versus 8.85°, a 39.3% velocity RMSE reduction, and a 16.34% mean reward gain across 42 skills. The same frozen policy is reported at 50 Hz on a physical Unitree G1 with no on-robot updates; inspect the reference-metric construction and sim-to-real agreement.",
+      "generated_at": "2026-12-24T11:58:35",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.39048",
+      "title": "MARLIN-VLA: Motion-Aware Representation Learning with Intermediate-Layer Networks for Disturbed Docking",
+      "takeaway": "MARLIN-VLA addresses fine manipulation under wind disturbances, using docking as a representative task, through two mechanisms: a simulated event-like motion map that injects temporal motion cues from causal RGB inputs, and intermediate hidden-layer auxiliary supervision that anchors physical docking geometry. In simulation, the abstract reports strict docking success rising from 23.1% to 46.9% on OpenVLA-OFT, from 11.1% to 27.3% on SmolVLA, and from 34.9% to 44.7% on pi0.5; on physical hardware, replay success rises from 11.7% to 32.2% with closed-loop docking under real wind loads. Ablations support complementary benefits of SEMM and SEAL, and a sweep of 19 layer configurations over 8,550 closed-loop simulation episodes reports a 57.5% relative improvement for the best evaluated configuration over final-layer supervision. Inspect how supervision depth is selected and how motion cues are generated.",
+      "generated_at": "2026-12-24T11:58:35",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W4381252744",
+      "title": "Actor–Critic Model Predictive Control: Differentiable Optimization Meets Reinforcement Learning for Agile Flight",
+      "takeaway": "Actor–Critic Model Predictive Control asks how to combine model-free RL's task-level generality with MPC's structure and online replanning for agile quadrotor flight. The framework embeds a differentiable MPC inside an actor-critic RL loop, so MPC performs short-term predictive optimization of control actions while RL learns and explores over longer horizons. Ablations in agile quadrotor racing are reported to show better out-of-distribution behavior, robustness to dynamics changes, and sample efficiency, and an empirical analysis relates the critic's learned value function to the differentiable MPC cost. The method is validated in simulation and real-world drone racing on different tracks, reported to match state-of-the-art model-free RL with speeds up to 21 m/s and real-time control; inspect the critic–cost relationship and the differentiable MPC embedding.",
+      "generated_at": "2026-12-24T11:58:35",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7162649222",
+      "title": "Colosseum V2: Benchmarking Generalization for Vision-Language-Action Models",
+      "takeaway": "Colosseum V2 is a large-scale simulation benchmark for studying VLA generalization under distribution shifts, motivated by the gap between zero-shot perception and language ability and robust task behavior. It comprises 28 tasks across 13 task categories and two robot morphologies, covering manipulation primitives and long-horizon behaviors, and is built on the ManiSkill simulator for GPU-parallelized in-domain and out-of-domain evaluation at scale. The abstract reports evaluation of state-of-the-art methods including Action Chunking Transformers (ACT) and pi0.5, revealing limitations in base performance and generalization, and reports strong correlations between simulation and real-world metrics supporting ecological validity. As a knowledge map, inspect task and shift coverage, metric standardization, and how the simulation–real correlation was established.",
+      "generated_at": "2026-12-24T11:58:35",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W4417082657",
+      "title": "VAMOS: A Hierarchical Vision-Language-Action Model for Capability-Modulated and Steerable Navigation",
+      "takeaway": "VAMOS addresses navigation policies that generalize across environments while respecting embodiment-specific physical constraints, such as quadrupeds climbing stairs where rovers cannot. It is a hierarchical VLA that decouples semantic planning from embodiment grounding: a generalist planner learns from diverse open-world data, while a specialist affordance model learns the robot's constraints and capabilities in safe, low-cost simulation. The interface lets the high-level planner propose candidate paths directly in image space, which the affordance model evaluates and re-ranks. Real-world experiments are reported to show higher success rates than state-of-the-art model-based and end-to-end learning methods in indoor and complex outdoor navigation, cross-embodied deployment across legged and wheeled robots, natural-language steerability, and 3X higher single-robot success by rejecting physically infeasible plans. Inspect the image-space interface and affordance-model grounding.",
+      "generated_at": "2026-12-24T11:58:35",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 75 ≥ 40",
+        "Core topics matched: humanoid_loco_manipulation, robot_data_scaling_sim2real",
+        "Specific keywords matched: humanoid whole-body control, whole-body control",
+        "Diversity topic: humanoid_loco_manipulation",
+        "Detected subtopics: sim_to_real, humanoid_whole_body, whole_body_control",
+        "Personal domain affinity: preferred (+6; matched humanoid)",
+        "Subtopic: sim_to_real",
+        "Recently recommended: 5 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = humanoid_whole_body, whole_body_control",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 76.8 = base 75.0 + affinity +6 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.39159",
+      "historical_paper": null,
+      "core_topics": [
+        "humanoid_loco_manipulation",
+        "robot_data_scaling_sim2real"
+      ],
+      "subtopics": [
+        "sim_to_real",
+        "humanoid_whole_body",
+        "whole_body_control"
+      ],
+      "document_type": "benchmark",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 75.0,
+      "recommendation_utility": 76.8,
+      "days_since_same_subtopic": 2,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.39159v1",
+        "base_id": "2612.39159",
+        "version": 1,
+        "title": "LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control",
+        "authors": [
+          "Zeru Zhao",
+          "Junhao Li",
+          "Yujun Liang",
+          "Yuzhi Jiang",
+          "Aoyang Li",
+          "Han Ding",
+          "Lijun Zhu"
+        ],
+        "published": "2026-12-23T14:07:01Z",
+        "updated": "2026-12-23T14:07:01Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Behavioral Foundation Models (BFMs) unify pose goals, motion tracking, and reward-driven humanoid control under one promptable policy. However, existing unsupervised RL BFMs largely rely on Forward-Backward (FB) representations, whose contrastive objective and strong orthonormality constraints can limit latent expressivity in high-DoF whole-body control. We propose LatentBFM, which replaces FB with TD-JEPA to jointly learn state and task representations by predicting future latent features, relaxing heavy orthonormality constraints for a physically richer latent space. Extending TD-JEPA online, however, introduces a new challenge: under loose orthonormality, the latent space is non-isotropic and continuously drifts as the policy evolves, mismatching online training prompts and test-time zero-shot inference. We resolve this with a shared reference metric $M_{\\mathrm{ref}}$ across training and inference to build a unified zero-shot interface with smoothly weighted reward readout. In 29-DoF Unitree G1 simulation, LatentBFM holds 270 of 300 pose goals versus 241 for UFO-192M and lowers joint tracking error from $8.85^\\circ$ to $8.02^\\circ$ despite training on fewer motions. Against UFO with its official WR10 readout, LatentBFM cuts velocity RMSE by $39.3\\%$, raises mean reward across 42 skills by $16.34\\%$, and achieves $2.17\\times$ the squat depth range. It retains lower RMSE under all eight dynamics perturbations. The same frozen policy runs at 50 Hz on a physical Unitree G1 across all three interfaces, with close sim-to-real agreement and no on-robot policy updates.",
+        "abs_url": "https://arxiv.org/abs/2612.39159v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.39159v1",
+        "research_fit": 75,
+        "video_potential": 57,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_data_scaling_sim2real",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "humanoid whole-body control",
+          "sim-to-real",
+          "whole-body control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "humanoid whole-body control"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "sim-to-real"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "whole-body control"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "humanoid",
+              "robot policy",
+              "sim-to-real"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "humanoid",
+              "robot policy",
+              "sim-to-real"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, humanoid, robot policy, sim-to-real"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 18.8
+          },
+          {
+            "kind": "video_signal",
+            "label": "Visually distinctive platform",
+            "keywords": [
+              "humanoid"
+            ],
+            "location": "title",
+            "points": 20.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "whole-body"
+            ],
+            "location": "title",
+            "points": 18.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 65 ≥ 40",
+        "Core topics matched: vla_robot_foundation, dexterous_multimodal_manipulation",
+        "Specific keywords matched: VLA, vision-language-action, fine manipulation",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 65.0 = base 65.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.39048",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "benchmark",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 65.0,
+      "recommendation_utility": 65.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.39048v1",
+        "base_id": "2612.39048",
+        "version": 1,
+        "title": "MARLIN-VLA: Motion-Aware Representation Learning with Intermediate-Layer Networks for Disturbed Docking",
+        "authors": [
+          "Qiulin Ding",
+          "Yue Jin",
+          "Aoming Liang",
+          "Wenkang Ji",
+          "Dashuai Chen",
+          "Qi Liu",
+          "Wentao Song",
+          "Cuibo Yang",
+          "Zhaoye Chen",
+          "Hao Chen",
+          "Weicheng Cui"
+        ],
+        "published": "2026-12-23T13:04:55Z",
+        "updated": "2026-12-23T13:04:55Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Vision-language-action models show strong capabilities in manipulation tasks, but they struggle with fine manipulation when targets undergo wind disturbances. Docking manipulation is a representative and challenging task. This paper introduces MARLIN-VLA to address this challenge through two complementary mechanisms. A simulated event-like motion map injects temporal motion cues from causal RGB inputs. Intermediate hidden-layer auxiliary supervision anchors physical docking geometry. In simulation, MARLIN-VLA improves strict docking success from 23.1% to 46.9% on OpenVLA-OFT, from 11.1% to 27.3% on SmolVLA, and from 34.9% to 44.7% on pi0.5. On physical robot hardware, MARLIN-VLA raises the replay success rate from 11.7% to 32.2% and successfully executes closed-loop docking under real wind loads. Ablation experiments also confirm the complementary benefits of SEMM and SEAL. To examine the effect of supervision depth, we train 19 models with different layer configurations. We evaluate them over 8,550 closed-loop simulation episodes to map supervision depth to docking performance. The best-performing configuration among those evaluated achieves a 57.5% relative improvement in docking success over conventional final-layer supervision. This work provides valuable insight into auxiliary task design and hidden-space representation learning in VLAs.",
+        "abs_url": "https://arxiv.org/abs/2612.39048v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.39048v1",
+        "research_fit": 65,
+        "video_potential": 50,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "VLA",
+          "vision-language-action",
+          "fine manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "VLA",
+              "vision-language-action"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "fine manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 16.2
+          },
+          {
+            "kind": "video_signal",
+            "label": "Physical robot demonstration",
+            "keywords": [
+              "physical robot"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation"
+            ],
+            "location": "abstract",
+            "points": 11.7
+          },
+          {
+            "kind": "video_signal",
+            "label": "Benchmark or comparison",
+            "keywords": [
+              "ablation"
+            ],
+            "location": "abstract",
+            "points": 6.5
+          }
+        ]
+      }
+    },
+    {
+      "category": "rising_recent",
+      "reasons": [
+        "rising_score 82.2 ≥ 55.0",
+        "Robotics context: robotics",
+        "research_fit 12 ≥ 12",
+        "Source restricted to robotics_core (S144620930)",
+        "Publication age 369 days",
+        "Paper age 369 days; citation velocity uses a 90-day floor",
+        "Smoothed citation velocity 7.59 citations/month",
+        "Field/year normalized citation percentile 0.993",
+        "OpenAlex FWCI 12.86",
+        "Observed snapshot growth 0.579 citations/day",
+        "Detected subtopics: model_predictive_control",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 82.2 = base 82.2 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4381252744",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4381252744",
+        "openalex_id": "W4381252744",
+        "base_arxiv_id": "2306.09852",
+        "doi": "10.1109/tro.2025.3644945",
+        "title": "Actor–Critic Model Predictive Control: Differentiable Optimization Meets Reinforcement Learning for Agile Flight",
+        "authors": [
+          "Ángel Romero",
+          "Elie Aljalbout",
+          "Yunlong Song",
+          "Davide Scaramuzza"
+        ],
+        "abstract": "A key open challenge in agile quadrotor flight is how to combine the flexibility and task-level generality of model-free reinforcement learning (RL) with the structure and online replanning capabilities of model predictive control (MPC), aiming to leverage their complementary strengths in dynamic and uncertain environments. This paper provides an answer by introducing a new framework calledActor-Critic Model Predictive Control. The key idea is to embed a differentiable MPC within an actor-critic RL framework. This integration allows for short-term predictive optimization of control actions through MPC, while leveraging RL for end-to-end learning and exploration over longer horizons. Through various ablation studies, conducted in the context of agile quadrotor racing, we expose the benefits of the proposed approach: it achieves better out-of-distribution behaviour, better robustness to changes in the quadrotor's dynamics and improved sample efficiency. Additionally, we conduct an empirical analysis using a quadrotor platform that reveals a relationship between the critic's learned value function and the cost function of the differentiable MPC, providing a deeper understanding of the interplay between the critic's value and the MPC cost functions. Finally, we validate our method in a drone racing task on different tracks, in both simulation and the real world. Our method achieves the same superhuman performance as state-of-the-art model-free RL, showcasing speeds of up to 21 m/s. We show that the proposed architecture can achieve real-time control performance, learn complex behaviors via trial and error, and retain the predictive properties of the MPC to better handle out-of-distribution behavior.",
+        "publication_date": "2025-12-17",
+        "publication_year": 2025,
+        "source_name": "IEEE Transactions on Robotics",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.9442999958992004
+          },
+          {
+            "id": "https://openalex.org/T10791",
+            "display_name": "Advanced Control Systems Optimization",
+            "score": 0.04529999941587448
+          },
+          {
+            "id": "https://openalex.org/T12794",
+            "display_name": "Adaptive Dynamic Programming Control",
+            "score": 0.006200000178068876
+          }
+        ],
+        "cited_by_count": 92,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 64
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 17
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 11
+          }
+        ],
+        "fwci": 12.8569,
+        "citation_normalized_percentile": 0.99275369,
+        "referenced_works": [
+          "W834081922",
+          "W1191599655",
+          "W1578293866",
+          "W1582919213",
+          "W1945123189",
+          "W1983526786",
+          "W2021096542",
+          "W2034801091",
+          "W2049670620",
+          "W2059493488",
+          "W2061328016",
+          "W2069581154",
+          "W2073787051",
+          "W2116773335",
+          "W2119885245",
+          "W2145339207",
+          "W2148764920",
+          "W2155027007",
+          "W2257979135",
+          "W2281096776",
+          "W2418368699",
+          "W2491934829",
+          "W2523760000",
+          "W2577695053",
+          "W2724806769",
+          "W2734458532",
+          "W2736601468",
+          "W2741122588",
+          "W2741222326",
+          "W2743381431",
+          "W2762555062",
+          "W2771691050",
+          "W2788071227",
+          "W2789824229",
+          "W2805762288",
+          "W2889731659",
+          "W2901402208",
+          "W2902125520",
+          "W2909553221",
+          "W2913984608",
+          "W2930426397",
+          "W2975909688",
+          "W2982316857",
+          "W2982385401",
+          "W2990747716",
+          "W2992833799",
+          "W2992977009",
+          "W2995637467",
+          "W3030804074",
+          "W3032221564",
+          "W3045305802",
+          "W3080156643",
+          "W3093922502",
+          "W3107452320",
+          "W3120459386",
+          "W3132777934",
+          "W3146070876",
+          "W3155168014",
+          "W3155747680",
+          "W3177010373",
+          "W3185165122",
+          "W3194630475",
+          "W3195968524",
+          "W3198384873",
+          "W3200159855",
+          "W3208245705",
+          "W3213234866",
+          "W4205316357",
+          "W4205430897",
+          "W4206742276",
+          "W4210870706",
+          "W4213377513",
+          "W4213454489",
+          "W4220840735",
+          "W4221160486",
+          "W4221164079",
+          "W4221165704",
+          "W4255875169",
+          "W4281606789",
+          "W4283170591",
+          "W4283262038",
+          "W4285036177",
+          "W4285102199",
+          "W4285163488",
+          "W4293160779",
+          "W4296972993",
+          "W4298427820",
+          "W4310430604",
+          "W4311554643",
+          "W4312717465",
+          "W4313160026",
+          "W4362654444",
+          "W4365790399",
+          "W4379739787",
+          "W4381549394",
+          "W4383109228",
+          "W4385403811",
+          "W4385430747",
+          "W4385451973",
+          "W4385452022",
+          "W4386075826",
+          "W4386285856",
+          "W4386718967",
+          "W4387964172",
+          "W4388505476",
+          "W4389331546",
+          "W4389666889",
+          "W4390096887",
+          "W4390938336",
+          "W4394564202",
+          "W4396753572",
+          "W4399721942",
+          "W4400644950",
+          "W4400877404",
+          "W4401414310",
+          "W4401416421",
+          "W4402354031",
+          "W4402354076",
+          "W4402354130",
+          "W4403337227",
+          "W4405785135",
+          "W4406610232",
+          "W4413917178",
+          "W4413925359",
+          "W4413944800",
+          "W4415593494",
+          "W6922480057",
+          "W7133186768"
+        ],
+        "related_works": [
+          "W4401414310",
+          "W4200630212",
+          "W7164210606",
+          "W7140189220",
+          "W4408240834",
+          "W7164921426",
+          "W4404652490",
+          "W7165010285",
+          "W2910912045"
+        ],
+        "discovery_source": [
+          "rising_search:IEEE Transactions on Robotics"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-10-12T09:37:54",
+        "last_considered_at": "2026-12-24T19:51:47+08:00",
+        "recommended_at": "2026-12-24T19:51:47+08:00",
+        "recommendation_count": 1,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-21T09:28:12",
+        "openalex_url": "https://openalex.org/W4381252744",
+        "landing_page_url": "https://doi.org/10.1109/tro.2025.3644945",
+        "open_access_url": "http://arxiv.org/abs/2306.09852",
+        "pdf_url": "https://arxiv.org/pdf/2306.09852",
+        "research_fit": 12,
+        "video_potential": 24,
+        "matched_topics": [
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "model predictive control",
+          "MPC"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "model predictive control",
+              "MPC"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robotics"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robotics"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robotics"
+          }
+        ],
+        "historical_value_score": 69.2,
+        "historical_score_components": {
+          "research_relevance": 12.0,
+          "recency": 100.0,
+          "normalized_citation": 99.3,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2025 年",
+          "同领域同年份引用标准化位于前 0.7%",
+          "阅读时效分 100/100（论文年龄 1 年）",
+          "OpenAlex FWCI 12.86",
+          "近 2 年年均引用 40.5；此前 1 年年均 11.0",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S144620930",
+        "is_retracted": false,
+        "rising_score": 82.2,
+        "rising_score_components": {
+          "research_relevance": 12.0,
+          "citation_velocity": 100.0,
+          "normalized_citation": 99.3,
+          "fwci": 100.0,
+          "observed_growth": 100.0
+        },
+        "rising_score_reasons": [
+          "Robotics context: robotics",
+          "research_fit 12 ≥ 12",
+          "Source restricted to robotics_core (S144620930)",
+          "Publication age 369 days",
+          "Paper age 369 days; citation velocity uses a 90-day floor",
+          "Smoothed citation velocity 7.59 citations/month",
+          "Field/year normalized citation percentile 0.993",
+          "OpenAlex FWCI 12.86",
+          "Observed snapshot growth 0.579 citations/day"
+        ],
+        "rising_updated_at": "2026-12-21T17:28:09+08:00",
+        "rising_age_days": 369,
+        "rising_citation_velocity": 7.589,
+        "rising_observed_growth": {
+          "recent": {
+            "prior_captured_at": "2026-12-15T01:53:29+08:00",
+            "elapsed_days": 6.65,
+            "citation_delta": 4,
+            "citations_per_day": 0.6016
+          },
+          "approximately_28_day": {
+            "prior_captured_at": "2026-11-23T19:05:00+08:00",
+            "elapsed_days": 27.93,
+            "citation_delta": 15,
+            "citations_per_day": 0.537
+          },
+          "blended_citations_per_day": 0.579
+        }
+      },
+      "core_topics": [],
+      "subtopics": [
+        "model_predictive_control"
+      ],
+      "document_type": "benchmark",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 82.2,
+      "recommendation_utility": 82.2,
+      "days_since_same_subtopic": 9,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2306.09852",
+        "base_id": "2306.09852",
+        "version": 1,
+        "title": "Actor–Critic Model Predictive Control: Differentiable Optimization Meets Reinforcement Learning for Agile Flight",
+        "authors": [
+          "Ángel Romero",
+          "Elie Aljalbout",
+          "Yunlong Song",
+          "Davide Scaramuzza"
+        ],
+        "published": "2025-12-17T00:00:00Z",
+        "updated": "2025-12-17T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "A key open challenge in agile quadrotor flight is how to combine the flexibility and task-level generality of model-free reinforcement learning (RL) with the structure and online replanning capabilities of model predictive control (MPC), aiming to leverage their complementary strengths in dynamic and uncertain environments. This paper provides an answer by introducing a new framework calledActor-Critic Model Predictive Control. The key idea is to embed a differentiable MPC within an actor-critic RL framework. This integration allows for short-term predictive optimization of control actions through MPC, while leveraging RL for end-to-end learning and exploration over longer horizons. Through various ablation studies, conducted in the context of agile quadrotor racing, we expose the benefits of the proposed approach: it achieves better out-of-distribution behaviour, better robustness to changes in the quadrotor's dynamics and improved sample efficiency. Additionally, we conduct an empirical analysis using a quadrotor platform that reveals a relationship between the critic's learned value function and the cost function of the differentiable MPC, providing a deeper understanding of the interplay between the critic's value and the MPC cost functions. Finally, we validate our method in a drone racing task on different tracks, in both simulation and the real world. Our method achieves the same superhuman performance as state-of-the-art model-free RL, showcasing speeds of up to 21 m/s. We show that the proposed architecture can achieve real-time control performance, learn complex behaviors via trial and error, and retain the predictive properties of the MPC to better handle out-of-distribution behavior.",
+        "abs_url": "https://arxiv.org/abs/2306.09852",
+        "pdf_url": "https://arxiv.org/pdf/2306.09852",
+        "research_fit": 12,
+        "video_potential": 24,
+        "matched_topics": [
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "model predictive control",
+          "MPC"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "model predictive control",
+              "MPC"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robotics"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robotics"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robotics"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "review_knowledge_map",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics, manipulation, robot learning, vision-language-action",
+        "research_fit 45 ≥ 18",
+        "核心方向：vla_robot_foundation, robot_learning_posttraining",
+        "特定关键词：vision-language-action, VLA, general-purpose robot, action chunking",
+        "historical_value_score 75.1 ≥ 50.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 0.8%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 16.16",
+        "近年年均 OpenAlex 引用 7.5（无更早窗口可比较）",
+        "标题、类型或主题元数据命中综述/教程/知识地图规则",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-12-07T11:57:00",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 75.1 = base 75.1 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7162649222",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7162649222",
+        "openalex_id": "W7162649222",
+        "base_arxiv_id": "2605.27759",
+        "doi": "10.1109/lra.2026.3741771",
+        "title": "Colosseum V2: Benchmarking Generalization for Vision-Language-Action Models",
+        "authors": [
+          "Jeremy Morgan",
+          "Hyeonho Oh",
+          "Prajwal Vijay",
+          "Jincen Song",
+          "Ashvin Arora",
+          "Hojung Lim",
+          "Alina Du",
+          "Jesse Thomason",
+          "Gaurav S. Sukhatme",
+          "Ishika Singh"
+        ],
+        "abstract": "Vision–Language–Action (VLA) models demonstrate promising generalization in robotic manipulation, driven by advances in large-scale vision and language pre-training. This progress can be misleading. Despite the zero-shot perception and language capabilities of VLAs, their overall task performance often degrades under distribution shifts, revealing gaps in how these systems translate high-level understanding into robust behavior. To systematically study this gap, we introduceColosseum V2, a large-scale simulation benchmark for evaluating VLA generalization in robot learning across diverse conditions. The benchmark comprises 28 tasks spanning 13 task categories and two robot morphologies, covering a wide range of manipulation primitives and long-horizon behaviors. Built on the ManiSkill simulator,Colosseum V2enables fast, GPU-parallelized evaluation and supports both in-domain and out-of-domain testing at scale. We evaluate state-of-the-art methods, including Action Chunking Transformers (ACT) and$\\pi _{0.5}$, and reveal limitations in both base performance and generalization. We demonstrate strong correlations between simulation and real-world metrics that support the ecological validity of the benchmark. By standardizing tasks, metrics, and evaluation protocols within a unified benchmark,Colosseum V2enables reproducible and fair comparisons, reduced evaluation overhead, and accelerated progress toward general-purpose robot policies.",
+        "publication_date": "2026-10-08",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9775000214576721
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.019999999552965164
+          },
+          {
+            "id": "https://openalex.org/T11714",
+            "display_name": "Multimodal Machine Learning Applications",
+            "score": 0.0010999999940395355
+          }
+        ],
+        "cited_by_count": 15,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 14
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 1
+          }
+        ],
+        "fwci": 16.1634,
+        "citation_normalized_percentile": 0.99169593,
+        "referenced_works": [
+          "W2194775991",
+          "W2954718200",
+          "W3007769740",
+          "W3088304681",
+          "W3135367836",
+          "W3174849255",
+          "W3203511201",
+          "W4221159977",
+          "W4226073959",
+          "W4297812239",
+          "W4302010007",
+          "W4303648971",
+          "W4303648978",
+          "W4323572061",
+          "W4382334328",
+          "W4382765573",
+          "W4383047510",
+          "W4384264726",
+          "W4385430674",
+          "W4385473486",
+          "W4390873312",
+          "W4399695759",
+          "W4399913002",
+          "W4401307635",
+          "W4402354093",
+          "W4402354166",
+          "W4403819516",
+          "W4405634593",
+          "W4405783861",
+          "W4414050443",
+          "W4414050916",
+          "W4414674749",
+          "W4415198390",
+          "W4415798132",
+          "W4417080391",
+          "W6891880646",
+          "W6966800739",
+          "W7133220882",
+          "W7133230418",
+          "W7135125976",
+          "W7147537669"
+        ],
+        "related_works": [
+          "W4404216506",
+          "W4414580806",
+          "W4414943162",
+          "W4416344002",
+          "W4417309052",
+          "W7115589878",
+          "W7117131819",
+          "W7128388565",
+          "W7131087984",
+          "W7131819932",
+          "W7160853942",
+          "W7161951754"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-10-26T08:01:51",
+        "last_considered_at": "2026-12-24T19:51:47+08:00",
+        "recommended_at": "2026-12-24T19:51:47+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-07T11:57:00",
+        "openalex_url": "https://openalex.org/W7162649222",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3741771",
+        "open_access_url": "https://arxiv.org/abs/2605.27759",
+        "pdf_url": "https://arxiv.org/pdf/2605.27759",
+        "research_fit": 45,
+        "video_potential": 39,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "general-purpose robot",
+          "robot learning",
+          "action chunking"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA",
+              "general-purpose robot"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning",
+              "action chunking"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, robot learning, vision-language-action"
+          }
+        ],
+        "historical_value_score": 75.1,
+        "historical_score_components": {
+          "research_relevance": 45.0,
+          "recency": 100.0,
+          "normalized_citation": 99.2,
+          "fwci": 100.0,
+          "citation_momentum": 37.5,
+          "seed_provenance": null,
+          "work_signal": 100.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.8%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 16.16",
+          "近年年均 OpenAlex 引用 7.5（无更早窗口可比较）",
+          "标题、类型或主题元数据命中综述/教程/知识地图规则",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": true,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "vla_robot_foundation",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [],
+      "document_type": "benchmark",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 75.1,
+      "recommendation_utility": 75.1,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2605.27759",
+        "base_id": "2605.27759",
+        "version": 1,
+        "title": "Colosseum V2: Benchmarking Generalization for Vision-Language-Action Models",
+        "authors": [
+          "Jeremy Morgan",
+          "Hyeonho Oh",
+          "Prajwal Vijay",
+          "Jincen Song",
+          "Ashvin Arora",
+          "Hojung Lim",
+          "Alina Du",
+          "Jesse Thomason",
+          "Gaurav S. Sukhatme",
+          "Ishika Singh"
+        ],
+        "published": "2026-10-08T00:00:00Z",
+        "updated": "2026-10-08T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Vision–Language–Action (VLA) models demonstrate promising generalization in robotic manipulation, driven by advances in large-scale vision and language pre-training. This progress can be misleading. Despite the zero-shot perception and language capabilities of VLAs, their overall task performance often degrades under distribution shifts, revealing gaps in how these systems translate high-level understanding into robust behavior. To systematically study this gap, we introduceColosseum V2, a large-scale simulation benchmark for evaluating VLA generalization in robot learning across diverse conditions. The benchmark comprises 28 tasks spanning 13 task categories and two robot morphologies, covering a wide range of manipulation primitives and long-horizon behaviors. Built on the ManiSkill simulator,Colosseum V2enables fast, GPU-parallelized evaluation and supports both in-domain and out-of-domain testing at scale. We evaluate state-of-the-art methods, including Action Chunking Transformers (ACT) and$\\pi _{0.5}$, and reveal limitations in both base performance and generalization. We demonstrate strong correlations between simulation and real-world metrics that support the ecological validity of the benchmark. By standardizing tasks, metrics, and evaluation protocols within a unified benchmark,Colosseum V2enables reproducible and fair comparisons, reduced evaluation overhead, and accelerated progress toward general-purpose robot policies.",
+        "abs_url": "https://arxiv.org/abs/2605.27759",
+        "pdf_url": "https://arxiv.org/pdf/2605.27759",
+        "research_fit": 45,
+        "video_potential": 39,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "general-purpose robot",
+          "robot learning",
+          "action chunking"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA",
+              "general-purpose robot"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning",
+              "action chunking"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "robot learning",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, robot learning, vision-language-action"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robots, robotics, manipulation, vision-language-action",
+        "research_fit 32 ≥ 18",
+        "核心方向：vla_robot_foundation",
+        "特定关键词：vision-language-action, VLA",
+        "historical_value_score 71.3 ≥ 42.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 0.8%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 17.82",
+        "近年年均 OpenAlex 引用 12.0（无更早窗口可比较）",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-11-09T10:08:10",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0; matched navigation)",
+        "recommendation_utility 71.3 = base 71.3 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4417082657",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4417082657",
+        "openalex_id": "W4417082657",
+        "base_arxiv_id": "2510.20818",
+        "doi": "10.1109/lra.2026.3734870",
+        "title": "VAMOS: A Hierarchical Vision-Language-Action Model for Capability-Modulated and Steerable Navigation",
+        "authors": [
+          "Mateo Guaman Castro",
+          "Sidharth Rajagopal",
+          "Daniel Gorbatov",
+          "Matt Schmittle",
+          "Rohan Baijal",
+          "Octi Zhang",
+          "Rosario Scalise",
+          "Sidharth Talia",
+          "Emma Romig",
+          "Celso de Melo",
+          "Byron Boots",
+          "Abhishek Gupta"
+        ],
+        "abstract": "A fundamental challenge in robot navigation lies in learning policies that generalize across diverse environments while conforming to the unique physical constraints and capabilities of a specific embodiment (e.g., quadrupeds can walk up stairs, but rovers cannot). We propose VAMOS, a hierarchical VLA that decouples semantic planning from embodiment grounding: a generalist planner learns from diverse, open-world data, while a specialist affordance model learns the robot's physical constraints and capabilities in safe, low-cost simulation. We enabled this separation by carefully designing an interface that lets a high-level planner propose candidate paths directly in image space that the affordance model then evaluates and re-ranks. Our real-world experiments show that VAMOS achieves higher success rates in both indoor and complex outdoor navigation than state-of-the-art model-based and end-to-end learning methods. We also show that our hierarchical design enables cross-embodied navigation across legged and wheeled robots and is easily steerable using natural language. Real-world ablations confirm that the specialist model is key to embodiment grounding, enabling a single high-level planner to be deployed across physically distinct wheeled and legged robots. Finally, this model significantly enhances single-robot reliability, achieving 3X higher success rates by rejecting physically infeasible plans. Website: https://vamos-vla.github.io/",
+        "publication_date": "2026-09-16",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.8363999724388123
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.07519999891519547
+          },
+          {
+            "id": "https://openalex.org/T10906",
+            "display_name": "AI-based Problem Solving and Planning",
+            "score": 0.03150000050663948
+          }
+        ],
+        "cited_by_count": 12,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 12
+          }
+        ],
+        "fwci": 17.8154,
+        "citation_normalized_percentile": 0.99187096,
+        "referenced_works": [
+          "W2406067508",
+          "W2736601468",
+          "W2992526251",
+          "W3118216348",
+          "W4281479885",
+          "W4285117889",
+          "W4312441173",
+          "W4367016688",
+          "W4383108302",
+          "W4383171997",
+          "W4385416313",
+          "W4389667371",
+          "W4396910000",
+          "W4399794484",
+          "W4400709947",
+          "W4401414569",
+          "W4401416917",
+          "W4401417422",
+          "W4402354117",
+          "W4402701972",
+          "W4405090824",
+          "W4407384835",
+          "W4413065665",
+          "W4413147031",
+          "W4413559025",
+          "W4414050442",
+          "W4414079054",
+          "W4414079245",
+          "W4414991724",
+          "W4417166500"
+        ],
+        "related_works": [
+          "W7134960988",
+          "W4416756242",
+          "W4415249329",
+          "W7202145315",
+          "W4413917771",
+          "W4415901659",
+          "W7160955516",
+          "W4403815823",
+          "W7081975628",
+          "W7083292721"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-09T10:08:10",
+        "last_considered_at": "2026-12-24T19:51:47+08:00",
+        "recommended_at": "2026-12-24T19:51:47+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-11-09T10:08:10",
+        "openalex_url": "https://openalex.org/W4417082657",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3734870",
+        "open_access_url": "http://arxiv.org/abs/2510.20818",
+        "pdf_url": "https://arxiv.org/pdf/2510.20818",
+        "research_fit": 32,
+        "video_potential": 35,
+        "matched_topics": [
+          "vla_robot_foundation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "historical_value_score": 71.3,
+        "historical_score_components": {
+          "research_relevance": 32.0,
+          "recency": 100.0,
+          "normalized_citation": 99.2,
+          "fwci": 100.0,
+          "citation_momentum": 60.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.8%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 17.82",
+          "近年年均 OpenAlex 引用 12.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "vla_robot_foundation"
+      ],
+      "subtopics": [],
+      "document_type": "benchmark",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 71.3,
+      "recommendation_utility": 71.3,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2510.20818",
+        "base_id": "2510.20818",
+        "version": 1,
+        "title": "VAMOS: A Hierarchical Vision-Language-Action Model for Capability-Modulated and Steerable Navigation",
+        "authors": [
+          "Mateo Guaman Castro",
+          "Sidharth Rajagopal",
+          "Daniel Gorbatov",
+          "Matt Schmittle",
+          "Rohan Baijal",
+          "Octi Zhang",
+          "Rosario Scalise",
+          "Sidharth Talia",
+          "Emma Romig",
+          "Celso de Melo",
+          "Byron Boots",
+          "Abhishek Gupta"
+        ],
+        "published": "2026-09-16T00:00:00Z",
+        "updated": "2026-09-16T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "A fundamental challenge in robot navigation lies in learning policies that generalize across diverse environments while conforming to the unique physical constraints and capabilities of a specific embodiment (e.g., quadrupeds can walk up stairs, but rovers cannot). We propose VAMOS, a hierarchical VLA that decouples semantic planning from embodiment grounding: a generalist planner learns from diverse, open-world data, while a specialist affordance model learns the robot's physical constraints and capabilities in safe, low-cost simulation. We enabled this separation by carefully designing an interface that lets a high-level planner propose candidate paths directly in image space that the affordance model then evaluates and re-ranks. Our real-world experiments show that VAMOS achieves higher success rates in both indoor and complex outdoor navigation than state-of-the-art model-based and end-to-end learning methods. We also show that our hierarchical design enables cross-embodied navigation across legged and wheeled robots and is easily steerable using natural language. Real-world ablations confirm that the specialist model is key to embodiment grounding, enabling a single high-level planner to be deployed across physically distinct wheeled and legged robots. Finally, this model significantly enhances single-robot reliability, achieving 3X higher success rates by rejecting physically infeasible plans. Website: https://vamos-vla.github.io/",
+        "abs_url": "https://arxiv.org/abs/2510.20818",
+        "pdf_url": "https://arxiv.org/pdf/2510.20818",
+        "research_fit": 32,
+        "video_potential": 35,
+        "matched_topics": [
+          "vla_robot_foundation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
