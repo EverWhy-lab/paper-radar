@@ -1,0 +1,1120 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T19:44:13+08:00",
+  "mode": "incremental",
+  "candidate_count": 4293,
+  "historical_candidate_count": 910,
+  "recommendation_count": 5,
+  "category_counts": {
+    "frontier_recent": 2,
+    "high_impact_historical": 1,
+    "journal_recent": 1,
+    "model_based_recent": 1,
+    "review_knowledge_map": 0,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.41035",
+      "title": "WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models",
+      "takeaway": "WSP4VLA studies whether weight-space edits written by a large language model transfer across tasks in vision-language-action policies, and which skills survive. The program edits one visual projection by using its clean-image output as the target for a perturbed image of the same state. With SmolVLA and X-VLA on LIBERO and Meta-World, the authors separate reuse of the editing rule from reuse of the update itself: under camera rotation, SmolVLA succeeds in 59.6% of trials before editing and 58.0% with an update from other tasks, while running the same program on each task's images raises success to 77.7%. Inspect the trade-off between reduced task-specific observations and retained clean-image skills.",
+      "generated_at": "2026-12-25T11:50:48",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2603.10263",
+      "title": "From Prior to Pro: Efficient Skill Mastery via Distribution Contractive RL Finetuning",
+      "takeaway": "DICE-RL addresses refinement of pretrained generative robot policies by treating reinforcement learning as a distribution contraction operator that amplifies high-success behaviors from online feedback. The method pretrains a diffusion- or flow-based policy for broad behavioral coverage, then finetunes it with a residual off-policy RL framework combining selective behavior regularization and value-guided action selection. The authors report that it improves performance with stability and sample efficiency and enables complex long-horizon manipulation from high-dimensional pixel inputs in simulation and on a real robot, without reporting specific numbers in the abstract. The point to inspect is how the contraction and regularization preserve prior coverage while shifting toward high-success behavior.",
+      "generated_at": "2026-12-25T11:50:48",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7225106180",
+      "title": "Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections",
+      "takeaway": "CR-DAgger targets two difficulties in Dataset Aggregation for real-world contact-rich manipulation: collecting informative human corrections and updating policies with them. It introduces a Compliant Intervention Interface that uses compliance control so humans can supply gentle delta action corrections without interrupting policy execution, and a Compliant Residual Policy that learns from corrections while incorporating force feedback and force control. The authors report improving base policy success rates by 64% across four tasks—book flipping, belt assembly, cable routing, and gear insertion—using minimal correction data, and outperforming retraining-from-scratch and finetuning. Inspect how compliance and force feedback are integrated into the residual policy update.",
+      "generated_at": "2026-12-25T11:50:48",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.41247",
+      "title": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+      "takeaway": "PPATO addresses physics-based retargeting of whole-body human-object interaction motions, where trajectory optimization has mostly handled hand-only manipulation or object-free full-body motion. It introduces a general locomotion-tracking policy into the optimization loop as a prior, shrinking the search space so the solver can focus on objects rather than balance and posture. The authors report an 87.2% success rate on OMOMO, halved object tracking error relative to the strongest baseline, and 1.4x faster optimization with half as many samples per iteration; retargeted motions also train a multi-clip box-carrying policy reaching 89.1% success in simulation. Inspect how the policy prior is anchored in the optimization.",
+      "generated_at": "2026-12-25T11:50:48",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7206206236",
+      "title": "Contact-Rich Manipulation of Cable-Suspended Objects for Accurate Fixture Loading Using Dexterous Cranes",
+      "takeaway": "This paper concerns contact-rich manipulation of cable-suspended objects for accurate fixture loading using dexterous cranes, as stated in its title. The supplied metadata contains no abstract, so the problem formulation, method, reported evidence, and technical point to inspect cannot be described from the available source. The title alone indicates a manipulation setting involving suspended loads, contact, and fixture loading, but no claims about performance or approach should be attributed beyond that.",
+      "generated_at": "2026-12-25T11:50:48",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 65 ≥ 40",
+        "Core topics matched: vla_robot_foundation, robot_learning_posttraining",
+        "Specific keywords matched: vision-language-action, VLA",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 65.0 = base 65.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.41035",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 65.0,
+      "recommendation_utility": 65.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.41035v1",
+        "base_id": "2612.41035",
+        "version": 1,
+        "title": "WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models",
+        "authors": [
+          "Hankyeol Kim",
+          "Jinwoo Park",
+          "Woojun Lee",
+          "Jaeik Park",
+          "Pilsung Kang"
+        ],
+        "published": "2026-12-24T14:15:06Z",
+        "updated": "2026-12-24T14:15:06Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI"
+        ],
+        "summary": "In Weight Space Programming, a large language model writes a program that computes a weight update. To assess the potential of this approach for efficient and stable robot learning, we test how well edits transfer across tasks and which skills the robot retains. We study a program that edits one visual projection in a vision-language-action policy. It uses the projection's original output on a clean image as the target for a perturbed image of the same state. Our experiments with SmolVLA and X-VLA on LIBERO and Meta-World distinguish reuse of the editing rule from reuse of the update itself. Under camera rotation, SmolVLA succeeds in 59.6% of trials before editing and 58.0% with an update from other tasks. Running the same program on each task's images raises success to 77.7%. With one joint edit per visual change, success rises in seven of eight settings on tasks that supply no calibration images. In three of those seven, success falls on clean images. Under blur, however, one X-VLA edit restores 21 of 32 lost successes and retains all 32 successes on clean images. A shared update can thus reduce the need for task-specific observations, but its value depends on which skills the robot retains.",
+        "abs_url": "https://arxiv.org/abs/2612.41035v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.41035v1",
+        "research_fit": 65,
+        "video_potential": 16,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "robot learning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robot learning",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robot learning",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robot learning, vision-language-action"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 16.2
+          }
+        ]
+      }
+    },
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 47 ≥ 40",
+        "Core topics matched: world_model_embodied_reasoning, robot_learning_posttraining",
+        "Specific keywords matched: long-horizon manipulation, flow-based policy",
+        "Diversity topic: world_model_embodied_reasoning",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 47.0 = base 47.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2603.10263",
+      "historical_paper": null,
+      "core_topics": [
+        "world_model_embodied_reasoning",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 47.0,
+      "recommendation_utility": 47.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2603.10263v3",
+        "base_id": "2603.10263",
+        "version": 3,
+        "title": "From Prior to Pro: Efficient Skill Mastery via Distribution Contractive RL Finetuning",
+        "authors": [
+          "Zhanyi Sun",
+          "Shuran Song"
+        ],
+        "published": "2026-03-10T22:49:46Z",
+        "updated": "2026-12-24T13:46:51Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.LG"
+        ],
+        "summary": "We introduce Distribution Contractive Reinforcement Learning (DICE-RL), a framework that uses reinforcement learning (RL) as a \"distribution contraction\" operator to refine pretrained generative robot policies. DICE-RL turns a pretrained behavior prior into a high-performing \"pro\" policy by amplifying high-success behaviors from online feedback. We pretrain a diffusion- or flow-based policy for broad behavioral coverage, then finetune it with a stable, sample-efficient residual off-policy RL framework that combines selective behavior regularization with value-guided action selection. Extensive experiments and analyses show that DICE-RL reliably improves performance with strong stability and sample efficiency. It enables mastery of complex long-horizon manipulation skills directly from high-dimensional pixel inputs, both in simulation and on a real robot. Project website: https://zhanyisun.github.io/dice.rl.2026/.",
+        "abs_url": "https://arxiv.org/abs/2603.10263v3",
+        "pdf_url": "https://arxiv.org/pdf/2603.10263v3",
+        "research_fit": 47,
+        "video_potential": 48,
+        "matched_topics": [
+          "world_model_embodied_reasoning",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "long-horizon manipulation",
+          "flow-based policy"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "flow-based policy"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 11.8
+          },
+          {
+            "kind": "video_signal",
+            "label": "Physical robot demonstration",
+            "keywords": [
+              "real robot"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation"
+            ],
+            "location": "abstract",
+            "points": 11.7
+          },
+          {
+            "kind": "video_signal",
+            "label": "Learning policy",
+            "keywords": [
+              "reinforcement learning"
+            ],
+            "location": "abstract",
+            "points": 9.1
+          }
+        ]
+      }
+    },
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: The International Journal of Robotics Research",
+        "research_fit 41 ≥ 35",
+        "Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation",
+        "Specific keywords matched: contact-rich manipulation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 41.0 = base 41.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7225106180",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7225106180",
+        "openalex_id": "W7225106180",
+        "base_arxiv_id": null,
+        "doi": "10.1177/02783649261498061",
+        "title": "Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections",
+        "authors": [
+          "Xiaomeng Xu",
+          "Yifan Hou",
+          "Chendong Xin",
+          "Zeyi Liu",
+          "Shuran Song"
+        ],
+        "abstract": "We address key challenges in Dataset Aggregation (DAgger) for real-world contact-rich manipulation: how to collect informative human correction data and how to effectively update policies with this new data. We introduce Compliant Residual DAgger (CR-DAgger), which contains two novel components: (1) a Compliant Intervention Interface that leverages compliance control, allowing humans to provide gentle, accurate delta action corrections without interrupting the ongoing robot policy execution; and (2) a Compliant Residual Policy formulation that learns from human corrections while incorporating force feedback and force control. Our system significantly enhances performance on precise contact-rich manipulation tasks using minimal correction data, improving base policy success rates by 64% on four challenging tasks (book flipping, belt assembly, cable routing, and gear insertion) while outperforming both retraining-from-scratch and finetuning approaches. Through extensive real-world experiments, we provide practical guidance for implementing effective DAgger in real-world robot learning tasks. Result videos are available at: https://compliant-residual-dagger.github.io/.",
+        "publication_date": "2026-11-02",
+        "publication_year": 2026,
+        "source_name": "The International Journal of Robotics Research",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.8798999786376953
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.11959999799728394
+          },
+          {
+            "id": "https://openalex.org/T10868",
+            "display_name": "Soft Robotics and Applications",
+            "score": 9.999999747378752e-05
+          }
+        ],
+        "cited_by_count": 8,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 8
+          }
+        ],
+        "fwci": 8.5447,
+        "citation_normalized_percentile": 0.97824119,
+        "referenced_works": [
+          "W1978023077",
+          "W2105660272",
+          "W2113839990",
+          "W2519091744",
+          "W2560647685",
+          "W2775635818",
+          "W2781726626",
+          "W2895144567",
+          "W2904746163",
+          "W2918308866",
+          "W3000439273",
+          "W3038618902",
+          "W3039439950",
+          "W3110682054",
+          "W3135367836",
+          "W3200105264",
+          "W3202598378",
+          "W4226369981",
+          "W4250391287",
+          "W4303647933",
+          "W4385403811",
+          "W4385430582",
+          "W4386071486",
+          "W4387764390",
+          "W4389164224",
+          "W4392181918",
+          "W4399469378",
+          "W4399695759",
+          "W4400034095",
+          "W4401415761",
+          "W4402353985",
+          "W4402354127",
+          "W4403670026",
+          "W4403888324",
+          "W4405254492",
+          "W4405626335",
+          "W4406072763",
+          "W4407208992",
+          "W4413362511",
+          "W4413917780",
+          "W4413918134",
+          "W4413918695",
+          "W4414050721",
+          "W4414079285",
+          "W4414566217",
+          "W4415192088",
+          "W4415202784",
+          "W4415312716",
+          "W4415339012",
+          "W6910664373",
+          "W6998967213",
+          "W7133195264",
+          "W7133225416"
+        ],
+        "related_works": [
+          "W2292715172",
+          "W4409882904",
+          "W4413926164",
+          "W7133775448",
+          "W7154251735",
+          "W7162509790",
+          "W7213245261",
+          "W7214022453",
+          "W7220991376",
+          "W7221770684"
+        ],
+        "discovery_source": [
+          "journal_search:The International Journal of Robotics Research"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-09T10:08:08",
+        "last_considered_at": "2026-12-25T19:44:13+08:00",
+        "recommended_at": "2026-12-25T19:44:13+08:00",
+        "recommendation_count": 4,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-21T09:27:22",
+        "openalex_url": "https://openalex.org/W7225106180",
+        "landing_page_url": "https://doi.org/10.1177/02783649261498061",
+        "open_access_url": "https://doi.org/10.1177/02783649261498061",
+        "pdf_url": "https://journals.sagepub.com/doi/pdf/10.1177/02783649261498061?download=true",
+        "research_fit": 41,
+        "video_potential": 53,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "robot learning",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "robot learning"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "robot learning"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, robot policy, robot learning"
+          }
+        ],
+        "historical_value_score": 71.8,
+        "historical_score_components": {
+          "research_relevance": 41.0,
+          "recency": 100.0,
+          "normalized_citation": 97.8,
+          "fwci": 100.0,
+          "citation_momentum": 40.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 2.2%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 8.54",
+          "近年年均 OpenAlex 引用 8.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S73484101",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 41.0,
+      "recommendation_utility": 41.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7225106180",
+        "base_id": "openalex:W7225106180",
+        "version": 1,
+        "title": "Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections",
+        "authors": [
+          "Xiaomeng Xu",
+          "Yifan Hou",
+          "Chendong Xin",
+          "Zeyi Liu",
+          "Shuran Song"
+        ],
+        "published": "2026-11-02T00:00:00Z",
+        "updated": "2026-11-02T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "We address key challenges in Dataset Aggregation (DAgger) for real-world contact-rich manipulation: how to collect informative human correction data and how to effectively update policies with this new data. We introduce Compliant Residual DAgger (CR-DAgger), which contains two novel components: (1) a Compliant Intervention Interface that leverages compliance control, allowing humans to provide gentle, accurate delta action corrections without interrupting the ongoing robot policy execution; and (2) a Compliant Residual Policy formulation that learns from human corrections while incorporating force feedback and force control. Our system significantly enhances performance on precise contact-rich manipulation tasks using minimal correction data, improving base policy success rates by 64% on four challenging tasks (book flipping, belt assembly, cable routing, and gear insertion) while outperforming both retraining-from-scratch and finetuning approaches. Through extensive real-world experiments, we provide practical guidance for implementing effective DAgger in real-world robot learning tasks. Result videos are available at: https://compliant-residual-dagger.github.io/.",
+        "abs_url": "https://doi.org/10.1177/02783649261498061",
+        "pdf_url": "https://journals.sagepub.com/doi/pdf/10.1177/02783649261498061?download=true",
+        "research_fit": 41,
+        "video_potential": 53,
+        "matched_topics": [
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "robot learning",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "robot learning"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "robot policy",
+              "robot learning"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, robot policy, robot learning"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "model_based_recent",
+      "reasons": [
+        "Recent model-based robotics paper: published within 14 days",
+        "Robotics context: robot, manipulation, humanoid, whole-body manipulation, loco-manipulation",
+        "Strong method signals: trajectory_optimization",
+        "research_fit 46 ≥ 28",
+        "Detected subtopics: loco_manipulation, trajectory_optimization",
+        "Personal domain affinity: preferred (+6; matched humanoid, whole-body manipulation, whole body manipulation, loco-manipulation)",
+        "Subtopic: trajectory_optimization",
+        "Recently recommended: 7 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = loco_manipulation",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 47.8 = base 46.0 + affinity +6 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.41247",
+      "historical_paper": null,
+      "core_topics": [
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [
+        "loco_manipulation",
+        "trajectory_optimization"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 46.0,
+      "recommendation_utility": 47.8,
+      "days_since_same_subtopic": 7,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.41247v1",
+        "base_id": "2612.41247",
+        "version": 1,
+        "title": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+        "authors": [
+          "Wenxuan Ma",
+          "Jens Beißwenger",
+          "Anna Manasyan",
+          "Georg Martius",
+          "Wieland Brendel"
+        ],
+        "published": "2026-12-24T16:51:32Z",
+        "updated": "2026-12-24T16:51:32Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Physics-based retargeting of human motions provides dynamically feasible trajectories as high quality training data for general robot control, but retargeting whole-body motions that involve human-object interaction is difficult. Trajectory optimization, the main approach to this problem, has so far worked mostly on hand-only manipulation clips or full-body motions without objects. We present Policy-Prior-Anchored Trajectory Optimization (PPATO), which extends this success to whole-body manipulation by introducing a general locomotion-tracking policy into the optimization loop. This surprisingly simple addition provides a strong prior for whole-body optimization that shrinks the effective search space. It allows the solver to concentrate more on handling the objects rather than keeping balance and refining body posture. With PPATO, the retargeted motions achieve an 87.2% success rate on OMOMO and halves the object tracking error of the strongest baseline. It is also 1.4x faster because it needs only half as many samples per iteration. Using these higher-quality retargeted motions, we train a multi-clip box-carrying policy that achieves an 89.1% success rate in simulation. Together, these results establish PPATO as a scalable source of physically consistent whole-body interaction data, a key step towards general-purpose humanoid loco-manipulation policies.",
+        "abs_url": "https://arxiv.org/abs/2612.41247v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.41247v1",
+        "research_fit": 46,
+        "video_potential": 50,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "loco-manipulation",
+          "whole-body manipulation",
+          "trajectory optimization"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "loco-manipulation",
+              "whole-body manipulation"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "trajectory optimization"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation",
+              "humanoid",
+              "whole-body manipulation",
+              "loco-manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation",
+              "humanoid",
+              "whole-body manipulation",
+              "loco-manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation, humanoid, whole-body manipulation, loco-manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 11.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Visually distinctive platform",
+            "keywords": [
+              "humanoid"
+            ],
+            "location": "title",
+            "points": 20.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "whole-body",
+              "locomotion",
+              "manipulation"
+            ],
+            "location": "title",
+            "points": 18.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotics, manipulation",
+        "research_fit 28 ≥ 18",
+        "核心方向：dexterous_multimodal_manipulation",
+        "特定关键词：contact-rich manipulation",
+        "historical_value_score 52.0 ≥ 42.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 34.0%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 0.00",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 88%",
+        "影响力元数据更新于 2026-10-26T08:01:52",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 52.0 = base 52.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7206206236",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7206206236",
+        "openalex_id": "W7206206236",
+        "base_arxiv_id": null,
+        "doi": "10.1109/lra.2026.3730223",
+        "title": "Contact-Rich Manipulation of Cable-Suspended Objects for Accurate Fixture Loading Using Dexterous Cranes",
+        "authors": [
+          "Noritsugu Miyazawa",
+          "Cormac O’Neill",
+          "H. Harry Asada"
+        ],
+        "abstract": null,
+        "publication_date": "2026-09-02",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9653000235557556
+          },
+          {
+            "id": "https://openalex.org/T11394",
+            "display_name": "Dynamics and Control of Mechanical Systems",
+            "score": 0.017100000753998756
+          },
+          {
+            "id": "https://openalex.org/T10868",
+            "display_name": "Soft Robotics and Applications",
+            "score": 0.005900000222027302
+          }
+        ],
+        "cited_by_count": 0,
+        "counts_by_year": [],
+        "fwci": 0.0,
+        "citation_normalized_percentile": 0.66034929,
+        "referenced_works": [
+          "W2017239762",
+          "W2023022016",
+          "W2027837797",
+          "W2052020945",
+          "W2078041937",
+          "W2094051742",
+          "W2101340954",
+          "W2105660272",
+          "W2108020743",
+          "W2158050076",
+          "W2158782408",
+          "W2333537503",
+          "W2573137292",
+          "W2586124362",
+          "W2911360819",
+          "W2989272167",
+          "W3047285277",
+          "W3175480563",
+          "W3196603227",
+          "W3205980937",
+          "W4283726293",
+          "W4285185884",
+          "W4388739215",
+          "W4388971168"
+        ],
+        "related_works": [],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-09-21T08:08:46",
+        "last_considered_at": "2026-12-25T19:44:13+08:00",
+        "recommended_at": "2026-12-25T19:44:13+08:00",
+        "recommendation_count": 3,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-10-26T08:01:52",
+        "openalex_url": "https://openalex.org/W7206206236",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3730223",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 28,
+        "video_potential": 25,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation"
+          }
+        ],
+        "historical_value_score": 52.0,
+        "historical_score_components": {
+          "research_relevance": 28.0,
+          "recency": 100.0,
+          "normalized_citation": 66.0,
+          "fwci": 0.0,
+          "citation_momentum": null,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 87.5
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 34.0%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 0.00",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 88%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 52.0,
+      "recommendation_utility": 52.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7206206236",
+        "base_id": "openalex:W7206206236",
+        "version": 1,
+        "title": "Contact-Rich Manipulation of Cable-Suspended Objects for Accurate Fixture Loading Using Dexterous Cranes",
+        "authors": [
+          "Noritsugu Miyazawa",
+          "Cormac O’Neill",
+          "H. Harry Asada"
+        ],
+        "published": "2026-09-02T00:00:00Z",
+        "updated": "2026-09-02T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "",
+        "abs_url": "https://doi.org/10.1109/lra.2026.3730223",
+        "pdf_url": "",
+        "research_fit": 28,
+        "video_potential": 25,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}

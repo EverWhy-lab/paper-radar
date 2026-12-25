@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
-  <title>Paper Radar — 2026-12-24</title>
+  <title>Paper Radar — 2026-12-25</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/reader.css">
 </head>
@@ -14,7 +14,7 @@
     <div class="shell header-row">
       <div class="title-block">
         <h1>Paper Radar</h1>
-        <p class="header-updated">2026-12-24 19:51</p>
+        <p class="header-updated">2026-12-25 19:44</p>
       </div>
     </div>
   </header>
@@ -31,199 +31,198 @@
     </div>
 
     <section class="recommendations" aria-label="Today's selected papers">
-      <article class="paper-card" id="arxiv:2612.39159" data-paper-id="arxiv:2612.39159" data-category="frontier_recent">
+      <article class="paper-card" id="arxiv:2612.41035" data-paper-id="arxiv:2612.41035" data-category="frontier_recent">
         <div class="card-topline">
           <span class="category category--frontier_recent">前沿新论文</span>
-          <span class="arxiv-id">2612.39159v1</span>
+          <span class="arxiv-id">2612.41035v1</span>
         </div>
-        <h3>LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control</h3>
-        <p class="authors">Zeru Zhao, Junhao Li, Yujun Liang, Yuzhi Jiang, Aoyang Li, Han Ding, Lijun Zhu</p>
+        <h3>WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models</h3>
+        <p class="authors">Hankyeol Kim, Jinwoo Park, Woojun Lee, Jaeik Park, Pilsung Kang</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-12-23 22:07 Asia/Shanghai</span>
-          <span><b>Categories</b> cs.RO</span>
-<span><b>Reading focus</b> sim_to_real, humanoid_whole_body, whole_body_control</span>        </div>
+          <span><b>Published</b> 2026-12-24 22:15 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO, cs.AI</span>
+        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>LatentBFM targets zero-shot humanoid whole-body control by replacing Forward-Backward representations with TD-JEPA, jointly learning state and task representations through future-latent prediction and relaxing orthonormality constraints for a richer latent space. Because online TD-JEPA can yield a non-isotropic, drifting latent space, the method adds a shared reference metric M_ref across training and inference to form a unified zero-shot interface with smoothly weighted reward readout. In 29-DoF Unitree G1 simulation, the abstract reports 270 of 300 pose goals versus 241 for UFO-192M, joint tracking error of 8.02° versus 8.85°, a 39.3% velocity RMSE reduction, and a 16.34% mean reward gain across 42 skills. The same frozen policy is reported at 50 Hz on a physical Unitree G1 with no on-robot updates; inspect the reference-metric construction and sim-to-real agreement.</p>
+          <p>WSP4VLA studies whether weight-space edits written by a large language model transfer across tasks in vision-language-action policies, and which skills survive. The program edits one visual projection by using its clean-image output as the target for a perturbed image of the same state. With SmolVLA and X-VLA on LIBERO and Meta-World, the authors separate reuse of the editing rule from reuse of the update itself: under camera rotation, SmolVLA succeeds in 59.6% of trials before editing and 58.0% with an update from other tasks, while running the same program on each task&#39;s images raises success to 77.7%. Inspect the trade-off between reduced task-specific observations and retained clean-image skills.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 前沿新论文</span>
-            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Data Scaling &amp; Sim-to-Real</span>
-<span><b>Subtopics</b> sim_to_real, humanoid_whole_body, whole_body_control</span><span><b>Utility</b> 76.8 (base 75.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
-<span><b>Recent overlap</b> -4.2</span>          </div>
-          <ul>
-<li>research_fit 75 ≥ 40</li><li>Core topics matched: humanoid_loco_manipulation, robot_data_scaling_sim2real</li><li>Specific keywords matched: humanoid whole-body control, whole-body control</li><li>Diversity topic: humanoid_loco_manipulation</li><li>Detected subtopics: sim_to_real, humanoid_whole_body, whole_body_control</li><li>Personal domain affinity: preferred (+6; matched humanoid)</li><li>Subtopic: sim_to_real</li><li>Recently recommended: 5 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = humanoid_whole_body, whole_body_control</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 76.8 = base 75.0 + affinity +6 + redundancy -4.2</li>          </ul>
-        </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Behavioral Foundation Models (BFMs) unify pose goals, motion tracking, and reward-driven humanoid control under one promptable policy. However, existing unsupervised RL BFMs largely rely on Forward-Backward (FB) representations, whose contrastive objective and strong orthonormality constraints can limit latent expressivity in high-DoF whole-body control. We propose LatentBFM, which replaces FB with TD-JEPA to jointly learn state and task representations by predicting future latent features, relaxing heavy orthonormality constraints for a physically richer latent space. Extending TD-JEPA online, however, introduces a new challenge: under loose orthonormality, the latent space is non-isotropic and continuously drifts as the policy evolves, mismatching online training prompts and test-time zero-shot inference. We resolve this with a shared reference metric $M_{\mathrm{ref}}$ across training and inference to build a unified zero-shot interface with smoothly weighted reward readout. In 29-DoF Unitree G1 simulation, LatentBFM holds 270 of 300 pose goals versus 241 for UFO-192M and lowers joint tracking error from $8.85^\circ$ to $8.02^\circ$ despite training on fewer motions. Against UFO with its official WR10 readout, LatentBFM cuts velocity RMSE by $39.3\%$, raises mean reward across 42 skills by $16.34\%$, and achieves $2.17\times$ the squat depth range. It retains lower RMSE under all eight dynamics perturbations. The same frozen policy runs at 50 Hz on a physical Unitree G1 across all three interfaces, with close sim-to-real agreement and no on-robot policy updates.</p></details>
-        <div class="actions">
-          <a href="https://arxiv.org/abs/2612.39159v1" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://arxiv.org/pdf/2612.39159v1" target="_blank" rel="noopener noreferrer">PDF</a>
-          <a href="https://arxiv.org/bibtex/2612.39159" target="_blank" rel="noopener noreferrer">BibTeX</a>
-        </div>
-        <button type="button" class="save-button" data-paper-id="arxiv:2612.39159" data-title="LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <span class="dismiss-label">Save</span>
-        </button>
-        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.39159" data-title="LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
-          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
-          <span class="dismiss-label">Not Relevant</span>
-        </button>
-        <span class="dismiss-hint" role="status"></span>
-      </article>
-      <article class="paper-card" id="arxiv:2612.39048" data-paper-id="arxiv:2612.39048" data-category="frontier_recent">
-        <div class="card-topline">
-          <span class="category category--frontier_recent">前沿新论文</span>
-          <span class="arxiv-id">2612.39048v1</span>
-        </div>
-        <h3>MARLIN-VLA: Motion-Aware Representation Learning with Intermediate-Layer Networks for Disturbed Docking</h3>
-        <p class="authors">Qiulin Ding, Yue Jin, Aoming Liang, Wenkang Ji, Dashuai Chen, Qi Liu, Wentao Song, Cuibo Yang, Zhaoye Chen, Hao Chen, Weicheng Cui</p>
-        <div class="metadata">
-          <span><b>Published</b> 2026-12-23 21:04 Asia/Shanghai</span>
-          <span><b>Categories</b> cs.RO</span>
-        </div>
-        <div class="card-guide">
-          <p class="guide-tag">Takeaway</p>
-          <p>MARLIN-VLA addresses fine manipulation under wind disturbances, using docking as a representative task, through two mechanisms: a simulated event-like motion map that injects temporal motion cues from causal RGB inputs, and intermediate hidden-layer auxiliary supervision that anchors physical docking geometry. In simulation, the abstract reports strict docking success rising from 23.1% to 46.9% on OpenVLA-OFT, from 11.1% to 27.3% on SmolVLA, and from 34.9% to 44.7% on pi0.5; on physical hardware, replay success rises from 11.7% to 32.2% with closed-loop docking under real wind loads. Ablations support complementary benefits of SEMM and SEAL, and a sweep of 19 layer configurations over 8,550 closed-loop simulation episodes reports a 57.5% relative improvement for the best evaluated configuration over final-layer supervision. Inspect how supervision depth is selected and how motion cues are generated.</p>
-        </div>
-        <details class="selection-diagnostics">
-          <summary>Why selected</summary>
-          <div class="diagnostic-grid">
-            <span><b>Category</b> 前沿新论文</span>
-            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Dexterous &amp; Multimodal Manipulation</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Robot Learning &amp; Policy Post-Training</span>
 <span><b>Utility</b> 65.0 (base 65.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
           </div>
           <ul>
-<li>research_fit 65 ≥ 40</li><li>Core topics matched: vla_robot_foundation, dexterous_multimodal_manipulation</li><li>Specific keywords matched: VLA, vision-language-action, fine manipulation</li><li>Diversity topic: vla_robot_foundation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 65.0 = base 65.0 + affinity +0 + redundancy -0</li>          </ul>
+<li>research_fit 65 ≥ 40</li><li>Core topics matched: vla_robot_foundation, robot_learning_posttraining</li><li>Specific keywords matched: vision-language-action, VLA</li><li>Diversity topic: vla_robot_foundation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 65.0 = base 65.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Vision-language-action models show strong capabilities in manipulation tasks, but they struggle with fine manipulation when targets undergo wind disturbances. Docking manipulation is a representative and challenging task. This paper introduces MARLIN-VLA to address this challenge through two complementary mechanisms. A simulated event-like motion map injects temporal motion cues from causal RGB inputs. Intermediate hidden-layer auxiliary supervision anchors physical docking geometry. In simulation, MARLIN-VLA improves strict docking success from 23.1% to 46.9% on OpenVLA-OFT, from 11.1% to 27.3% on SmolVLA, and from 34.9% to 44.7% on pi0.5. On physical robot hardware, MARLIN-VLA raises the replay success rate from 11.7% to 32.2% and successfully executes closed-loop docking under real wind loads. Ablation experiments also confirm the complementary benefits of SEMM and SEAL. To examine the effect of supervision depth, we train 19 models with different layer configurations. We evaluate them over 8,550 closed-loop simulation episodes to map supervision depth to docking performance. The best-performing configuration among those evaluated achieves a 57.5% relative improvement in docking success over conventional final-layer supervision. This work provides valuable insight into auxiliary task design and hidden-space representation learning in VLAs.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>In Weight Space Programming, a large language model writes a program that computes a weight update. To assess the potential of this approach for efficient and stable robot learning, we test how well edits transfer across tasks and which skills the robot retains. We study a program that edits one visual projection in a vision-language-action policy. It uses the projection&#39;s original output on a clean image as the target for a perturbed image of the same state. Our experiments with SmolVLA and X-VLA on LIBERO and Meta-World distinguish reuse of the editing rule from reuse of the update itself. Under camera rotation, SmolVLA succeeds in 59.6% of trials before editing and 58.0% with an update from other tasks. Running the same program on each task&#39;s images raises success to 77.7%. With one joint edit per visual change, success rises in seven of eight settings on tasks that supply no calibration images. In three of those seven, success falls on clean images. Under blur, however, one X-VLA edit restores 21 of 32 lost successes and retains all 32 successes on clean images. A shared update can thus reduce the need for task-specific observations, but its value depends on which skills the robot retains.</p></details>
         <div class="actions">
-          <a href="https://arxiv.org/abs/2612.39048v1" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://arxiv.org/pdf/2612.39048v1" target="_blank" rel="noopener noreferrer">PDF</a>
-          <a href="https://arxiv.org/bibtex/2612.39048" target="_blank" rel="noopener noreferrer">BibTeX</a>
+          <a href="https://arxiv.org/abs/2612.41035v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.41035v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.41035" target="_blank" rel="noopener noreferrer">BibTeX</a>
         </div>
-        <button type="button" class="save-button" data-paper-id="arxiv:2612.39048" data-title="MARLIN-VLA: Motion-Aware Representation Learning with Intermediate-Layer Networks for Disturbed Docking" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.41035" data-title="WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.39048" data-title="MARLIN-VLA: Motion-Aware Representation Learning with Intermediate-Layer Networks for Disturbed Docking" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.41035" data-title="WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
         <span class="dismiss-hint" role="status"></span>
       </article>
-      <article class="paper-card" id="openalex:W4381252744" data-paper-id="openalex:W4381252744" data-category="rising_recent">
+      <article class="paper-card" id="arxiv:2603.10263" data-paper-id="arxiv:2603.10263" data-category="frontier_recent">
         <div class="card-topline">
-          <span class="category category--rising_recent">近期升温</span>
-          <span class="arxiv-id">W4381252744</span>
+          <span class="category category--frontier_recent">前沿新论文</span>
+          <span class="arxiv-id">2603.10263v3</span>
         </div>
-        <h3>Actor–Critic Model Predictive Control: Differentiable Optimization Meets Reinforcement Learning for Agile Flight</h3>
-        <p class="authors">Ángel Romero, Elie Aljalbout, Yunlong Song, Davide Scaramuzza</p>
+        <h3>From Prior to Pro: Efficient Skill Mastery via Distribution Contractive RL Finetuning</h3>
+        <p class="authors">Zhanyi Sun, Shuran Song</p>
         <div class="metadata">
-          <span><b>Published</b> 2025-12-17</span>
-<span><b>Source</b> IEEE Transactions on Robotics</span><span><b>Reading focus</b> model_predictive_control</span>        </div>
+          <span><b>Published</b> 2026-03-11 06:49 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO, cs.LG</span>
+        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>Actor–Critic Model Predictive Control asks how to combine model-free RL&#39;s task-level generality with MPC&#39;s structure and online replanning for agile quadrotor flight. The framework embeds a differentiable MPC inside an actor-critic RL loop, so MPC performs short-term predictive optimization of control actions while RL learns and explores over longer horizons. Ablations in agile quadrotor racing are reported to show better out-of-distribution behavior, robustness to dynamics changes, and sample efficiency, and an empirical analysis relates the critic&#39;s learned value function to the differentiable MPC cost. The method is validated in simulation and real-world drone racing on different tracks, reported to match state-of-the-art model-free RL with speeds up to 21 m/s and real-time control; inspect the critic–cost relationship and the differentiable MPC embedding.</p>
+          <p>DICE-RL addresses refinement of pretrained generative robot policies by treating reinforcement learning as a distribution contraction operator that amplifies high-success behaviors from online feedback. The method pretrains a diffusion- or flow-based policy for broad behavioral coverage, then finetunes it with a residual off-policy RL framework combining selective behavior regularization and value-guided action selection. The authors report that it improves performance with stability and sample efficiency and enables complex long-horizon manipulation from high-dimensional pixel inputs in simulation and on a real robot, without reporting specific numbers in the abstract. The point to inspect is how the contraction and regularization preserve prior coverage while shifting toward high-success behavior.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
-            <span><b>Category</b> 近期升温</span>
-<span><b>Subtopics</b> model_predictive_control</span><span><b>Utility</b> 82.2 (base 82.2)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 92</span>            <span><b>Rising score</b> 82.2</span>
-            <span><b>Paper age</b> 369 days</span>
-            <span><b>Citation percentile</b> 0.993</span>
-            <span><b>FWCI</b> 12.86</span>
-            <span><b>Citation velocity</b> 7.59 citations/month</span>
-            <span><b>Observed growth</b> 0.579 citations/day</span>
+            <span><b>Category</b> 前沿新论文</span>
+            <span><b>Core topics</b> World Models &amp; Embodied Reasoning, Robot Learning &amp; Policy Post-Training</span>
+<span><b>Utility</b> 47.0 (base 47.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
           </div>
           <ul>
-<li>rising_score 82.2 ≥ 55.0</li><li>Robotics context: robotics</li><li>research_fit 12 ≥ 12</li><li>Source restricted to robotics_core (S144620930)</li><li>Publication age 369 days</li><li>Paper age 369 days; citation velocity uses a 90-day floor</li><li>Smoothed citation velocity 7.59 citations/month</li><li>Field/year normalized citation percentile 0.993</li><li>OpenAlex FWCI 12.86</li><li>Observed snapshot growth 0.579 citations/day</li><li>Detected subtopics: model_predictive_control</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 82.2 = base 82.2 + affinity +0 + redundancy -0</li>          </ul>
+<li>research_fit 47 ≥ 40</li><li>Core topics matched: world_model_embodied_reasoning, robot_learning_posttraining</li><li>Specific keywords matched: long-horizon manipulation, flow-based policy</li><li>Diversity topic: world_model_embodied_reasoning</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 47.0 = base 47.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>A key open challenge in agile quadrotor flight is how to combine the flexibility and task-level generality of model-free reinforcement learning (RL) with the structure and online replanning capabilities of model predictive control (MPC), aiming to leverage their complementary strengths in dynamic and uncertain environments. This paper provides an answer by introducing a new framework calledActor-Critic Model Predictive Control. The key idea is to embed a differentiable MPC within an actor-critic RL framework. This integration allows for short-term predictive optimization of control actions through MPC, while leveraging RL for end-to-end learning and exploration over longer horizons. Through various ablation studies, conducted in the context of agile quadrotor racing, we expose the benefits of the proposed approach: it achieves better out-of-distribution behaviour, better robustness to changes in the quadrotor&#39;s dynamics and improved sample efficiency. Additionally, we conduct an empirical analysis using a quadrotor platform that reveals a relationship between the critic&#39;s learned value function and the cost function of the differentiable MPC, providing a deeper understanding of the interplay between the critic&#39;s value and the MPC cost functions. Finally, we validate our method in a drone racing task on different tracks, in both simulation and the real world. Our method achieves the same superhuman performance as state-of-the-art model-free RL, showcasing speeds of up to 21 m/s. We show that the proposed architecture can achieve real-time control performance, learn complex behaviors via trial and error, and retain the predictive properties of the MPC to better handle out-of-distribution behavior.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>We introduce Distribution Contractive Reinforcement Learning (DICE-RL), a framework that uses reinforcement learning (RL) as a &#34;distribution contraction&#34; operator to refine pretrained generative robot policies. DICE-RL turns a pretrained behavior prior into a high-performing &#34;pro&#34; policy by amplifying high-success behaviors from online feedback. We pretrain a diffusion- or flow-based policy for broad behavioral coverage, then finetune it with a stable, sample-efficient residual off-policy RL framework that combines selective behavior regularization with value-guided action selection. Extensive experiments and analyses show that DICE-RL reliably improves performance with strong stability and sample efficiency. It enables mastery of complex long-horizon manipulation skills directly from high-dimensional pixel inputs, both in simulation and on a real robot. Project website: https://zhanyisun.github.io/dice.rl.2026/.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W4381252744" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2306.09852" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2306.09852" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/tro.2025.3644945" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2306.09852" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W4381252744" data-title="Actor–Critic Model Predictive Control: Differentiable Optimization Meets Reinforcement Learning for Agile Flight" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <a href="https://arxiv.org/abs/2603.10263v3" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2603.10263v3" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2603.10263" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2603.10263" data-title="From Prior to Pro: Efficient Skill Mastery via Distribution Contractive RL Finetuning" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W4381252744" data-title="Actor–Critic Model Predictive Control: Differentiable Optimization Meets Reinforcement Learning for Agile Flight" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2603.10263" data-title="From Prior to Pro: Efficient Skill Mastery via Distribution Contractive RL Finetuning" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
         <span class="dismiss-hint" role="status"></span>
       </article>
-      <article class="paper-card" id="openalex:W7162649222" data-paper-id="openalex:W7162649222" data-category="review_knowledge_map">
+      <article class="paper-card" id="openalex:W7225106180" data-paper-id="openalex:W7225106180" data-category="journal_recent">
         <div class="card-topline">
-          <span class="category category--review_knowledge_map">综述 / 知识地图</span>
-          <span class="arxiv-id">W7162649222</span>
+          <span class="category category--journal_recent">期刊新论文</span>
+          <span class="arxiv-id">W7225106180</span>
         </div>
-        <h3>Colosseum V2: Benchmarking Generalization for Vision-Language-Action Models</h3>
-        <p class="authors">Jeremy Morgan, Hyeonho Oh, Prajwal Vijay, Jincen Song, Ashvin Arora, Hojung Lim, Alina Du, Jesse Thomason, Gaurav S. Sukhatme, Ishika Singh</p>
+        <h3>Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections</h3>
+        <p class="authors">Xiaomeng Xu, Yifan Hou, Chendong Xin, Zeyi Liu, Shuran Song</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-10-08</span>
-<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
+          <span><b>Published</b> 2026-11-02</span>
+<span><b>Source</b> The International Journal of Robotics Research</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>Colosseum V2 is a large-scale simulation benchmark for studying VLA generalization under distribution shifts, motivated by the gap between zero-shot perception and language ability and robust task behavior. It comprises 28 tasks across 13 task categories and two robot morphologies, covering manipulation primitives and long-horizon behaviors, and is built on the ManiSkill simulator for GPU-parallelized in-domain and out-of-domain evaluation at scale. The abstract reports evaluation of state-of-the-art methods including Action Chunking Transformers (ACT) and pi0.5, revealing limitations in base performance and generalization, and reports strong correlations between simulation and real-world metrics supporting ecological validity. As a knowledge map, inspect task and shift coverage, metric standardization, and how the simulation–real correlation was established.</p>
+          <p>CR-DAgger targets two difficulties in Dataset Aggregation for real-world contact-rich manipulation: collecting informative human corrections and updating policies with them. It introduces a Compliant Intervention Interface that uses compliance control so humans can supply gentle delta action corrections without interrupting policy execution, and a Compliant Residual Policy that learns from corrections while incorporating force feedback and force control. The authors report improving base policy success rates by 64% across four tasks—book flipping, belt assembly, cable routing, and gear insertion—using minimal correction data, and outperforming retraining-from-scratch and finetuning. Inspect how compliance and force feedback are integrated into the residual policy update.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
-            <span><b>Category</b> 综述 / 知识地图</span>
-            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Robot Learning &amp; Policy Post-Training</span>
-<span><b>Utility</b> 75.1 (base 75.1)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 15</span>          </div>
+            <span><b>Category</b> 期刊新论文</span>
+            <span><b>Core topics</b> Robot Learning &amp; Policy Post-Training, Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Utility</b> 41.0 (base 41.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 8</span>          </div>
           <ul>
-<li>机器人语境：robot, robotic, robotics, manipulation, robot learning, vision-language-action</li><li>research_fit 45 ≥ 18</li><li>核心方向：vla_robot_foundation, robot_learning_posttraining</li><li>特定关键词：vision-language-action, VLA, general-purpose robot, action chunking</li><li>historical_value_score 75.1 ≥ 50.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 0.8%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 16.16</li><li>近年年均 OpenAlex 引用 7.5（无更早窗口可比较）</li><li>标题、类型或主题元数据命中综述/教程/知识地图规则</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-12-07T11:57:00</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 75.1 = base 75.1 + affinity +0 + redundancy -0</li>          </ul>
+<li>期刊新论文: The International Journal of Robotics Research</li><li>research_fit 41 ≥ 35</li><li>Core topics matched: robot_learning_posttraining, dexterous_multimodal_manipulation</li><li>Specific keywords matched: contact-rich manipulation</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 41.0 = base 41.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>Vision–Language–Action (VLA) models demonstrate promising generalization in robotic manipulation, driven by advances in large-scale vision and language pre-training. This progress can be misleading. Despite the zero-shot perception and language capabilities of VLAs, their overall task performance often degrades under distribution shifts, revealing gaps in how these systems translate high-level understanding into robust behavior. To systematically study this gap, we introduceColosseum V2, a large-scale simulation benchmark for evaluating VLA generalization in robot learning across diverse conditions. The benchmark comprises 28 tasks spanning 13 task categories and two robot morphologies, covering a wide range of manipulation primitives and long-horizon behaviors. Built on the ManiSkill simulator,Colosseum V2enables fast, GPU-parallelized evaluation and supports both in-domain and out-of-domain testing at scale. We evaluate state-of-the-art methods, including Action Chunking Transformers (ACT) and$\pi _{0.5}$, and reveal limitations in both base performance and generalization. We demonstrate strong correlations between simulation and real-world metrics that support the ecological validity of the benchmark. By standardizing tasks, metrics, and evaluation protocols within a unified benchmark,Colosseum V2enables reproducible and fair comparisons, reduced evaluation overhead, and accelerated progress toward general-purpose robot policies.</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>We address key challenges in Dataset Aggregation (DAgger) for real-world contact-rich manipulation: how to collect informative human correction data and how to effectively update policies with this new data. We introduce Compliant Residual DAgger (CR-DAgger), which contains two novel components: (1) a Compliant Intervention Interface that leverages compliance control, allowing humans to provide gentle, accurate delta action corrections without interrupting the ongoing robot policy execution; and (2) a Compliant Residual Policy formulation that learns from human corrections while incorporating force feedback and force control. Our system significantly enhances performance on precise contact-rich manipulation tasks using minimal correction data, improving base policy success rates by 64% on four challenging tasks (book flipping, belt assembly, cable routing, and gear insertion) while outperforming both retraining-from-scratch and finetuning approaches. Through extensive real-world experiments, we provide practical guidance for implementing effective DAgger in real-world robot learning tasks. Result videos are available at: https://compliant-residual-dagger.github.io/.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W7162649222" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2605.27759" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2605.27759" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3741771" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2605.27759" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W7162649222" data-title="Colosseum V2: Benchmarking Generalization for Vision-Language-Action Models" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7225106180" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://journals.sagepub.com/doi/pdf/10.1177/02783649261498061?download=true" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1177/02783649261498061" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7225106180" data-title="Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W7162649222" data-title="Colosseum V2: Benchmarking Generalization for Vision-Language-Action Models" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7225106180" data-title="Compliant residual DAgger: Improving real-world contact-rich manipulation with human corrections" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
         <span class="dismiss-hint" role="status"></span>
       </article>
-      <article class="paper-card" id="openalex:W4417082657" data-paper-id="openalex:W4417082657" data-category="high_impact_historical">
+      <article class="paper-card" id="arxiv:2612.41247" data-paper-id="arxiv:2612.41247" data-category="model_based_recent">
+        <div class="card-topline">
+          <span class="category category--model_based_recent">方法前沿</span>
+          <span class="arxiv-id">2612.41247v1</span>
+        </div>
+        <h3>PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction</h3>
+        <p class="authors">Wenxuan Ma, Jens Beißwenger, Anna Manasyan, Georg Martius, Wieland Brendel</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-12-25 00:51 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO</span>
+<span><b>Reading focus</b> loco_manipulation, trajectory_optimization</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>PPATO addresses physics-based retargeting of whole-body human-object interaction motions, where trajectory optimization has mostly handled hand-only manipulation or object-free full-body motion. It introduces a general locomotion-tracking policy into the optimization loop as a prior, shrinking the search space so the solver can focus on objects rather than balance and posture. The authors report an 87.2% success rate on OMOMO, halved object tracking error relative to the strongest baseline, and 1.4x faster optimization with half as many samples per iteration; retargeted motions also train a multi-clip box-carrying policy reaching 89.1% success in simulation. Inspect how the policy prior is anchored in the optimization.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 方法前沿</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Subtopics</b> loco_manipulation, trajectory_optimization</span><span><b>Utility</b> 47.8 (base 46.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+<span><b>Recent overlap</b> -4.2</span>          </div>
+          <ul>
+<li>Recent model-based robotics paper: published within 14 days</li><li>Robotics context: robot, manipulation, humanoid, whole-body manipulation, loco-manipulation</li><li>Strong method signals: trajectory_optimization</li><li>research_fit 46 ≥ 28</li><li>Detected subtopics: loco_manipulation, trajectory_optimization</li><li>Personal domain affinity: preferred (+6; matched humanoid, whole-body manipulation, whole body manipulation, loco-manipulation)</li><li>Subtopic: trajectory_optimization</li><li>Recently recommended: 7 days ago</li><li>Subtopic cooldown bypassed: new secondary topic = loco_manipulation</li><li>Redundancy penalty: -4.2</li><li>recommendation_utility 47.8 = base 46.0 + affinity +6 + redundancy -4.2</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Physics-based retargeting of human motions provides dynamically feasible trajectories as high quality training data for general robot control, but retargeting whole-body motions that involve human-object interaction is difficult. Trajectory optimization, the main approach to this problem, has so far worked mostly on hand-only manipulation clips or full-body motions without objects. We present Policy-Prior-Anchored Trajectory Optimization (PPATO), which extends this success to whole-body manipulation by introducing a general locomotion-tracking policy into the optimization loop. This surprisingly simple addition provides a strong prior for whole-body optimization that shrinks the effective search space. It allows the solver to concentrate more on handling the objects rather than keeping balance and refining body posture. With PPATO, the retargeted motions achieve an 87.2% success rate on OMOMO and halves the object tracking error of the strongest baseline. It is also 1.4x faster because it needs only half as many samples per iteration. Using these higher-quality retargeted motions, we train a multi-clip box-carrying policy that achieves an 89.1% success rate in simulation. Together, these results establish PPATO as a scalable source of physically consistent whole-body interaction data, a key step towards general-purpose humanoid loco-manipulation policies.</p></details>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.41247v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.41247v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.41247" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.41247" data-title="PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.41247" data-title="PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7206206236" data-paper-id="openalex:W7206206236" data-category="high_impact_historical">
         <div class="card-topline">
           <span class="category category--high_impact_historical">领域内高影响力</span>
-          <span class="arxiv-id">W4417082657</span>
+          <span class="arxiv-id">W7206206236</span>
         </div>
-        <h3>VAMOS: A Hierarchical Vision-Language-Action Model for Capability-Modulated and Steerable Navigation</h3>
-        <p class="authors">Mateo Guaman Castro, Sidharth Rajagopal, Daniel Gorbatov, Matt Schmittle, Rohan Baijal, Octi Zhang, Rosario Scalise, Sidharth Talia, Emma Romig, Celso de Melo, Byron Boots, Abhishek Gupta</p>
+        <h3>Contact-Rich Manipulation of Cable-Suspended Objects for Accurate Fixture Loading Using Dexterous Cranes</h3>
+        <p class="authors">Noritsugu Miyazawa, Cormac O’Neill, H. Harry Asada</p>
         <div class="metadata">
-          <span><b>Published</b> 2026-09-16</span>
+          <span><b>Published</b> 2026-09-02</span>
 <span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
         <div class="card-guide">
           <p class="guide-tag">Takeaway</p>
-          <p>VAMOS addresses navigation policies that generalize across environments while respecting embodiment-specific physical constraints, such as quadrupeds climbing stairs where rovers cannot. It is a hierarchical VLA that decouples semantic planning from embodiment grounding: a generalist planner learns from diverse open-world data, while a specialist affordance model learns the robot&#39;s constraints and capabilities in safe, low-cost simulation. The interface lets the high-level planner propose candidate paths directly in image space, which the affordance model evaluates and re-ranks. Real-world experiments are reported to show higher success rates than state-of-the-art model-based and end-to-end learning methods in indoor and complex outdoor navigation, cross-embodied deployment across legged and wheeled robots, natural-language steerability, and 3X higher single-robot success by rejecting physically infeasible plans. Inspect the image-space interface and affordance-model grounding.</p>
+          <p>This paper concerns contact-rich manipulation of cable-suspended objects for accurate fixture loading using dexterous cranes, as stated in its title. The supplied metadata contains no abstract, so the problem formulation, method, reported evidence, and technical point to inspect cannot be described from the available source. The title alone indicates a manipulation setting involving suspended loads, contact, and fixture loading, but no claims about performance or approach should be attributed beyond that.</p>
         </div>
         <details class="selection-diagnostics">
           <summary>Why selected</summary>
           <div class="diagnostic-grid">
             <span><b>Category</b> 领域内高影响力</span>
-            <span><b>Core topics</b> VLA &amp; Robot Foundation Models</span>
-<span><b>Utility</b> 71.3 (base 71.3)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
-<span><b>OpenAlex citations</b> 12</span>          </div>
+            <span><b>Core topics</b> Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Utility</b> 52.0 (base 52.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 0</span>          </div>
           <ul>
-<li>机器人语境：robot, robots, robotics, manipulation, vision-language-action</li><li>research_fit 32 ≥ 18</li><li>核心方向：vla_robot_foundation</li><li>特定关键词：vision-language-action, VLA</li><li>historical_value_score 71.3 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 0.8%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 17.82</li><li>近年年均 OpenAlex 引用 12.0（无更早窗口可比较）</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-11-09T10:08:10</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0; matched navigation)</li><li>recommendation_utility 71.3 = base 71.3 + affinity +0 + redundancy -0</li>          </ul>
+<li>机器人语境：robot, robotics, manipulation</li><li>research_fit 28 ≥ 18</li><li>核心方向：dexterous_multimodal_manipulation</li><li>特定关键词：contact-rich manipulation</li><li>historical_value_score 52.0 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 34.0%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 0.00</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 88%</li><li>影响力元数据更新于 2026-10-26T08:01:52</li><li>Detected subtopics: none</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 52.0 = base 52.0 + affinity +0 + redundancy -0</li>          </ul>
         </details>
-        <details class="abstract"><summary>Original abstract</summary><p>A fundamental challenge in robot navigation lies in learning policies that generalize across diverse environments while conforming to the unique physical constraints and capabilities of a specific embodiment (e.g., quadrupeds can walk up stairs, but rovers cannot). We propose VAMOS, a hierarchical VLA that decouples semantic planning from embodiment grounding: a generalist planner learns from diverse, open-world data, while a specialist affordance model learns the robot&#39;s physical constraints and capabilities in safe, low-cost simulation. We enabled this separation by carefully designing an interface that lets a high-level planner propose candidate paths directly in image space that the affordance model then evaluates and re-ranks. Our real-world experiments show that VAMOS achieves higher success rates in both indoor and complex outdoor navigation than state-of-the-art model-based and end-to-end learning methods. We also show that our hierarchical design enables cross-embodied navigation across legged and wheeled robots and is easily steerable using natural language. Real-world ablations confirm that the specialist model is key to embodiment grounding, enabling a single high-level planner to be deployed across physically distinct wheeled and legged robots. Finally, this model significantly enhances single-robot reliability, achieving 3X higher success rates by rejecting physically infeasible plans. Website: https://vamos-vla.github.io/</p></details>
+        <details class="abstract"><summary>Original abstract</summary><p>NoneOpenAlex metadata did not include an abstract.</p></details>
         <div class="actions">
-<a href="https://openalex.org/W4417082657" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2510.20818" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2510.20818" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3734870" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2510.20818" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
-        <button type="button" class="save-button" data-paper-id="openalex:W4417082657" data-title="VAMOS: A Hierarchical Vision-Language-Action Model for Capability-Modulated and Steerable Navigation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+<a href="https://openalex.org/W7206206236" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3730223" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7206206236" data-title="Contact-Rich Manipulation of Cable-Suspended Objects for Accurate Fixture Loading Using Dexterous Cranes" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <span class="dismiss-label">Save</span>
         </button>
-        <button type="button" class="dismiss-button" data-paper-id="openalex:W4417082657" data-title="VAMOS: A Hierarchical Vision-Language-Action Model for Capability-Modulated and Steerable Navigation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7206206236" data-title="Contact-Rich Manipulation of Cable-Suspended Objects for Accurate Fixture Loading Using Dexterous Cranes" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
           <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
           <span class="dismiss-label">Not Relevant</span>
         </button>
