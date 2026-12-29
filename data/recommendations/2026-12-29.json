@@ -1,0 +1,1353 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T20:57:48+08:00",
+  "mode": "incremental",
+  "candidate_count": 3613,
+  "historical_candidate_count": 943,
+  "recommendation_count": 5,
+  "category_counts": {
+    "frontier_recent": 2,
+    "high_impact_historical": 1,
+    "journal_recent": 1,
+    "model_based_recent": 0,
+    "review_knowledge_map": 0,
+    "rising_recent": 1
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.45315",
+      "title": "Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation",
+      "takeaway": "This method paper addresses whole-body contact-rich manipulation, where sparse rewards make contact-free motions around an object hard to discover and slow RL training. The authors train a policy only for the contact-rich phase from a nominal configuration near contact, use an online motion planner for contact-free motions, and introduce a learned external critic that evaluates task success under the policy to decide at runtime when to switch to the planner and what target to set. In simulation on two whole-body planar pushing tasks, the framework reaches a higher success rate than pure RL and a reset-based baseline within the same training budget, at lower training cost and more reliably across runs, and is demonstrated on a real robot. Inspect how the critic's success evaluation and switching rule are trained and how planner targets are defined.",
+      "generated_at": "2026-12-29T13:03:44",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.45000",
+      "title": "Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion",
+      "takeaway": "This method paper targets general-terrain humanoid locomotion, where conflicting terrain constraints hinder optimization and bilateral morphology creates redundant skill learning. Bi-HAM combines terrain-conditioned network adaptation with bilateral equivariance: a geometry-conditioned router composes layerwise parameters from learned modules for parameter reuse and terrain specialization, while block-level modules are shared across contralateral components and routing predictions interchange under reflection. A procedural terrain generator combines geometric factors into diverse configurations. The authors report that Bi-HAM surpasses conventional monolithic architectures using one-third as many training interactions, and on a G1 humanoid succeeds in 73 of 80 isolated-terrain trials (91.25%) across eight terrain categories plus five chained-course trials. Inspect how equivariance is enforced in routing and how the terrain generator's factors map to real terrain.",
+      "generated_at": "2026-12-29T13:03:44",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7225809382",
+      "title": "Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation",
+      "takeaway": "This method paper addresses the difficulty of collecting demonstrations that capture contact transitions and recovery behaviors for contact-rich manipulation imitation learning. Plan-to-Clone is a planner-in-the-loop demonstration synthesis framework that couples a global contact-implicit planner for high-level task reasoning with a contact-implicit model predictive controller that enforces dynamic feasibility and injects disturbances during execution, shaping the training data distribution with structured recovery behaviors. Distilled policies execute from proprioceptive, visual, and tactile observations without motion tracking, and are evaluated in simulated and real-world experiments on maze, spinner, box pushing and rotating, bimanual lifting, balancing, and whole-body manipulation. Ablations report that recovery data improves robustness and expands demonstrated state coverage, but once coverage saturates, additional recovery data can displace nominal supervision and degrade performance. Inspect the disturbance injection scheme and the coverage-versus-supervision trade-off.",
+      "generated_at": "2026-12-29T13:03:44",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7160832405",
+      "title": "VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback",
+      "takeaway": "This method paper addresses the limited ability of Vision-Language-Action (VLA) models to interpret and use tactile signals in contact-rich tasks, attributing the gap to the absence of large multi-modal datasets. VLA-Touch enhances generalist robot policies with tactile sensing without fine-tuning the base VLA on tactile data, using a pipeline that leverages a pretrained tactile-language model to provide semantic tactile feedback for high-level task planning and a diffusion-based controller that refines VLA-generated actions with tactile signals. Through real-world experiments, the authors report that this dual-level integration improves task planning success rate and execution precision. Inspect how the tactile-language model's feedback is passed to the planner and how the diffusion controller conditions on tactile signals without altering the base VLA.",
+      "generated_at": "2026-12-29T13:03:44",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7133303946",
+      "title": "Layered Safety: Enhancing Autonomous Collision Avoidance via Multistage CBF Safety Filters",
+      "takeaway": "This method paper presents an end-to-end framework for layered safety filters that perform dynamic collision avoidance using only local perception data. From a robot-centric point cloud, the authors build an occupancy map and synthesize a Poisson safety function (PSF) used as a control barrier function (CBF) in two stages: a predictive safety filter computes optimal safe trajectories satisfying the CBF condition over a finite horizon, and a real-time CBF-based filter refines instantaneous velocity commands tracked by the full-order low-level controller, yielding formal safety guarantees for the full-order system assuming accurate velocity tracking. The authors validate optimality and robustness against traditional single-stage filters via Pareto analysis and demonstrate the method on multiple legged robot platforms in real-world dynamic scenarios. Inspect the tracking assumption and how the PSF is constructed from the occupancy map.",
+      "generated_at": "2026-12-29T13:03:44",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 56 ≥ 40",
+        "Core topics matched: dexterous_multimodal_manipulation",
+        "Specific keywords matched: contact-rich manipulation, motion planning",
+        "Diversity topic: dexterous_multimodal_manipulation",
+        "Detected subtopics: motion_planning",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 56.0 = base 56.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.45315",
+      "historical_paper": null,
+      "core_topics": [
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "motion_planning"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 56.0,
+      "recommendation_utility": 56.0,
+      "days_since_same_subtopic": 12,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.45315v1",
+        "base_id": "2612.45315",
+        "version": 1,
+        "title": "Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation",
+        "authors": [
+          "Francesco Cufino",
+          "Marina Y. Aoyama",
+          "João Moura",
+          "Sethu Vijayakumar"
+        ],
+        "published": "2026-12-28T18:27:09Z",
+        "updated": "2026-12-28T18:27:09Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "Whole-body contact-rich manipulation, in which a robot interacts with an object through multiple contacts along its links, involves intermittent contacts that are difficult to reason about explicitly, making reinforcement learning (RL) a promising approach. However, before and in-between contacts, the robot must often perform contact-free motions around the object. Under sparse rewards, those motions are typically hard to discover, making RL training longer and less reliable. In this work, instead of relying on dense rewards or demonstrations to guide exploration, we propose combining RL and motion planning. We train the policy from a nominal configuration close to contact, which only learns the contact-rich phase, and employ an online planner for the contact-free motions. We introduce a learned external critic to coordinate the two components. This critic evaluates task success for each state under the policy, deciding at runtime when to transition to the planner and defining the robot's target. We validate our framework in simulation on two whole-body planar pushing tasks, where, within the same training budget, it reaches a higher success rate than pure RL and a reset-based baseline, at a lower training cost and more reliably across training runs, and demonstrate it on a real robot.",
+        "abs_url": "https://arxiv.org/abs/2612.45315v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.45315v1",
+        "research_fit": 56,
+        "video_potential": 62,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "contact-rich manipulation",
+          "motion planning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "motion planning"
+            ],
+            "location": "abstract",
+            "points": 7.8
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 14.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Physical robot demonstration",
+            "keywords": [
+              "real robot"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation",
+              "whole-body"
+            ],
+            "location": "title",
+            "points": 18.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Learning policy",
+            "keywords": [
+              "reinforcement learning"
+            ],
+            "location": "title",
+            "points": 14.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 50 ≥ 40",
+        "Core topics matched: humanoid_loco_manipulation",
+        "Specific keywords matched: humanoid locomotion",
+        "Diversity topic: humanoid_loco_manipulation",
+        "Detected subtopics: none",
+        "Personal domain affinity: preferred (+6; matched humanoid)",
+        "recommendation_utility 56.0 = base 50.0 + affinity +6 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.45000",
+      "historical_paper": null,
+      "core_topics": [
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 50.0,
+      "recommendation_utility": 56.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.45000v1",
+        "base_id": "2612.45000",
+        "version": 1,
+        "title": "Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion",
+        "authors": [
+          "Yoonyoung Cho",
+          "Dongjae Moon",
+          "Beomjoon Kim"
+        ],
+        "published": "2026-12-28T15:22:31Z",
+        "updated": "2026-12-28T15:22:31Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "summary": "General-terrain humanoid locomotion requires coordinated control to accommodate diverse terrain constraints, such as elevation changes, obstacles, and overhead clearances. When learning behaviors that satisfy such diverse conditions, two challenges arise: first, conflicting control constraints across terrains can hinder optimization and potentially yield suboptimal behavior; second, the bilateral morphology of humanoids creates redundancy in skill acquisition, as behaviors for contralateral limbs may need to be learned independently despite their underlying symmetry. We present Bi-HAM, a modular architecture that integrates terrain-conditioned network adaptation with bilateral equivariance. A geometry-conditioned router composes layerwise network parameters from learned modules, facilitating parameter reuse across related behaviors and specialization to distinct terrain constraints. We enforce bilateral equivariance by sharing block-level modules across contralateral components and ensuring that routing predictions interchange under reflection. To facilitate training, we additionally develop a procedural terrain generator that combines geometric factors into diverse terrain configurations. Together, the resulting framework accelerates skill acquisition across diverse terrains, with Bi-HAM surpassing the terrain-traversal proficiency of conventional monolithic architectures using one-third as many training interactions. In real-world experiments on a G1 humanoid, the policy succeeds in 73 of 80 isolated-terrain trials (91.25%) across eight terrain categories and five chained-course trials. These results demonstrate efficient learning of versatile humanoid locomotion and transfer to diverse real-world terrain.",
+        "abs_url": "https://arxiv.org/abs/2612.45000v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.45000v1",
+        "research_fit": 50,
+        "video_potential": 50,
+        "matched_topics": [
+          "humanoid_loco_manipulation"
+        ],
+        "matched_keywords": [
+          "humanoid locomotion"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "humanoid locomotion"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "humanoid"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "humanoid"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: humanoid"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 12.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Visually distinctive platform",
+            "keywords": [
+              "humanoid"
+            ],
+            "location": "title",
+            "points": 20.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "locomotion"
+            ],
+            "location": "title",
+            "points": 18.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: IEEE Robotics and Automation Letters",
+        "research_fit 55 ≥ 35",
+        "Core topics matched: humanoid_loco_manipulation, robot_learning_posttraining, dexterous_multimodal_manipulation",
+        "Specific keywords matched: whole-body manipulation, contact-rich manipulation",
+        "Detected subtopics: none",
+        "Personal domain affinity: preferred (+6; matched whole-body manipulation, whole body manipulation)",
+        "recommendation_utility 61.0 = base 55.0 + affinity +6 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7225809382",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7225809382",
+        "openalex_id": "W7225809382",
+        "base_arxiv_id": null,
+        "doi": "10.1109/lra.2026.3752360",
+        "title": "Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation",
+        "authors": [
+          "Manabu Nishiura",
+          "Alexander N. Alspach",
+          "Aykut Özgün Önol"
+        ],
+        "abstract": "Learning robust policies for contact-rich manipulation remains challenging due to the difficulty of collecting demonstrations that adequately capture complex contact transitions and recovery behaviors. Existing imitation learning methods often rely on human teleoperation, which is costly, difficult to scale, and provides limited coverage of rare but critical corrective behaviors. We propose a planner-in-the-loop demonstration synthesis framework that autonomously generates long-horizon, contact-rich manipulation trajectories without teleoperation. Our method couples a global contact-implicit planner for high-level task reasoning with a contact-implicit model predictive controller that enforces dynamic feasibility and systematically injects disturbances during execution. This integration not only ensures physical consistency, but also enables controlled shaping of the training data distribution by generating structured recovery behaviors. In real-world experiments, the distilled policies execute from proprioceptive, visual, and tactile observations, without motion tracking required by direct planner execution. Through simulated and real-world experiments on simple maze, spinner, box pushing and rotating, bimanual lifting, balancing, and whole-body manipulation, we demonstrate that the proposed framework produces feasible and diverse datasets that yield policies capable of robust closed-loop contact interaction. Controlled ablations further show that recovery data improves policy robustness while it expands the effectively demonstrated state coverage; once coverage saturates, additional recovery data can displace nominal supervision and degrade performance, underscoring data-distribution design in contact-rich imitation learning.",
+        "publication_date": "2026-11-11",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.8003000020980835
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.19599999487400055
+          },
+          {
+            "id": "https://openalex.org/T10868",
+            "display_name": "Soft Robotics and Applications",
+            "score": 0.0005000000237487257
+          }
+        ],
+        "cited_by_count": 0,
+        "counts_by_year": [],
+        "fwci": 0.0,
+        "citation_normalized_percentile": 0.0,
+        "referenced_works": [
+          "W1931877416",
+          "W2774527530",
+          "W3016239910",
+          "W3212859977",
+          "W4383109464",
+          "W4385373842",
+          "W4386025948",
+          "W4387994700",
+          "W4396822572",
+          "W4400877404",
+          "W4402354127",
+          "W4403337227",
+          "W4404395459",
+          "W4410879364",
+          "W4411599503",
+          "W4413362619",
+          "W4413917178",
+          "W4413925041",
+          "W4413944835",
+          "W4413945195",
+          "W4413947061",
+          "W4414051096",
+          "W4414079231",
+          "W4415067487",
+          "W4416749157",
+          "W7133226390"
+        ],
+        "related_works": [
+          "W4313121131",
+          "W4406764744",
+          "W4409882904",
+          "W4413925274",
+          "W4414079231",
+          "W4415109351",
+          "W4417314736",
+          "W7135376562",
+          "W7169817357",
+          "W7220973488"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-30T12:06:02",
+        "last_considered_at": "2026-12-29T20:57:48+08:00",
+        "recommended_at": "2026-12-29T20:57:48+08:00",
+        "recommendation_count": 3,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-28T10:10:51",
+        "openalex_url": "https://openalex.org/W7225809382",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3752360",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 55,
+        "video_potential": 41,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "whole-body manipulation",
+          "imitation learning",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "whole-body manipulation"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "whole-body manipulation",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "whole-body manipulation",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, whole-body manipulation, teleoperation"
+          }
+        ],
+        "historical_value_score": 50.6,
+        "historical_score_components": {
+          "research_relevance": 55.0,
+          "recency": 100.0,
+          "normalized_citation": 0.0,
+          "fwci": 0.0,
+          "citation_momentum": null,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 100.0%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 0.00",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "humanoid_loco_manipulation",
+        "robot_learning_posttraining",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 55.0,
+      "recommendation_utility": 61.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W7225809382",
+        "base_id": "openalex:W7225809382",
+        "version": 1,
+        "title": "Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation",
+        "authors": [
+          "Manabu Nishiura",
+          "Alexander N. Alspach",
+          "Aykut Özgün Önol"
+        ],
+        "published": "2026-11-11T00:00:00Z",
+        "updated": "2026-11-11T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Learning robust policies for contact-rich manipulation remains challenging due to the difficulty of collecting demonstrations that adequately capture complex contact transitions and recovery behaviors. Existing imitation learning methods often rely on human teleoperation, which is costly, difficult to scale, and provides limited coverage of rare but critical corrective behaviors. We propose a planner-in-the-loop demonstration synthesis framework that autonomously generates long-horizon, contact-rich manipulation trajectories without teleoperation. Our method couples a global contact-implicit planner for high-level task reasoning with a contact-implicit model predictive controller that enforces dynamic feasibility and systematically injects disturbances during execution. This integration not only ensures physical consistency, but also enables controlled shaping of the training data distribution by generating structured recovery behaviors. In real-world experiments, the distilled policies execute from proprioceptive, visual, and tactile observations, without motion tracking required by direct planner execution. Through simulated and real-world experiments on simple maze, spinner, box pushing and rotating, bimanual lifting, balancing, and whole-body manipulation, we demonstrate that the proposed framework produces feasible and diverse datasets that yield policies capable of robust closed-loop contact interaction. Controlled ablations further show that recovery data improves policy robustness while it expands the effectively demonstrated state coverage; once coverage saturates, additional recovery data can displace nominal supervision and degrade performance, underscoring data-distribution design in contact-rich imitation learning.",
+        "abs_url": "https://doi.org/10.1109/lra.2026.3752360",
+        "pdf_url": "",
+        "research_fit": 55,
+        "video_potential": 41,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_learning_posttraining",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "whole-body manipulation",
+          "imitation learning",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "whole-body manipulation"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "imitation learning"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "whole-body manipulation",
+              "teleoperation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "whole-body manipulation",
+              "teleoperation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, whole-body manipulation, teleoperation"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "rising_recent",
+      "reasons": [
+        "rising_score 89.0 ≥ 55.0",
+        "Robotics context: robot, robotics, manipulation, vision-language-action",
+        "research_fit 45 ≥ 12",
+        "Source restricted to robotics_core (S4210169774)",
+        "Publication age 231 days",
+        "Paper age 231 days; citation velocity uses a 90-day floor",
+        "Smoothed citation velocity 19.37 citations/month",
+        "Field/year normalized citation percentile 1.000",
+        "OpenAlex FWCI 141.00",
+        "Observed snapshot growth 0.738 citations/day",
+        "Detected subtopics: tactile_manipulation",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 89.0 = base 89.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7160832405",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7160832405",
+        "openalex_id": "W7160832405",
+        "base_arxiv_id": "2507.17294",
+        "doi": "10.1109/lra.2026.3692345",
+        "title": "VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback",
+        "authors": [
+          "Jianxin Bi",
+          "Kevin Yuchen Ma",
+          "Ce Hao",
+          "Mike Shou Zheng",
+          "Harold Soh"
+        ],
+        "abstract": "Tactile feedback is generally recognized to be crucial for effective interaction with the physical world. However, state-of-the-art Vision-Language-Action (VLA) models often lack the ability to interpret and use tactile signals, limiting their effectiveness in contact-rich tasks. Incorporating tactile feedback into these systems is challenging due to the absence of large multi-modal datasets. We present VLA-Touch, an approach that enhances generalist robot policies with tactile sensing without fine-tuning the base VLA with tactile data. Our method introduces two key innovations: (1) a pipeline that leverages a pretrained tactile-language model to provide semantic tactile feedback for high-level task planning, and (2) a diffusion-based controller that refines VLA-generated actions with tactile signals for contact-rich manipulation. Through real-world experiments, we demonstrate that our dual-level integration of tactile feedback improves task planning success rate while enhancing execution precision.",
+        "publication_date": "2026-05-11",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9980000257492065
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.0013000000035390258
+          },
+          {
+            "id": "https://openalex.org/T11714",
+            "display_name": "Multimodal Machine Learning Applications",
+            "score": 9.999999747378752e-05
+          }
+        ],
+        "cited_by_count": 147,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 135
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 12
+          }
+        ],
+        "fwci": 141.0031,
+        "citation_normalized_percentile": 0.99992354,
+        "referenced_works": [
+          "W1756292534",
+          "W2151137320",
+          "W2152017481",
+          "W3008303301",
+          "W3041148233",
+          "W4224912544",
+          "W4307079201",
+          "W4323572061",
+          "W4366208220",
+          "W4383108596",
+          "W4385430679",
+          "W4385473486",
+          "W4388327601",
+          "W4390873312",
+          "W4392019819",
+          "W4392901633",
+          "W4399695759",
+          "W4399913003",
+          "W4401415287",
+          "W4402353985",
+          "W4402354011",
+          "W4402354164",
+          "W4402354165",
+          "W4403344670",
+          "W4403364995",
+          "W4404348674",
+          "W4404348677",
+          "W4407759177",
+          "W4409426912",
+          "W4413917725",
+          "W4413925959",
+          "W4414050525",
+          "W4414079054",
+          "W4414674749",
+          "W4414901575",
+          "W4414940030",
+          "W4415037842",
+          "W7122803719",
+          "W7140311487"
+        ],
+        "related_works": [
+          "W7167224584",
+          "W7166692036",
+          "W7166871254",
+          "W7160867151",
+          "W7220470568",
+          "W7138099466",
+          "W7203669296",
+          "W7171513667",
+          "W7203870124"
+        ],
+        "discovery_source": [
+          "rising_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-08-31T08:51:43",
+        "last_considered_at": "2026-12-29T20:57:48+08:00",
+        "recommended_at": "2026-12-29T20:57:48+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-28T10:11:51",
+        "openalex_url": "https://openalex.org/W7160832405",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3692345",
+        "open_access_url": "http://arxiv.org/abs/2507.17294",
+        "pdf_url": "https://arxiv.org/pdf/2507.17294",
+        "research_fit": 45,
+        "video_potential": 32,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "historical_value_score": 79.6,
+        "historical_score_components": {
+          "research_relevance": 45.0,
+          "recency": 100.0,
+          "normalized_citation": 100.0,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 0.1%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 141.00",
+          "近年年均 OpenAlex 引用 73.5（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": 89.0,
+        "rising_score_components": {
+          "research_relevance": 45.0,
+          "citation_velocity": 100.0,
+          "normalized_citation": 100.0,
+          "fwci": 100.0,
+          "observed_growth": 100.0
+        },
+        "rising_score_reasons": [
+          "Robotics context: robot, robotics, manipulation, vision-language-action",
+          "research_fit 45 ≥ 12",
+          "Source restricted to robotics_core (S4210169774)",
+          "Publication age 231 days",
+          "Paper age 231 days; citation velocity uses a 90-day floor",
+          "Smoothed citation velocity 19.37 citations/month",
+          "Field/year normalized citation percentile 1.000",
+          "OpenAlex FWCI 141.00",
+          "Observed snapshot growth 0.738 citations/day"
+        ],
+        "rising_updated_at": "2026-12-28T18:11:28+08:00",
+        "rising_age_days": 231,
+        "rising_citation_velocity": 19.369,
+        "rising_observed_growth": {
+          "recent": {
+            "prior_captured_at": "2026-12-21T17:28:09+08:00",
+            "elapsed_days": 7.03,
+            "citation_delta": 5,
+            "citations_per_day": 0.7112
+          },
+          "approximately_28_day": {
+            "prior_captured_at": "2026-11-30T20:06:37+08:00",
+            "elapsed_days": 27.92,
+            "citation_delta": 22,
+            "citations_per_day": 0.788
+          },
+          "blended_citations_per_day": 0.7381
+        }
+      },
+      "core_topics": [
+        "vla_robot_foundation",
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "tactile_manipulation"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 89.0,
+      "recommendation_utility": 89.0,
+      "days_since_same_subtopic": 11,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2507.17294",
+        "base_id": "2507.17294",
+        "version": 1,
+        "title": "VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback",
+        "authors": [
+          "Jianxin Bi",
+          "Kevin Yuchen Ma",
+          "Ce Hao",
+          "Mike Shou Zheng",
+          "Harold Soh"
+        ],
+        "published": "2026-05-11T00:00:00Z",
+        "updated": "2026-05-11T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Tactile feedback is generally recognized to be crucial for effective interaction with the physical world. However, state-of-the-art Vision-Language-Action (VLA) models often lack the ability to interpret and use tactile signals, limiting their effectiveness in contact-rich tasks. Incorporating tactile feedback into these systems is challenging due to the absence of large multi-modal datasets. We present VLA-Touch, an approach that enhances generalist robot policies with tactile sensing without fine-tuning the base VLA with tactile data. Our method introduces two key innovations: (1) a pipeline that leverages a pretrained tactile-language model to provide semantic tactile feedback for high-level task planning, and (2) a diffusion-based controller that refines VLA-generated actions with tactile signals for contact-rich manipulation. Through real-world experiments, we demonstrate that our dual-level integration of tactile feedback improves task planning success rate while enhancing execution precision.",
+        "abs_url": "https://arxiv.org/abs/2507.17294",
+        "pdf_url": "https://arxiv.org/pdf/2507.17294",
+        "research_fit": 45,
+        "video_potential": 32,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "contact-rich manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "contact-rich manipulation"
+            ],
+            "location": "abstract",
+            "points": 13.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, vision-language-action"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics",
+        "research_fit 18 ≥ 18",
+        "核心方向：humanoid_loco_manipulation",
+        "特定关键词：CBF, control barrier function",
+        "historical_value_score 64.2 ≥ 42.0",
+        "发表于 2026 年",
+        "同领域同年份引用标准化位于前 1.6%",
+        "阅读时效分 100/100（论文年龄 0 年）",
+        "OpenAlex FWCI 11.30",
+        "近年年均 OpenAlex 引用 7.0（无更早窗口可比较）",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-11-16T10:03:40",
+        "Detected subtopics: safety_critical_control",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 64.2 = base 64.2 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7133303946",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7133303946",
+        "openalex_id": "W7133303946",
+        "base_arxiv_id": "2603.00338",
+        "doi": "10.1109/lra.2026.3737045",
+        "title": "Layered Safety: Enhancing Autonomous Collision Avoidance via Multistage CBF Safety Filters",
+        "authors": [
+          "Erina Yamaguchi",
+          "Ryan M. Bena",
+          "Gilbert Bahati",
+          "Aaron D. Ames"
+        ],
+        "abstract": "This paper presents a general end-to-end framework for constructing robust and reliable layered safety filters that can be leveraged to perform dynamic collision avoidance over a broad range of applications using only local perception data. Given a robot-centric point cloud, we begin by constructing an occupancy map which is used to synthesize a Poisson safety function (PSF). The resultant PSF is employed as a control barrier function (CBF) within two distinct safety filtering stages. In the first stage, we propose a predictive safety filter to compute optimal safe trajectories based on nominal potentially-unsafe commands. The resultant short-term plans are constrained to satisfy the CBF condition along a finite prediction horizon. In the second stage, instantaneous velocity commands are further refined by a real-time CBF-based safety filter and tracked by the full-order low-level robot controller. Assuming accurate tracking of velocity commands, we obtain formal guarantees of safety for the full-order system. We validate the optimality and robustness of our multistage architecture, in comparison to traditional single-stage safety filters, via a detailed Pareto analysis. We further demonstrate the effectiveness and generality of our collision avoidance methodology on multiple legged robot platforms across a variety of real-world dynamic scenarios.",
+        "publication_date": "2026-09-22",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10586",
+            "display_name": "Robotic Path Planning Algorithms",
+            "score": 0.9585000276565552
+          },
+          {
+            "id": "https://openalex.org/T10142",
+            "display_name": "Formal Methods in Verification",
+            "score": 0.009600000455975533
+          },
+          {
+            "id": "https://openalex.org/T10191",
+            "display_name": "Robotics and Sensor-Based Localization",
+            "score": 0.004699999932199717
+          }
+        ],
+        "cited_by_count": 7,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 7
+          }
+        ],
+        "fwci": 11.2986,
+        "citation_normalized_percentile": 0.9842553,
+        "referenced_works": [
+          "W2560504659",
+          "W2749680651",
+          "W2925329277",
+          "W3012468020",
+          "W3096210450",
+          "W3136686816",
+          "W3145762295",
+          "W3164515101",
+          "W3180711880",
+          "W3186317065",
+          "W3199400169",
+          "W4205451316",
+          "W4226195072",
+          "W4285102174",
+          "W4382935962",
+          "W4383108357",
+          "W4389317836",
+          "W4389665353",
+          "W4392887407",
+          "W4399436552",
+          "W4401415870",
+          "W4402262072",
+          "W4406548562",
+          "W4406947749",
+          "W4413393832",
+          "W4413394622",
+          "W4414050556",
+          "W4415524403",
+          "W4416749311",
+          "W4417251976",
+          "W7123351089",
+          "W7123356763"
+        ],
+        "related_works": [
+          "W4400727413",
+          "W4401415361",
+          "W4417081043",
+          "W7082655031",
+          "W7134826228",
+          "W7155562108",
+          "W7161581163",
+          "W7163003341",
+          "W7212046766",
+          "W7213286385"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-11-09T10:08:10",
+        "last_considered_at": "2026-12-29T20:57:48+08:00",
+        "recommended_at": "2026-12-29T20:57:48+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-11-16T10:03:40",
+        "openalex_url": "https://openalex.org/W7133303946",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3737045",
+        "open_access_url": "https://arxiv.org/abs/2603.00338",
+        "pdf_url": "https://arxiv.org/pdf/2603.00338",
+        "research_fit": 18,
+        "video_potential": 24,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "legged robot",
+          "CBF",
+          "control barrier function"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "legged robot"
+            ],
+            "location": "abstract",
+            "points": 6.4
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "CBF",
+              "control barrier function"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics"
+          }
+        ],
+        "historical_value_score": 64.2,
+        "historical_score_components": {
+          "research_relevance": 18.0,
+          "recency": 100.0,
+          "normalized_citation": 98.4,
+          "fwci": 100.0,
+          "citation_momentum": 35.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 1.6%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 11.30",
+          "近年年均 OpenAlex 引用 7.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [
+        "safety_critical_control"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 64.2,
+      "recommendation_utility": 64.2,
+      "days_since_same_subtopic": 10,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2603.00338",
+        "base_id": "2603.00338",
+        "version": 1,
+        "title": "Layered Safety: Enhancing Autonomous Collision Avoidance via Multistage CBF Safety Filters",
+        "authors": [
+          "Erina Yamaguchi",
+          "Ryan M. Bena",
+          "Gilbert Bahati",
+          "Aaron D. Ames"
+        ],
+        "published": "2026-09-22T00:00:00Z",
+        "updated": "2026-09-22T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "This paper presents a general end-to-end framework for constructing robust and reliable layered safety filters that can be leveraged to perform dynamic collision avoidance over a broad range of applications using only local perception data. Given a robot-centric point cloud, we begin by constructing an occupancy map which is used to synthesize a Poisson safety function (PSF). The resultant PSF is employed as a control barrier function (CBF) within two distinct safety filtering stages. In the first stage, we propose a predictive safety filter to compute optimal safe trajectories based on nominal potentially-unsafe commands. The resultant short-term plans are constrained to satisfy the CBF condition along a finite prediction horizon. In the second stage, instantaneous velocity commands are further refined by a real-time CBF-based safety filter and tracked by the full-order low-level robot controller. Assuming accurate tracking of velocity commands, we obtain formal guarantees of safety for the full-order system. We validate the optimality and robustness of our multistage architecture, in comparison to traditional single-stage safety filters, via a detailed Pareto analysis. We further demonstrate the effectiveness and generality of our collision avoidance methodology on multiple legged robot platforms across a variety of real-world dynamic scenarios.",
+        "abs_url": "https://arxiv.org/abs/2603.00338",
+        "pdf_url": "https://arxiv.org/pdf/2603.00338",
+        "research_fit": 18,
+        "video_potential": 24,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "legged robot",
+          "CBF",
+          "control barrier function"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "legged robot"
+            ],
+            "location": "abstract",
+            "points": 6.4
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "CBF",
+              "control barrier function"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}

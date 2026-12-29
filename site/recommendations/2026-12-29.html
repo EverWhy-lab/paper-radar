@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A personal daily shortlist of robotics papers selected by transparent rules.">
+  <title>Paper Radar — 2026-12-29</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/reader.css">
+</head>
+<body data-repo="EverWhy-lab/paper-radar">
+  <header class="site-header">
+    <div class="shell header-row">
+      <div class="title-block">
+        <h1>Paper Radar</h1>
+        <p class="header-updated">2026-12-29 20:57</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <div class="navigation-row">
+      <div class="nav-left">
+        <a class="favorites-link" href="../history.html">History</a>
+        <a class="favorites-link" href="../favorites.html">Favorites</a>
+        <button type="button" class="sync-button" id="sync-feedback" hidden>同步反馈</button>
+        <span class="dismiss-hint" id="sync-hint" role="status"></span>
+      </div>
+    </div>
+
+    <section class="recommendations" aria-label="Today's selected papers">
+      <article class="paper-card" id="arxiv:2612.45315" data-paper-id="arxiv:2612.45315" data-category="frontier_recent">
+        <div class="card-topline">
+          <span class="category category--frontier_recent">前沿新论文</span>
+          <span class="arxiv-id">2612.45315v1</span>
+        </div>
+        <h3>Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation</h3>
+        <p class="authors">Francesco Cufino, Marina Y. Aoyama, João Moura, Sethu Vijayakumar</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-12-29 02:27 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO</span>
+<span><b>Reading focus</b> motion_planning</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This method paper addresses whole-body contact-rich manipulation, where sparse rewards make contact-free motions around an object hard to discover and slow RL training. The authors train a policy only for the contact-rich phase from a nominal configuration near contact, use an online motion planner for contact-free motions, and introduce a learned external critic that evaluates task success under the policy to decide at runtime when to switch to the planner and what target to set. In simulation on two whole-body planar pushing tasks, the framework reaches a higher success rate than pure RL and a reset-based baseline within the same training budget, at lower training cost and more reliably across runs, and is demonstrated on a real robot. Inspect how the critic&#39;s success evaluation and switching rule are trained and how planner targets are defined.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 前沿新论文</span>
+            <span><b>Core topics</b> Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Subtopics</b> motion_planning</span><span><b>Utility</b> 56.0 (base 56.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+          </div>
+          <ul>
+<li>research_fit 56 ≥ 40</li><li>Core topics matched: dexterous_multimodal_manipulation</li><li>Specific keywords matched: contact-rich manipulation, motion planning</li><li>Diversity topic: dexterous_multimodal_manipulation</li><li>Detected subtopics: motion_planning</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 56.0 = base 56.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Whole-body contact-rich manipulation, in which a robot interacts with an object through multiple contacts along its links, involves intermittent contacts that are difficult to reason about explicitly, making reinforcement learning (RL) a promising approach. However, before and in-between contacts, the robot must often perform contact-free motions around the object. Under sparse rewards, those motions are typically hard to discover, making RL training longer and less reliable. In this work, instead of relying on dense rewards or demonstrations to guide exploration, we propose combining RL and motion planning. We train the policy from a nominal configuration close to contact, which only learns the contact-rich phase, and employ an online planner for the contact-free motions. We introduce a learned external critic to coordinate the two components. This critic evaluates task success for each state under the policy, deciding at runtime when to transition to the planner and defining the robot&#39;s target. We validate our framework in simulation on two whole-body planar pushing tasks, where, within the same training budget, it reaches a higher success rate than pure RL and a reset-based baseline, at a lower training cost and more reliably across training runs, and demonstrate it on a real robot.</p></details>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.45315v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.45315v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.45315" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.45315" data-title="Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.45315" data-title="Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="arxiv:2612.45000" data-paper-id="arxiv:2612.45000" data-category="frontier_recent">
+        <div class="card-topline">
+          <span class="category category--frontier_recent">前沿新论文</span>
+          <span class="arxiv-id">2612.45000v1</span>
+        </div>
+        <h3>Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion</h3>
+        <p class="authors">Yoonyoung Cho, Dongjae Moon, Beomjoon Kim</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-12-28 23:22 Asia/Shanghai</span>
+          <span><b>Categories</b> cs.RO, cs.AI, cs.LG</span>
+        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This method paper targets general-terrain humanoid locomotion, where conflicting terrain constraints hinder optimization and bilateral morphology creates redundant skill learning. Bi-HAM combines terrain-conditioned network adaptation with bilateral equivariance: a geometry-conditioned router composes layerwise parameters from learned modules for parameter reuse and terrain specialization, while block-level modules are shared across contralateral components and routing predictions interchange under reflection. A procedural terrain generator combines geometric factors into diverse configurations. The authors report that Bi-HAM surpasses conventional monolithic architectures using one-third as many training interactions, and on a G1 humanoid succeeds in 73 of 80 isolated-terrain trials (91.25%) across eight terrain categories plus five chained-course trials. Inspect how equivariance is enforced in routing and how the terrain generator&#39;s factors map to real terrain.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 前沿新论文</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Utility</b> 56.0 (base 50.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+          </div>
+          <ul>
+<li>research_fit 50 ≥ 40</li><li>Core topics matched: humanoid_loco_manipulation</li><li>Specific keywords matched: humanoid locomotion</li><li>Diversity topic: humanoid_loco_manipulation</li><li>Detected subtopics: none</li><li>Personal domain affinity: preferred (+6; matched humanoid)</li><li>recommendation_utility 56.0 = base 50.0 + affinity +6 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>General-terrain humanoid locomotion requires coordinated control to accommodate diverse terrain constraints, such as elevation changes, obstacles, and overhead clearances. When learning behaviors that satisfy such diverse conditions, two challenges arise: first, conflicting control constraints across terrains can hinder optimization and potentially yield suboptimal behavior; second, the bilateral morphology of humanoids creates redundancy in skill acquisition, as behaviors for contralateral limbs may need to be learned independently despite their underlying symmetry. We present Bi-HAM, a modular architecture that integrates terrain-conditioned network adaptation with bilateral equivariance. A geometry-conditioned router composes layerwise network parameters from learned modules, facilitating parameter reuse across related behaviors and specialization to distinct terrain constraints. We enforce bilateral equivariance by sharing block-level modules across contralateral components and ensuring that routing predictions interchange under reflection. To facilitate training, we additionally develop a procedural terrain generator that combines geometric factors into diverse terrain configurations. Together, the resulting framework accelerates skill acquisition across diverse terrains, with Bi-HAM surpassing the terrain-traversal proficiency of conventional monolithic architectures using one-third as many training interactions. In real-world experiments on a G1 humanoid, the policy succeeds in 73 of 80 isolated-terrain trials (91.25%) across eight terrain categories and five chained-course trials. These results demonstrate efficient learning of versatile humanoid locomotion and transfer to diverse real-world terrain.</p></details>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.45000v1" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.45000v1" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a href="https://arxiv.org/bibtex/2612.45000" target="_blank" rel="noopener noreferrer">BibTeX</a>
+        </div>
+        <button type="button" class="save-button" data-paper-id="arxiv:2612.45000" data-title="Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="arxiv:2612.45000" data-title="Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7225809382" data-paper-id="openalex:W7225809382" data-category="journal_recent">
+        <div class="card-topline">
+          <span class="category category--journal_recent">期刊新论文</span>
+          <span class="arxiv-id">W7225809382</span>
+        </div>
+        <h3>Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation</h3>
+        <p class="authors">Manabu Nishiura, Alexander N. Alspach, Aykut Özgün Önol</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-11-11</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This method paper addresses the difficulty of collecting demonstrations that capture contact transitions and recovery behaviors for contact-rich manipulation imitation learning. Plan-to-Clone is a planner-in-the-loop demonstration synthesis framework that couples a global contact-implicit planner for high-level task reasoning with a contact-implicit model predictive controller that enforces dynamic feasibility and injects disturbances during execution, shaping the training data distribution with structured recovery behaviors. Distilled policies execute from proprioceptive, visual, and tactile observations without motion tracking, and are evaluated in simulated and real-world experiments on maze, spinner, box pushing and rotating, bimanual lifting, balancing, and whole-body manipulation. Ablations report that recovery data improves robustness and expands demonstrated state coverage, but once coverage saturates, additional recovery data can displace nominal supervision and degrade performance. Inspect the disturbance injection scheme and the coverage-versus-supervision trade-off.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 期刊新论文</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation, Robot Learning &amp; Policy Post-Training, Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Utility</b> 61.0 (base 55.0)</span>            <span><b>Domain affinity</b> preferred (+6)</span>
+<span><b>OpenAlex citations</b> 0</span>          </div>
+          <ul>
+<li>期刊新论文: IEEE Robotics and Automation Letters</li><li>research_fit 55 ≥ 35</li><li>Core topics matched: humanoid_loco_manipulation, robot_learning_posttraining, dexterous_multimodal_manipulation</li><li>Specific keywords matched: whole-body manipulation, contact-rich manipulation</li><li>Detected subtopics: none</li><li>Personal domain affinity: preferred (+6; matched whole-body manipulation, whole body manipulation)</li><li>recommendation_utility 61.0 = base 55.0 + affinity +6 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Learning robust policies for contact-rich manipulation remains challenging due to the difficulty of collecting demonstrations that adequately capture complex contact transitions and recovery behaviors. Existing imitation learning methods often rely on human teleoperation, which is costly, difficult to scale, and provides limited coverage of rare but critical corrective behaviors. We propose a planner-in-the-loop demonstration synthesis framework that autonomously generates long-horizon, contact-rich manipulation trajectories without teleoperation. Our method couples a global contact-implicit planner for high-level task reasoning with a contact-implicit model predictive controller that enforces dynamic feasibility and systematically injects disturbances during execution. This integration not only ensures physical consistency, but also enables controlled shaping of the training data distribution by generating structured recovery behaviors. In real-world experiments, the distilled policies execute from proprioceptive, visual, and tactile observations, without motion tracking required by direct planner execution. Through simulated and real-world experiments on simple maze, spinner, box pushing and rotating, bimanual lifting, balancing, and whole-body manipulation, we demonstrate that the proposed framework produces feasible and diverse datasets that yield policies capable of robust closed-loop contact interaction. Controlled ablations further show that recovery data improves policy robustness while it expands the effectively demonstrated state coverage; once coverage saturates, additional recovery data can displace nominal supervision and degrade performance, underscoring data-distribution design in contact-rich imitation learning.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7225809382" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://doi.org/10.1109/lra.2026.3752360" target="_blank" rel="noopener noreferrer">DOI</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7225809382" data-title="Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7225809382" data-title="Plan-to-Clone: Planning-Driven Data Distribution Design for Contact-Rich Manipulation" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7160832405" data-paper-id="openalex:W7160832405" data-category="rising_recent">
+        <div class="card-topline">
+          <span class="category category--rising_recent">近期升温</span>
+          <span class="arxiv-id">W7160832405</span>
+        </div>
+        <h3>VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback</h3>
+        <p class="authors">Jianxin Bi, Kevin Yuchen Ma, Ce Hao, Mike Shou Zheng, Harold Soh</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-05-11</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> tactile_manipulation</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This method paper addresses the limited ability of Vision-Language-Action (VLA) models to interpret and use tactile signals in contact-rich tasks, attributing the gap to the absence of large multi-modal datasets. VLA-Touch enhances generalist robot policies with tactile sensing without fine-tuning the base VLA on tactile data, using a pipeline that leverages a pretrained tactile-language model to provide semantic tactile feedback for high-level task planning and a diffusion-based controller that refines VLA-generated actions with tactile signals. Through real-world experiments, the authors report that this dual-level integration improves task planning success rate and execution precision. Inspect how the tactile-language model&#39;s feedback is passed to the planner and how the diffusion controller conditions on tactile signals without altering the base VLA.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 近期升温</span>
+            <span><b>Core topics</b> VLA &amp; Robot Foundation Models, Dexterous &amp; Multimodal Manipulation</span>
+<span><b>Subtopics</b> tactile_manipulation</span><span><b>Utility</b> 89.0 (base 89.0)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 147</span>            <span><b>Rising score</b> 89.0</span>
+            <span><b>Paper age</b> 231 days</span>
+            <span><b>Citation percentile</b> 1.000</span>
+            <span><b>FWCI</b> 141.00</span>
+            <span><b>Citation velocity</b> 19.37 citations/month</span>
+            <span><b>Observed growth</b> 0.738 citations/day</span>
+          </div>
+          <ul>
+<li>rising_score 89.0 ≥ 55.0</li><li>Robotics context: robot, robotics, manipulation, vision-language-action</li><li>research_fit 45 ≥ 12</li><li>Source restricted to robotics_core (S4210169774)</li><li>Publication age 231 days</li><li>Paper age 231 days; citation velocity uses a 90-day floor</li><li>Smoothed citation velocity 19.37 citations/month</li><li>Field/year normalized citation percentile 1.000</li><li>OpenAlex FWCI 141.00</li><li>Observed snapshot growth 0.738 citations/day</li><li>Detected subtopics: tactile_manipulation</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 89.0 = base 89.0 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>Tactile feedback is generally recognized to be crucial for effective interaction with the physical world. However, state-of-the-art Vision-Language-Action (VLA) models often lack the ability to interpret and use tactile signals, limiting their effectiveness in contact-rich tasks. Incorporating tactile feedback into these systems is challenging due to the absence of large multi-modal datasets. We present VLA-Touch, an approach that enhances generalist robot policies with tactile sensing without fine-tuning the base VLA with tactile data. Our method introduces two key innovations: (1) a pipeline that leverages a pretrained tactile-language model to provide semantic tactile feedback for high-level task planning, and (2) a diffusion-based controller that refines VLA-generated actions with tactile signals for contact-rich manipulation. Through real-world experiments, we demonstrate that our dual-level integration of tactile feedback improves task planning success rate while enhancing execution precision.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7160832405" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2507.17294" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2507.17294" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3692345" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2507.17294" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7160832405" data-title="VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7160832405" data-title="VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+      <article class="paper-card" id="openalex:W7133303946" data-paper-id="openalex:W7133303946" data-category="high_impact_historical">
+        <div class="card-topline">
+          <span class="category category--high_impact_historical">领域内高影响力</span>
+          <span class="arxiv-id">W7133303946</span>
+        </div>
+        <h3>Layered Safety: Enhancing Autonomous Collision Avoidance via Multistage CBF Safety Filters</h3>
+        <p class="authors">Erina Yamaguchi, Ryan M. Bena, Gilbert Bahati, Aaron D. Ames</p>
+        <div class="metadata">
+          <span><b>Published</b> 2026-09-22</span>
+<span><b>Source</b> IEEE Robotics and Automation Letters</span><span><b>Reading focus</b> safety_critical_control</span>        </div>
+        <div class="card-guide">
+          <p class="guide-tag">Takeaway</p>
+          <p>This method paper presents an end-to-end framework for layered safety filters that perform dynamic collision avoidance using only local perception data. From a robot-centric point cloud, the authors build an occupancy map and synthesize a Poisson safety function (PSF) used as a control barrier function (CBF) in two stages: a predictive safety filter computes optimal safe trajectories satisfying the CBF condition over a finite horizon, and a real-time CBF-based filter refines instantaneous velocity commands tracked by the full-order low-level controller, yielding formal safety guarantees for the full-order system assuming accurate velocity tracking. The authors validate optimality and robustness against traditional single-stage filters via Pareto analysis and demonstrate the method on multiple legged robot platforms in real-world dynamic scenarios. Inspect the tracking assumption and how the PSF is constructed from the occupancy map.</p>
+        </div>
+        <details class="selection-diagnostics">
+          <summary>Why selected</summary>
+          <div class="diagnostic-grid">
+            <span><b>Category</b> 领域内高影响力</span>
+            <span><b>Core topics</b> Humanoid &amp; Whole-Body Loco-Manipulation</span>
+<span><b>Subtopics</b> safety_critical_control</span><span><b>Utility</b> 64.2 (base 64.2)</span>            <span><b>Domain affinity</b> neutral (+0)</span>
+<span><b>OpenAlex citations</b> 7</span>          </div>
+          <ul>
+<li>机器人语境：robot, robotic, robotics</li><li>research_fit 18 ≥ 18</li><li>核心方向：humanoid_loco_manipulation</li><li>特定关键词：CBF, control barrier function</li><li>historical_value_score 64.2 ≥ 42.0</li><li>发表于 2026 年</li><li>同领域同年份引用标准化位于前 1.6%</li><li>阅读时效分 100/100（论文年龄 0 年）</li><li>OpenAlex FWCI 11.30</li><li>近年年均 OpenAlex 引用 7.0（无更早窗口可比较）</li><li>标题或摘要命中可配置的方法类信号</li><li>元数据完整度 100%</li><li>影响力元数据更新于 2026-11-16T10:03:40</li><li>Detected subtopics: safety_critical_control</li><li>Personal domain affinity: neutral (+0)</li><li>recommendation_utility 64.2 = base 64.2 + affinity +0 + redundancy -0</li>          </ul>
+        </details>
+        <details class="abstract"><summary>Original abstract</summary><p>This paper presents a general end-to-end framework for constructing robust and reliable layered safety filters that can be leveraged to perform dynamic collision avoidance over a broad range of applications using only local perception data. Given a robot-centric point cloud, we begin by constructing an occupancy map which is used to synthesize a Poisson safety function (PSF). The resultant PSF is employed as a control barrier function (CBF) within two distinct safety filtering stages. In the first stage, we propose a predictive safety filter to compute optimal safe trajectories based on nominal potentially-unsafe commands. The resultant short-term plans are constrained to satisfy the CBF condition along a finite prediction horizon. In the second stage, instantaneous velocity commands are further refined by a real-time CBF-based safety filter and tracked by the full-order low-level robot controller. Assuming accurate tracking of velocity commands, we obtain formal guarantees of safety for the full-order system. We validate the optimality and robustness of our multistage architecture, in comparison to traditional single-stage safety filters, via a detailed Pareto analysis. We further demonstrate the effectiveness and generality of our collision avoidance methodology on multiple legged robot platforms across a variety of real-world dynamic scenarios.</p></details>
+        <div class="actions">
+<a href="https://openalex.org/W7133303946" target="_blank" rel="noopener noreferrer">OpenAlex</a><a href="https://arxiv.org/abs/2603.00338" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2603.00338" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.1109/lra.2026.3737045" target="_blank" rel="noopener noreferrer">DOI</a><a href="https://arxiv.org/bibtex/2603.00338" target="_blank" rel="noopener noreferrer">BibTeX</a>        </div>
+        <button type="button" class="save-button" data-paper-id="openalex:W7133303946" data-title="Layered Safety: Enhancing Autonomous Collision Avoidance via Multistage CBF Safety Filters" aria-pressed="false" aria-label="Save to favorites" title="收藏这篇论文；点击同步并提交打开的 issue 后保存到收藏夹，再点一次可撤销本设备收藏">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <span class="dismiss-label">Save</span>
+        </button>
+        <button type="button" class="dismiss-button" data-paper-id="openalex:W7133303946" data-title="Layered Safety: Enhancing Autonomous Collision Avoidance via Multistage CBF Safety Filters" aria-pressed="false" aria-label="Mark as not relevant" title="标记不相关；点击同步并提交打开的 issue 后永久生效，再点一次可撤销本设备标记">
+          <svg class="dismiss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+          <span class="dismiss-label">Not Relevant</span>
+        </button>
+        <span class="dismiss-hint" role="status"></span>
+      </article>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var repo = document.body.getAttribute("data-repo") || "";
+      function readList(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; }
+      }
+      function writeList(key, list) {
+        localStorage.setItem(key, JSON.stringify(list));
+      }
+      function pendingItems() {
+        return readList("paper-radar-pending");
+      }
+      function filledKey(type) {
+        return type === "favorite" ? "paper-radar-favorited" : "paper-radar-dismissed";
+      }
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".dismiss-button, .save-button"));
+      function markFilled(button) {
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+      }
+      function clearFilled(button) {
+        button.classList.remove("active");
+        button.setAttribute("aria-pressed", "false");
+      }
+      function showHint(hint, text) {
+        if (!hint) { return; }
+        hint.textContent = text;
+        hint.classList.add("show");
+        clearTimeout(hint._hintTimer);
+        hint._hintTimer = setTimeout(function () {
+          hint.classList.remove("show");
+        }, 2600);
+      }
+      var syncButton = document.getElementById("sync-feedback");
+      var syncHint = document.getElementById("sync-hint");
+      function refreshSync() {
+        var count = pendingItems().length;
+        if (syncButton) {
+          syncButton.hidden = count === 0;
+          syncButton.textContent = "同步反馈 (" + count + ")";
+        }
+      }
+      function typeOf(button) {
+        return button.classList.contains("save-button") ? "favorite" : "not-interested";
+      }
+      buttons.forEach(function (button) {
+        var type = typeOf(button);
+        var id = button.getAttribute("data-paper-id");
+        if (readList(filledKey(type)).indexOf(id) !== -1) {
+          markFilled(button);
+        }
+      });
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var type = typeOf(button);
+          var id = button.getAttribute("data-paper-id");
+          var title = button.getAttribute("data-title") || "";
+          var list = readList(filledKey(type));
+          var items = pendingItems();
+          var hint = button.parentElement.querySelector(".dismiss-hint");
+          if (button.classList.contains("active")) {
+            clearFilled(button);
+            var index = list.indexOf(id);
+            if (index !== -1) {
+              list.splice(index, 1);
+              writeList(filledKey(type), list);
+            }
+            items = items.filter(function (item) {
+              return !(item.id === id && item.type === type);
+            });
+            writeList("paper-radar-pending", items);
+            showHint(hint, "已撤销本设备标记");
+            refreshSync();
+            return;
+          }
+          markFilled(button);
+          if (list.indexOf(id) === -1) {
+            list.push(id);
+            writeList(filledKey(type), list);
+          }
+          if (!items.some(function (item) { return item.id === id && item.type === type; })) {
+            items.push({ id: id, type: type, title: title });
+            writeList("paper-radar-pending", items);
+          }
+          showHint(hint, type === "favorite" ? "已收藏 · 点击「同步反馈」后保存" : "已标记 · 点击「同步反馈」后提交");
+          refreshSync();
+        });
+      });
+      if (syncButton) {
+        syncButton.addEventListener("click", function () {
+          var items = pendingItems();
+          if (items.length === 0 || !repo) { return; }
+          var lines = items.map(function (item) {
+            return item.type + " " + item.id + " — " + item.title;
+          });
+          var url = "https://github.com/" + repo + "/issues/new?title=" +
+            encodeURIComponent("feedback: batch") +
+            "&body=" + encodeURIComponent(lines.join("\n") + "\n\nThis issue is created automatically by the paper page.");
+          writeList("paper-radar-pending", []);
+          refreshSync();
+          window.open(url, "_blank", "noopener");
+          showHint(syncHint, "已打开提交页面，提交后生效");
+        });
+      }
+      refreshSync();
+    })();
+  </script>
+</body>
+</html>
