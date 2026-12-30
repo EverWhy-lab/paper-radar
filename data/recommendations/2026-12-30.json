@@ -1,0 +1,1243 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T20:09:45+08:00",
+  "mode": "incremental",
+  "candidate_count": 3522,
+  "historical_candidate_count": 943,
+  "recommendation_count": 4,
+  "category_counts": {
+    "frontier_recent": 1,
+    "high_impact_historical": 1,
+    "journal_recent": 2,
+    "model_based_recent": 0,
+    "review_knowledge_map": 0,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.46574",
+      "title": "RegICL: In-Context Robot Learning with Region-Level Retrieval",
+      "takeaway": "RegICL targets in-context robot policies that retrieve demonstrations without parameter updates, where whole-image retrieval does not indicate which object to manipulate or where it is. The method adds object bounding boxes to a retrieval-augmented vision-language-action policy in two ways: box-aware retrieval ranks demonstrations by image and box distance, and text boxes supply object locations in the policy input. On held-out LIBERO tasks and position-randomised scenes with duplicate targets and similar distractors, ground-truth boxes raise success over an image-only baseline from 1.9% to 15.5% with seven or eight objects and from 10.0% to 24.3% with four. Text boxes bring most of the gain, and box-aware retrieval helps the policy contact the correct object first; RegICL outperforms fine-tuning only in more cluttered scenes, and boxes do not improve success in fixed layouts.",
+      "generated_at": "2026-12-30T12:15:18",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W7163866158",
+      "title": "Task Editing for Generalizable 3D Visuomotor Policy Learning",
+      "takeaway": "Task-Edit addresses the cost of collecting large-scale real-world demonstrations for 3D visuomotor policies, noting that existing object-centric transformations such as varying object poses or scales largely preserve the original scene structure and skill sequence. The framework decomposes a task into scene, skill, and object components and flexibly recombines them to generate diverse trajectories from a task-centric editing perspective. The authors evaluate it in real-world and simulated experiments and claim three advantages: improved 3D visuomotor policies across tasks and robot embodiments, improved generalization across scenario setups, and applicability to scenarios difficult to collect in the real world, including disturbance resistance, obstacle avoidance, and cluttered scenes. The abstract reports no quantitative results, so the stated claims should be read as author-reported.",
+      "generated_at": "2026-12-30T12:15:18",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W4416097723",
+      "title": "A tactile-informed bi-level framework with complementary motion-contact planning and tracking for robust model-based in-hand manipulation",
+      "takeaway": "This work addresses model-based dexterous in-hand manipulation, where multiple fingers dynamically make and break contact and where modeling errors and limited sensing still limit real-world use. The proposed bi-level framework uses contact-implicit model predictive control at the high level to jointly generate reference finger motions and contacts for online reactive planning and disturbance recovery, while a low level concurrently tracks these references through a hand force-motion model and tactile feedback to compensate for modeling errors. The authors describe complementarity as subsystem decomposition into a slow optimization-based planning layer and a fast tactile-reactive control layer, plus functional decomposition combining task-level optimality with contact-level stability. Experiments are reported to outperform existing model-based methods in accuracy and robustness, support online replanning during execution, and complete challenging real-world tasks under external disturbances and modeling uncertainties.",
+      "generated_at": "2026-12-30T12:15:18",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W4401414436",
+      "title": "Sim-to-Real Learning for Humanoid Box Loco-Manipulation",
+      "takeaway": "This work proposes a learning-based approach to box loco-manipulation for a humanoid robot, framed as challenging because whole-body coordination is needed to lift boxes of varying weight, position, and orientation while maintaining balance. The authors present a sim-to-real reinforcement learning approach for training general box pickup and carrying skills for the bipedal robot Digit, with reward functions designed to produce desired box interactions while valuing balance and gait quality. Learned skills are combined into a full system for moving boxes from one table to another with a variety of sizes, weights, and initial configurations. The abstract reports quantitative simulation results and successful sim-to-real transfer on Digit, and states that this is, to the authors' knowledge, the first demonstration of a learned controller for such a task on real-world hardware.",
+      "generated_at": "2026-12-30T12:15:18",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 64 ≥ 40",
+        "Core topics matched: vla_robot_foundation, robot_learning_posttraining",
+        "Specific keywords matched: vision-language-action",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 64.0 = base 64.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.46574",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 64.0,
+      "recommendation_utility": 64.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.46574v1",
+        "base_id": "2612.46574",
+        "version": 1,
+        "title": "RegICL: In-Context Robot Learning with Region-Level Retrieval",
+        "authors": [
+          "Ningwei Bai",
+          "Zonghao Yan",
+          "Jiarui Li",
+          "Liuhaichen Yang",
+          "Bojun Long",
+          "Hanbo Ma",
+          "Yi Dong",
+          "Zezhi Tang"
+        ],
+        "published": "2026-12-29T13:22:13Z",
+        "updated": "2026-12-29T13:22:13Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "summary": "In-context robot policies adapt to new tasks by conditioning on retrieved demonstrations, without parameter updates. Whole-image retrieval, however, does not indicate which object to manipulate or where it is. We present RegICL, which adds object bounding boxes to a retrieval-augmented vision-language-action policy in two ways: box-aware retrieval ranks demonstrations by image and box distance, and text boxes give the object locations in the policy input. We evaluate on held-out tasks in LIBERO and in position-randomised scenes with duplicate targets and similar distractors. With ground-truth boxes, RegICL raises success over an image-only baseline from 1.9% to 15.5% in scenes with seven or eight objects and from 10.0% to 24.3% in scenes with four. Text boxes bring most of this gain, and box-aware retrieval helps the policy contact the correct object first. RegICL outperforms fine-tuning only in the more cluttered scenes, and boxes do not improve success in fixed layouts.",
+        "abs_url": "https://arxiv.org/abs/2612.46574v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.46574v1",
+        "research_fit": 64,
+        "video_potential": 16,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "robot learning"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action"
+            ],
+            "location": "abstract",
+            "points": 15.6
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "robot learning"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robot learning",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robot learning",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robot learning, vision-language-action"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 16.0
+          }
+        ]
+      }
+    },
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: IEEE Robotics and Automation Letters",
+        "research_fit 42 ≥ 35",
+        "Core topics matched: world_model_embodied_reasoning, robot_learning_posttraining",
+        "Specific keywords matched: long-horizon manipulation, visuomotor policy",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0)",
+        "recommendation_utility 42.0 = base 42.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W7163866158",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W7163866158",
+        "openalex_id": "W7163866158",
+        "base_arxiv_id": "2606.07012",
+        "doi": "10.1109/lra.2026.3752295",
+        "title": "Task Editing for Generalizable 3D Visuomotor Policy Learning",
+        "authors": [
+          "Jian-Jian Jiang",
+          "Yihan Yang",
+          "Lan Wei",
+          "Yuming Luo",
+          "Xiao-Ming Wu",
+          "Xuhang Chen",
+          "Bin Fan",
+          "Dandan Zhang",
+          "Wei-Shi Zheng"
+        ],
+        "abstract": "3D visuomotor policies offer a promising direction for complex robotic manipulation, as depth maps and point clouds provide rich geometric information for spatial reasoning. However, their success often depends on large-scale real-world demonstrations, which are costly and time-consuming to collect. Towards this end, existing methods commonly use demonstration generation strategies to improve the data efficiency by applying object-centric transformations to human-collected demonstrations, including varying object poses or scales. While effective for local variation, these transformations largely preserve the original scene structure and skill sequence, limiting their ability to synthesize diverse scene-skill-object combinations for complex tasks. In this paper, we propose Task-Edit, a novel demonstration generation framework that generates diverse trajectories from a task-centric editing perspective. The key insight of Task-Edit is to decompose a task into scene, skill, and object components, and flexibly recombine them. In this way, Task-Edit enables scalable demonstration generation and significantly improves generalization for long-horizon manipulation tasks. We evaluate Task-Edit through extensive real-world and simulated experiments and demonstrate three advantages: (1) Effectiveness: Task-Edit significantly improves 3D visuomotor policies across various tasks and robot embodiments. (2) Generalizability: Task-Edit improves model generalization across different scenario setups. (3) Applicability: Task-Edit enables models to handle scenarios that are difficult to collect in the real world, including disturbance resistance, obstacle avoidance, and cluttered scenes.",
+        "publication_date": "2026-11-11",
+        "publication_year": 2026,
+        "source_name": "IEEE Robotics and Automation Letters",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9262999892234802
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.0722000002861023
+          },
+          {
+            "id": "https://openalex.org/T11307",
+            "display_name": "Domain Adaptation and Few-Shot Learning",
+            "score": 9.999999747378752e-05
+          }
+        ],
+        "cited_by_count": 4,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 4
+          }
+        ],
+        "fwci": 4.1779,
+        "citation_normalized_percentile": 0.93356884,
+        "referenced_works": [
+          "W2562836854",
+          "W2950642167",
+          "W3092442149",
+          "W4297812239",
+          "W4367663367",
+          "W4385403811",
+          "W4386384908",
+          "W4387994700",
+          "W4399695759",
+          "W4401307635",
+          "W4401414450",
+          "W4402346185",
+          "W4402354045",
+          "W4402754209",
+          "W4402952516",
+          "W4404307047",
+          "W4404307539",
+          "W4404355685",
+          "W4404988890",
+          "W4405172866",
+          "W4413144615",
+          "W4413925041",
+          "W4414051108",
+          "W4414079054",
+          "W4414079207",
+          "W4414940256",
+          "W4415101881",
+          "W4417277881",
+          "W6948051293",
+          "W7117119573",
+          "W7117125623",
+          "W7143380617",
+          "W7204797072"
+        ],
+        "related_works": [
+          "W4400024954",
+          "W4402354045",
+          "W4414051108",
+          "W4414079207",
+          "W4416258275",
+          "W6948051293",
+          "W7106024505",
+          "W7117125623",
+          "W7154224764",
+          "W7204797072"
+        ],
+        "discovery_source": [
+          "journal_search:IEEE Robotics and Automation Letters"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-12-14T17:53:02",
+        "last_considered_at": "2026-12-30T20:09:45+08:00",
+        "recommended_at": "2026-12-30T20:09:45+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-28T10:10:51",
+        "openalex_url": "https://openalex.org/W7163866158",
+        "landing_page_url": "https://doi.org/10.1109/lra.2026.3752295",
+        "open_access_url": "https://arxiv.org/abs/2606.07012",
+        "pdf_url": "https://arxiv.org/pdf/2606.07012",
+        "research_fit": 42,
+        "video_potential": 36,
+        "matched_topics": [
+          "world_model_embodied_reasoning",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "long-horizon manipulation",
+          "visuomotor policy"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "visuomotor policy"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "visuomotor"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "visuomotor"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, visuomotor"
+          }
+        ],
+        "historical_value_score": 69.3,
+        "historical_score_components": {
+          "research_relevance": 42.0,
+          "recency": 100.0,
+          "normalized_citation": 93.4,
+          "fwci": 100.0,
+          "citation_momentum": 20.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 6.6%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 4.18",
+          "近年年均 OpenAlex 引用 4.0（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S4210169774",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "world_model_embodied_reasoning",
+        "robot_learning_posttraining"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 42.0,
+      "recommendation_utility": 42.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2606.07012",
+        "base_id": "2606.07012",
+        "version": 1,
+        "title": "Task Editing for Generalizable 3D Visuomotor Policy Learning",
+        "authors": [
+          "Jian-Jian Jiang",
+          "Yihan Yang",
+          "Lan Wei",
+          "Yuming Luo",
+          "Xiao-Ming Wu",
+          "Xuhang Chen",
+          "Bin Fan",
+          "Dandan Zhang",
+          "Wei-Shi Zheng"
+        ],
+        "published": "2026-11-11T00:00:00Z",
+        "updated": "2026-11-11T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "3D visuomotor policies offer a promising direction for complex robotic manipulation, as depth maps and point clouds provide rich geometric information for spatial reasoning. However, their success often depends on large-scale real-world demonstrations, which are costly and time-consuming to collect. Towards this end, existing methods commonly use demonstration generation strategies to improve the data efficiency by applying object-centric transformations to human-collected demonstrations, including varying object poses or scales. While effective for local variation, these transformations largely preserve the original scene structure and skill sequence, limiting their ability to synthesize diverse scene-skill-object combinations for complex tasks. In this paper, we propose Task-Edit, a novel demonstration generation framework that generates diverse trajectories from a task-centric editing perspective. The key insight of Task-Edit is to decompose a task into scene, skill, and object components, and flexibly recombine them. In this way, Task-Edit enables scalable demonstration generation and significantly improves generalization for long-horizon manipulation tasks. We evaluate Task-Edit through extensive real-world and simulated experiments and demonstrate three advantages: (1) Effectiveness: Task-Edit significantly improves 3D visuomotor policies across various tasks and robot embodiments. (2) Generalizability: Task-Edit improves model generalization across different scenario setups. (3) Applicability: Task-Edit enables models to handle scenarios that are difficult to collect in the real world, including disturbance resistance, obstacle avoidance, and cluttered scenes.",
+        "abs_url": "https://arxiv.org/abs/2606.07012",
+        "pdf_url": "https://arxiv.org/pdf/2606.07012",
+        "research_fit": 42,
+        "video_potential": 36,
+        "matched_topics": [
+          "world_model_embodied_reasoning",
+          "robot_learning_posttraining"
+        ],
+        "matched_keywords": [
+          "long-horizon manipulation",
+          "visuomotor policy"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "World Models & Embodied Reasoning",
+            "keywords": [
+              "long-horizon manipulation"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Learning & Policy Post-Training",
+            "keywords": [
+              "visuomotor policy"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "visuomotor"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation",
+              "visuomotor"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation, visuomotor"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "journal_recent",
+      "reasons": [
+        "期刊新论文: The International Journal of Robotics Research",
+        "research_fit 40 ≥ 35",
+        "Core topics matched: dexterous_multimodal_manipulation",
+        "Specific keywords matched: in-hand manipulation, contact planning, model predictive control",
+        "Detected subtopics: dexterous_manipulation, motion_planning, model_predictive_control",
+        "Personal domain affinity: neutral (+0)",
+        "Subtopic: model_predictive_control",
+        "Recently recommended: 6 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = dexterous_manipulation, motion_planning",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 35.8 = base 40.0 + affinity +0 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4416097723",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4416097723",
+        "openalex_id": "W4416097723",
+        "base_arxiv_id": "2505.04978",
+        "doi": "10.1177/02783649261511968",
+        "title": "A tactile-informed bi-level framework with complementary motion-contact planning and tracking for robust model-based in-hand manipulation",
+        "authors": [
+          "Yongpeng Jiang",
+          "Mingrui Yu",
+          "Yi Ren",
+          "Xiang Li"
+        ],
+        "abstract": "Robotic dexterous in-hand manipulation, where multiple fingers dynamically make and break contact, represents a step toward human-like dexterity in robotic applications. Learning-based methods achieve strong task performance with increasing generalization to unseen objects. A complementary advantage of model-based methods, central to this work, is online adaptation to new task specifications without policy retraining, given suitable system models. However, due to the complexity of physical contacts and limited sensing modalities, existing model-based methods still struggle with modeling errors, even when using advanced contact models or optimization schemes, which limit their real-world applications. To advance the effectiveness and robustness of model-based contact-rich in-hand manipulation, this paper proposes a novel bi-level framework with tactile incorporation to mitigate these limitations. Specifically, at the high level, reference finger motions and contacts are jointly generated via contact-implicit model predictive control. The high-level module enables online reactive planning and disturbance recovery. At the low level, these references are concurrently tracked through a hand force-motion model and tactile feedback. The low-level module compensates for modeling errors and enhances manipulation robustness. The complementarity between the two levels is manifested in two dimensions: (1) subsystem decomposition, with a slow optimization-based planning layer and a fast tactile-reactive control layer; and (2) functional decomposition, combining task-level optimality with contact-level stability. Extensive experiments demonstrate that our approach outperforms existing model-based methods in accuracy and robustness, while supporting online replanning during execution. Our method successfully completes a diverse set of challenging tasks in real-world environments, even under appreciable external disturbances and modeling uncertainties. Videos and code are available on the project website https://director-of-g.github.io/in_hand_manipulation_2/.",
+        "publication_date": "2026-12-12",
+        "publication_year": 2026,
+        "source_name": "The International Journal of Robotics Research",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9990000128746033
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.00019999999494757503
+          },
+          {
+            "id": "https://openalex.org/T10982",
+            "display_name": "Motor Control and Adaptation",
+            "score": 0.00019999999494757503
+          }
+        ],
+        "cited_by_count": 7,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 6
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 1
+          }
+        ],
+        "fwci": 6.2266,
+        "citation_normalized_percentile": 0.96383361,
+        "referenced_works": [
+          "W1504074027",
+          "W1762028192",
+          "W1964946446",
+          "W1992026489",
+          "W2003329174",
+          "W2101340954",
+          "W2158782408",
+          "W2565233142",
+          "W2599113582",
+          "W2796796379",
+          "W2805556115",
+          "W2918308866",
+          "W2950069298",
+          "W2963348180",
+          "W2964208980",
+          "W2968602568",
+          "W2973043785",
+          "W2999169383",
+          "W3005162594",
+          "W3091133300",
+          "W3170447218",
+          "W3189615635",
+          "W3193576605",
+          "W3196603227",
+          "W3202328163",
+          "W3203454010",
+          "W4210653014",
+          "W4221163903",
+          "W4224862098",
+          "W4280571816",
+          "W4285047691",
+          "W4293049973",
+          "W4310632022",
+          "W4312362134",
+          "W4312857607",
+          "W4353111822",
+          "W4379742363",
+          "W4383108265",
+          "W4383108491",
+          "W4383108746",
+          "W4385403811",
+          "W4385403828",
+          "W4385858056",
+          "W4386025948",
+          "W4386874604",
+          "W4387839203",
+          "W4388739215",
+          "W4388901983",
+          "W4389352485",
+          "W4389667244",
+          "W4390481298",
+          "W4396913634",
+          "W4401041654",
+          "W4401109371",
+          "W4402354152",
+          "W4402586286",
+          "W4403035129",
+          "W4404307277",
+          "W4404356127",
+          "W4404371745",
+          "W4404851033",
+          "W4405785513",
+          "W4405785601",
+          "W4405787112",
+          "W4408254224",
+          "W4408780441",
+          "W4408859524",
+          "W4409129606",
+          "W4410204269",
+          "W4410879364",
+          "W4413362511",
+          "W4413925216",
+          "W4413925917",
+          "W4413926105",
+          "W4414050899",
+          "W4415029221",
+          "W4416113781",
+          "W4416749525",
+          "W7118552943",
+          "W7140452175"
+        ],
+        "related_works": [
+          "W1610504372",
+          "W2073408938",
+          "W3091673899",
+          "W4389665357",
+          "W4392405780",
+          "W4401416920",
+          "W4405787112",
+          "W4414050899",
+          "W7118552943",
+          "W7220734542"
+        ],
+        "discovery_source": [
+          "journal_search:The International Journal of Robotics Research"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-12-14T17:53:00",
+        "last_considered_at": "2026-12-30T20:09:45+08:00",
+        "recommended_at": "2026-12-30T20:09:45+08:00",
+        "recommendation_count": 2,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-12-28T10:10:48",
+        "openalex_url": "https://openalex.org/W4416097723",
+        "landing_page_url": "https://doi.org/10.1177/02783649261511968",
+        "open_access_url": "https://arxiv.org/abs/2505.04978",
+        "pdf_url": "https://arxiv.org/pdf/2505.04978",
+        "research_fit": 40,
+        "video_potential": 37,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "in-hand manipulation",
+          "contact planning",
+          "model predictive control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "in-hand manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "contact planning",
+              "model predictive control"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation"
+          }
+        ],
+        "historical_value_score": 68.9,
+        "historical_score_components": {
+          "research_relevance": 40.0,
+          "recency": 100.0,
+          "normalized_citation": 96.4,
+          "fwci": 100.0,
+          "citation_momentum": 17.5,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2026 年",
+          "同领域同年份引用标准化位于前 3.6%",
+          "阅读时效分 100/100（论文年龄 0 年）",
+          "OpenAlex FWCI 6.23",
+          "近年年均 OpenAlex 引用 3.5（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": "S73484101",
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "dexterous_manipulation",
+        "motion_planning",
+        "model_predictive_control"
+      ],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 40.0,
+      "recommendation_utility": 35.8,
+      "days_since_same_subtopic": 1,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2505.04978",
+        "base_id": "2505.04978",
+        "version": 1,
+        "title": "A tactile-informed bi-level framework with complementary motion-contact planning and tracking for robust model-based in-hand manipulation",
+        "authors": [
+          "Yongpeng Jiang",
+          "Mingrui Yu",
+          "Yi Ren",
+          "Xiang Li"
+        ],
+        "published": "2026-12-12T00:00:00Z",
+        "updated": "2026-12-12T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Robotic dexterous in-hand manipulation, where multiple fingers dynamically make and break contact, represents a step toward human-like dexterity in robotic applications. Learning-based methods achieve strong task performance with increasing generalization to unseen objects. A complementary advantage of model-based methods, central to this work, is online adaptation to new task specifications without policy retraining, given suitable system models. However, due to the complexity of physical contacts and limited sensing modalities, existing model-based methods still struggle with modeling errors, even when using advanced contact models or optimization schemes, which limit their real-world applications. To advance the effectiveness and robustness of model-based contact-rich in-hand manipulation, this paper proposes a novel bi-level framework with tactile incorporation to mitigate these limitations. Specifically, at the high level, reference finger motions and contacts are jointly generated via contact-implicit model predictive control. The high-level module enables online reactive planning and disturbance recovery. At the low level, these references are concurrently tracked through a hand force-motion model and tactile feedback. The low-level module compensates for modeling errors and enhances manipulation robustness. The complementarity between the two levels is manifested in two dimensions: (1) subsystem decomposition, with a slow optimization-based planning layer and a fast tactile-reactive control layer; and (2) functional decomposition, combining task-level optimality with contact-level stability. Extensive experiments demonstrate that our approach outperforms existing model-based methods in accuracy and robustness, while supporting online replanning during execution. Our method successfully completes a diverse set of challenging tasks in real-world environments, even under appreciable external disturbances and modeling uncertainties. Videos and code are available on the project website https://director-of-g.github.io/in_hand_manipulation_2/.",
+        "abs_url": "https://arxiv.org/abs/2505.04978",
+        "pdf_url": "https://arxiv.org/pdf/2505.04978",
+        "research_fit": 40,
+        "video_potential": 37,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "in-hand manipulation",
+          "contact planning",
+          "model predictive control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "in-hand manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "contact planning",
+              "model predictive control"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotic, manipulation, humanoid, loco-manipulation, sim-to-real",
+        "research_fit 58 ≥ 18",
+        "核心方向：humanoid_loco_manipulation, robot_data_scaling_sim2real",
+        "特定关键词：loco-manipulation, humanoid robot, bipedal robot",
+        "historical_value_score 82.7 ≥ 42.0",
+        "发表于 2024 年",
+        "同领域同年份引用标准化位于前 2.0%",
+        "阅读时效分 100/100（论文年龄 2 年）",
+        "OpenAlex FWCI 7.37",
+        "近 2 年年均引用 15.0；此前 1 年年均 1.0",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 88%",
+        "影响力元数据更新于 2026-08-24T03:31:57",
+        "Detected subtopics: sim_to_real, loco_manipulation",
+        "Personal domain affinity: preferred (+6; matched humanoid, loco-manipulation)",
+        "Subtopic: loco_manipulation",
+        "Recently recommended: 5 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = sim_to_real",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 84.5 = base 82.7 + affinity +6 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4401414436",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4401414436",
+        "openalex_id": "W4401414436",
+        "base_arxiv_id": null,
+        "doi": "10.1109/icra57147.2024.10610977",
+        "title": "Sim-to-Real Learning for Humanoid Box Loco-Manipulation",
+        "authors": [
+          "Jeremy Dao",
+          "Helei Duan",
+          "Alan Fern"
+        ],
+        "abstract": "In this work we propose a learning-based approach to box loco-manipulation for a humanoid robot. This is a particularly challenging problem due to the need for whole-body coordination in order to lift boxes of varying weight, position, and orientation while maintaining balance. To address this challenge, we present a sim-to-real reinforcement learning approach for training general box pickup and carrying skills for the bipedal robot Digit. Our reward functions are designed to produce the desired interactions with the box while also valuing balance and gait quality. We combine the learned skills into a full system for box loco-manipulation to achieve the task of moving boxes from one table to another with a variety of sizes, weights, and initial configurations. In addition to quantitative simulation results, we demonstrate successful sim-to-real transfer on the humanoid robot Digit. To our knowledge this is the first demonstration of a learned controller for such a task on real world hardware.",
+        "publication_date": "2024-05-13",
+        "publication_year": 2024,
+        "source_name": null,
+        "source_type": "conference-paper",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10586",
+            "display_name": "Robotic Path Planning Algorithms",
+            "score": 0.9997000098228455
+          },
+          {
+            "id": "https://openalex.org/T10879",
+            "display_name": "Robotic Locomotion and Control",
+            "score": 0.9997000098228455
+          },
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9991000294685364
+          }
+        ],
+        "cited_by_count": 31,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 10
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 20
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 1
+          }
+        ],
+        "fwci": 7.3671,
+        "citation_normalized_percentile": 0.97980774,
+        "referenced_works": [
+          "W2059114576",
+          "W2117425572",
+          "W2158782408",
+          "W2160455972",
+          "W2397222277",
+          "W2533352770",
+          "W2569791289",
+          "W2736601468",
+          "W2738358082",
+          "W2968340082",
+          "W3005451807",
+          "W3150249871",
+          "W3206620955",
+          "W3206762371",
+          "W3216930691",
+          "W4200235017",
+          "W4214634122",
+          "W4223604247",
+          "W4285471655",
+          "W4306893292",
+          "W4362654444",
+          "W4386136919",
+          "W4390480962",
+          "W4391021333",
+          "W6741002519",
+          "W6767548108",
+          "W6786146360",
+          "W6804602582",
+          "W6846358943"
+        ],
+        "related_works": [
+          "W1969923398",
+          "W2058170566",
+          "W2079911747",
+          "W2166024367",
+          "W2229312674",
+          "W2755342338",
+          "W2772917594",
+          "W2775347418",
+          "W2951359407",
+          "W3116076068"
+        ],
+        "discovery_source": [
+          "topic_search:humanoid loco manipulation"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-08-17T03:28:11",
+        "last_considered_at": "2026-12-30T20:09:45+08:00",
+        "recommended_at": "2026-12-30T20:09:45+08:00",
+        "recommendation_count": 4,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-08-24T03:31:57",
+        "openalex_url": "https://openalex.org/W4401414436",
+        "landing_page_url": "https://doi.org/10.1109/icra57147.2024.10610977",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 58,
+        "video_potential": 62,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "loco-manipulation",
+          "humanoid robot",
+          "bipedal robot",
+          "sim-to-real"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "loco-manipulation",
+              "humanoid robot",
+              "bipedal robot"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "sim-to-real"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation",
+              "sim-to-real"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation",
+              "sim-to-real"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, manipulation, humanoid, loco-manipulation, sim-to-real"
+          }
+        ],
+        "historical_value_score": 82.7,
+        "historical_score_components": {
+          "research_relevance": 58.0,
+          "recency": 100.0,
+          "normalized_citation": 98.0,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 87.5
+        },
+        "historical_score_reasons": [
+          "发表于 2024 年",
+          "同领域同年份引用标准化位于前 2.0%",
+          "阅读时效分 100/100（论文年龄 2 年）",
+          "OpenAlex FWCI 7.37",
+          "近 2 年年均引用 15.0；此前 1 年年均 1.0",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 88%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": null,
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "humanoid_loco_manipulation",
+        "robot_data_scaling_sim2real"
+      ],
+      "subtopics": [
+        "sim_to_real",
+        "loco_manipulation"
+      ],
+      "document_type": "benchmark",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 82.7,
+      "recommendation_utility": 84.5,
+      "days_since_same_subtopic": 5,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W4401414436",
+        "base_id": "openalex:W4401414436",
+        "version": 1,
+        "title": "Sim-to-Real Learning for Humanoid Box Loco-Manipulation",
+        "authors": [
+          "Jeremy Dao",
+          "Helei Duan",
+          "Alan Fern"
+        ],
+        "published": "2024-05-13T00:00:00Z",
+        "updated": "2024-05-13T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "In this work we propose a learning-based approach to box loco-manipulation for a humanoid robot. This is a particularly challenging problem due to the need for whole-body coordination in order to lift boxes of varying weight, position, and orientation while maintaining balance. To address this challenge, we present a sim-to-real reinforcement learning approach for training general box pickup and carrying skills for the bipedal robot Digit. Our reward functions are designed to produce the desired interactions with the box while also valuing balance and gait quality. We combine the learned skills into a full system for box loco-manipulation to achieve the task of moving boxes from one table to another with a variety of sizes, weights, and initial configurations. In addition to quantitative simulation results, we demonstrate successful sim-to-real transfer on the humanoid robot Digit. To our knowledge this is the first demonstration of a learned controller for such a task on real world hardware.",
+        "abs_url": "https://doi.org/10.1109/icra57147.2024.10610977",
+        "pdf_url": "",
+        "research_fit": 58,
+        "video_potential": 62,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_data_scaling_sim2real"
+        ],
+        "matched_keywords": [
+          "loco-manipulation",
+          "humanoid robot",
+          "bipedal robot",
+          "sim-to-real"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "loco-manipulation",
+              "humanoid robot",
+              "bipedal robot"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Robot Data Scaling & Sim-to-Real",
+            "keywords": [
+              "sim-to-real"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation",
+              "sim-to-real"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation",
+              "sim-to-real"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, manipulation, humanoid, loco-manipulation, sim-to-real"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
