@@ -1,0 +1,805 @@
+{
+  "schema_version": 4,
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T21:05:51+08:00",
+  "mode": "incremental",
+  "candidate_count": 3613,
+  "historical_candidate_count": 943,
+  "recommendation_count": 3,
+  "category_counts": {
+    "frontier_recent": 1,
+    "high_impact_historical": 1,
+    "journal_recent": 0,
+    "model_based_recent": 1,
+    "review_knowledge_map": 0,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "arxiv:2612.50583",
+      "title": "SnakeVLA: A Vision-Language-Action Model for Snake Robots",
+      "takeaway": "SnakeVLA addresses the lack of a stable camera-carrying base in snake robots by using a vision-language model trained from the snake's low viewpoint to locate a natural-language target in the head-camera image, expressing it relative to the whole-body axis to compensate for camera swing, and applying a single whole-body policy to all joints. The authors also introduce RubbleRoom, a dataset of 7,198 intact and collapsed indoor scenes with people. In held-out houses, SnakeVLA reaches the target person in 64.8% of trials versus 35.1% without fine-tuning and 2.9% for the best of four existing vision-language navigation models; it is trained entirely in simulation and transferred zero-shot to a real snake robot. Inspect how the body-axis target representation and whole-body policy handle camera motion and sim-to-real transfer.",
+      "generated_at": "2027-01-01T13:15:48",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "arxiv:2612.51062",
+      "title": "CarryMPC: CBF-Based Nonlinear MPC for Cooperative Humanoid Loco-Manipulation",
+      "takeaway": "CarryMPC targets cooperative loco-manipulation by two humanoids carrying a shared payload with both hands, modeling robots and payload as a networked kinematic system with rigid grasp constraints preserved exactly in a discrete-time model. A centralized nonlinear MPC uses only a payload reference to coordinate pelvis and hand motions, while control barrier functions promote obstacle avoidance for payload, hands, and bases and feasible arm postures; local reinforcement-learning whole-body controllers track the commands. Experiments on two Unitree G1 humanoids report undisturbed payload tracking with mean horizontal errors below 2.5 cm, recovery from strong pushes, and obstacle transport without a path planner; simulation gives 75% success over 20 random layouts versus 10% for a one-step CBF-based quadratic program, with an 89% reduction in average RMS payload position error. Ablations examine CBF types and robustness to unmodeled payloads up to 8 kg and command delays up to 200 ms, and the formulation extends to three humanoids in simulation.",
+      "generated_at": "2027-01-01T13:15:48",
+      "model": "deepseek-chat"
+    },
+    {
+      "canonical_paper_id": "openalex:W4389352485",
+      "title": "Bi-DexHands: Towards Human-Level Bimanual Dexterous Manipulation",
+      "takeaway": "Bi-DexHands is a simulator with two dexterous hands, 20 bimanual manipulation tasks, and thousands of target objects, designed to match levels of human motor skills based on cognitive science research and built in Issac Gym for efficient reinforcement learning training. The paper evaluates popular RL algorithms across single-agent and multi-agent RL, offline RL, multi-task RL, and meta RL. Reported findings are that on-policy algorithms such as PPO can master simple tasks corresponding to those of 48-month-old babies, such as catching a flying object or opening a bottle, and that multi-agent RL improves skilled bimanual cooperation such as lifting a pot or stacking blocks, while current RL algorithms struggle to learn multiple manipulation skills in most multi-task and few-shot scenarios. Inspect the task design and evaluation protocol when using it as a bimanual manipulation benchmark.",
+      "generated_at": "2027-01-01T13:15:48",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "frontier_recent",
+      "reasons": [
+        "research_fit 66 ≥ 40",
+        "Core topics matched: vla_robot_foundation, humanoid_loco_manipulation",
+        "Specific keywords matched: vision-language-action, VLA, whole-body policy",
+        "Diversity topic: vla_robot_foundation",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0; matched navigation)",
+        "recommendation_utility 66.0 = base 66.0 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.50583",
+      "historical_paper": null,
+      "core_topics": [
+        "vla_robot_foundation",
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 66.0,
+      "recommendation_utility": 66.0,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.50583v1",
+        "base_id": "2612.50583",
+        "version": 1,
+        "title": "SnakeVLA: A Vision-Language-Action Model for Snake Robots",
+        "authors": [
+          "Yongdong Wang",
+          "Yuya Shimizu",
+          "Yusheng Wang",
+          "Jiaxu Wu",
+          "Tetsushi Kamegawa",
+          "Yuichiro Toda",
+          "Wei Wu",
+          "Shengbo Eben Li",
+          "Hajime Asama",
+          "Atsushi Yamashita",
+          "Takayuki Matsuno"
+        ],
+        "published": "2026-12-31T14:28:45Z",
+        "updated": "2026-12-31T14:28:45Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.CV"
+        ],
+        "summary": "Vision-Language-Action (VLA) models for wheeled, legged and aerial robots generally assume a base that carries the camera and follows a velocity command. Snake robots, which can enter narrow spaces in collapsed buildings, have no such base, and their joints swing the camera during locomotion. In this paper, we present SnakeVLA, the first VLA model for snake robots. A vision-language model trained from the low viewpoint of the snake robot finds the target of a natural language instruction in the image of the head camera. The target is expressed with respect to the axis of the whole body, which compensates for the swing of the camera, and a single whole-body policy moves all joints toward it. We also present RubbleRoom, a dataset of 7,198 intact and collapsed indoor scenes with people. In held-out houses of RubbleRoom, SnakeVLA reaches the target person in 64.8% of the trials, compared with 35.1% when the vision-language model is not fine-tuned and 2.9% for the best of four existing vision-language navigation models. SnakeVLA is trained entirely in simulation and is successfully transferred zero-shot to a real snake robot.",
+        "abs_url": "https://arxiv.org/abs/2612.50583v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.50583v1",
+        "research_fit": 66,
+        "video_potential": 28,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "humanoid_loco_manipulation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "VLA",
+          "whole-body policy"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action",
+              "VLA"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "whole-body policy"
+            ],
+            "location": "abstract",
+            "points": 14.3
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robots",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robots",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robots, vision-language-action"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 16.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "locomotion",
+              "whole-body",
+              "navigation"
+            ],
+            "location": "abstract",
+            "points": 11.7
+          }
+        ]
+      }
+    },
+    {
+      "category": "model_based_recent",
+      "reasons": [
+        "Recent model-based robotics paper: published within 14 days",
+        "Robotics context: robots, manipulation, humanoid, loco-manipulation",
+        "Strong method signals: model_predictive_control, safety_critical_control",
+        "research_fit 62 ≥ 28",
+        "Detected subtopics: loco_manipulation, model_predictive_control, safety_critical_control",
+        "Personal domain affinity: preferred (+6; matched humanoid, loco-manipulation)",
+        "Subtopic: loco_manipulation",
+        "Recently recommended: 7 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = model_predictive_control, safety_critical_control",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 63.8 = base 62.0 + affinity +6 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "arxiv:2612.51062",
+      "historical_paper": null,
+      "core_topics": [
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [
+        "loco_manipulation",
+        "model_predictive_control",
+        "safety_critical_control"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 62.0,
+      "recommendation_utility": 63.8,
+      "days_since_same_subtopic": 2,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "2612.51062v1",
+        "base_id": "2612.51062",
+        "version": 1,
+        "title": "CarryMPC: CBF-Based Nonlinear MPC for Cooperative Humanoid Loco-Manipulation",
+        "authors": [
+          "Ruturaj S. Sambhus",
+          "Dohyeon Kim",
+          "Kaveh Akbari Hamed"
+        ],
+        "published": "2026-12-31T18:18:18Z",
+        "updated": "2026-12-31T18:18:18Z",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO"
+        ],
+        "summary": "This paper presents CarryMPC, a nonlinear model predictive control (NMPC) framework based on control barrier functions (CBFs) for cooperative loco-manipulation by two humanoid robots carrying a shared payload with both hands. The robots and payload are modeled as a networked kinematic system with rigid grasp constraints, which the proposed discrete-time model preserves exactly. Using only a payload reference, a centralized NMPC coordinates the pelvis and hand motions of both robots, while CBFs promote obstacle avoidance for the payload, hands, and bases, as well as feasible arm postures. Local reinforcement learning-based whole-body controllers track the resulting commands. Experiments on two Unitree G1 humanoids demonstrate undisturbed payload tracking with mean horizontal errors below 2.5 cm, recovery from strong pushes, and transportation over, under, and around obstacles without a path planner. The NMPC achieves a success rate of 75% over 20 random obstacle layouts in simulation, compared with 10% for a one-step CBF-based quadratic program, with an 89% reduction in average RMS payload position error. Simulation ablation studies show the role of the main CBF types and demonstrate robustness to unmodeled payloads of up to 8 kg and command delays of up to 200 ms. The formulation also extends to three humanoids in simulation.",
+        "abs_url": "https://arxiv.org/abs/2612.51062v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.51062v1",
+        "research_fit": 62,
+        "video_potential": 69,
+        "matched_topics": [
+          "humanoid_loco_manipulation",
+          "robot_control_optimization"
+        ],
+        "matched_keywords": [
+          "loco-manipulation",
+          "MPC",
+          "CBF",
+          "model predictive control"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "loco-manipulation"
+            ],
+            "location": "title",
+            "points": 30.0
+          },
+          {
+            "kind": "topic",
+            "label": "Planning, Control & Estimation",
+            "keywords": [
+              "MPC",
+              "CBF",
+              "model predictive control"
+            ],
+            "location": "title",
+            "points": 12.0
+          },
+          {
+            "kind": "category",
+            "label": "cs.RO",
+            "keywords": [
+              "cs.RO"
+            ],
+            "location": "category",
+            "points": 20.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robots",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robots",
+              "manipulation",
+              "humanoid",
+              "loco-manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robots, manipulation, humanoid, loco-manipulation"
+          }
+        ],
+        "video_reasons": [
+          {
+            "kind": "research_fit",
+            "label": "Research alignment component",
+            "keywords": [],
+            "location": "score",
+            "points": 15.5
+          },
+          {
+            "kind": "video_signal",
+            "label": "Visually distinctive platform",
+            "keywords": [
+              "humanoid"
+            ],
+            "location": "title",
+            "points": 20.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Dynamic task",
+            "keywords": [
+              "manipulation",
+              "whole-body"
+            ],
+            "location": "title",
+            "points": 18.0
+          },
+          {
+            "kind": "video_signal",
+            "label": "Learning policy",
+            "keywords": [
+              "reinforcement learning"
+            ],
+            "location": "abstract",
+            "points": 9.1
+          },
+          {
+            "kind": "video_signal",
+            "label": "Benchmark or comparison",
+            "keywords": [
+              "ablation"
+            ],
+            "location": "abstract",
+            "points": 6.5
+          }
+        ]
+      }
+    },
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotics, manipulation, dexterous manipulation",
+        "research_fit 28 ≥ 18",
+        "核心方向：dexterous_multimodal_manipulation",
+        "特定关键词：dexterous manipulation, bimanual manipulation",
+        "historical_value_score 71.9 ≥ 42.0",
+        "发表于 2023 年",
+        "同领域同年份引用标准化位于前 3.6%",
+        "阅读时效分 90/100（论文年龄 4 年）",
+        "OpenAlex FWCI 4.91",
+        "近 2 年年均引用 18.5；此前 1 年年均 7.0",
+        "由 1 个独立种子论文的单层引用图发现",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 100%",
+        "影响力元数据更新于 2026-08-17T03:28:27",
+        "Detected subtopics: dexterous_manipulation, bimanual_manipulation",
+        "Personal domain affinity: preferred (+6; matched dexterous manipulation, bimanual manipulation)",
+        "Subtopic: bimanual_manipulation",
+        "Recently recommended: 4 days ago",
+        "Subtopic cooldown bypassed: new secondary topic = dexterous_manipulation",
+        "Redundancy penalty: -4.2",
+        "recommendation_utility 73.7 = base 71.9 + affinity +6 + redundancy -4.2"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4389352485",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4389352485",
+        "openalex_id": "W4389352485",
+        "base_arxiv_id": null,
+        "doi": "10.1109/tpami.2023.3339515",
+        "title": "Bi-DexHands: Towards Human-Level Bimanual Dexterous Manipulation",
+        "authors": [
+          "Yuanpei Chen",
+          "Yiran Geng",
+          "Fangwei Zhong",
+          "Jiaming Ji",
+          "Jiechuang Jiang",
+          "Zongqing Lu",
+          "Hao Dong",
+          "Yaodong Yang"
+        ],
+        "abstract": "Achieving human-level dexterity in robotics remains a critical open problem. Even simple dexterous manipulation tasks pose significant difficulties due to the high number of degrees of freedom and the need for cooperation among heterogeneous agents (e.g., finger joints). While some researchers have utilized reinforcement learning (RL) to control a single hand in manipulating objects, tasks that require coordinated bimanual cooperation are still under-explored due to the fewer suitable environments, which can result in difficulties and sub-optimal performance. To address these challenges, we introduce Bi-DexHands, a simulator with two dexterous hands featuring 20 bimanual manipulation tasks and thousands of target objects, designed to match various levels of human motor skills based on cognitive science research. We developed Bi-DexHands in Issac Gym, enabling highly efficient RL training at over 30,000 frames per second using a single NVIDIA RTX 3090. Based on Bi-DexHands, we present a comprehensive evaluation of popular RL algorithms in different settings, including single-agent/multi-agent RL, offline RL, multi-task RL, and meta RL. Our findings show that on-policy algorithms, such as PPO, can master simple manipulation tasks that correspond to those of 48-month-old babies, such as catching a flying object or opening a bottle. Furthermore, multi-agent RL can improve the ability to perform manipulations that require skilled bimanual cooperation, such as lifting a pot or stacking blocks. Despite achieving success in individual tasks, current RL algorithms struggle to learn multiple manipulation skills in most multi-task and few-shot learning scenarios. This highlights the need for further research and development within the RL community.",
+        "publication_date": "2023-12-05",
+        "publication_year": 2023,
+        "source_name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "source_type": "article",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10653",
+            "display_name": "Robot Manipulation and Learning",
+            "score": 0.9998000264167786
+          },
+          {
+            "id": "https://openalex.org/T10462",
+            "display_name": "Reinforcement Learning in Robotics",
+            "score": 0.9995999932289124
+          },
+          {
+            "id": "https://openalex.org/T10982",
+            "display_name": "Motor Control and Adaptation",
+            "score": 0.9391999840736389
+          }
+        ],
+        "cited_by_count": 44,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 13
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 24
+          },
+          {
+            "year": 2024,
+            "cited_by_count": 7
+          }
+        ],
+        "fwci": 4.9075,
+        "citation_normalized_percentile": 0.96351704,
+        "referenced_works": [
+          "W1820657498",
+          "W2036637075",
+          "W2054329580",
+          "W2112036576",
+          "W2123459560",
+          "W2147168033",
+          "W2416041116",
+          "W2490860936",
+          "W2526622367",
+          "W2578206533",
+          "W2592538810",
+          "W2603737562",
+          "W2609356747",
+          "W2612144999",
+          "W2736374714",
+          "W2736601468",
+          "W2752997159",
+          "W2781585732",
+          "W2904246096",
+          "W2950069298",
+          "W2963411833",
+          "W2963921470",
+          "W2968340082",
+          "W2968883249",
+          "W2981030070",
+          "W3007769740",
+          "W3016525976",
+          "W3035624836",
+          "W3088304681",
+          "W3099689767",
+          "W3107615218",
+          "W3189615635",
+          "W3204192621",
+          "W3207033324",
+          "W3207612633",
+          "W3209493138",
+          "W4200213509",
+          "W4210880286",
+          "W4221150278",
+          "W4225003209",
+          "W4226167593",
+          "W4226173320",
+          "W4232977134",
+          "W4286748781",
+          "W4288594419",
+          "W4293469469",
+          "W4300443914",
+          "W4383066208",
+          "W4383108731",
+          "W6638018090",
+          "W6678474417",
+          "W6684921986",
+          "W6720501231",
+          "W6731982132",
+          "W6734065107",
+          "W6738796088",
+          "W6741002519",
+          "W6747387971",
+          "W6748839928",
+          "W6755476724",
+          "W6757469721",
+          "W6757592117",
+          "W6758846586",
+          "W6763422710",
+          "W6769596995",
+          "W6771398375",
+          "W6776601253",
+          "W6780559895",
+          "W6782754186",
+          "W6782766965",
+          "W6784313279",
+          "W6786364697",
+          "W6795908048",
+          "W6796589144",
+          "W6797154179",
+          "W6800004206",
+          "W6800682094",
+          "W6802002411",
+          "W6802659552",
+          "W6802977921",
+          "W6803178138",
+          "W6809908765",
+          "W6810655313",
+          "W6811371106",
+          "W6840380725",
+          "W6844628001"
+        ],
+        "related_works": [
+          "W1585007175",
+          "W2382521049",
+          "W4306904969",
+          "W2144385241",
+          "W2138720691",
+          "W4362501864",
+          "W4380318855",
+          "W2031695474",
+          "W2024136090",
+          "W4300101996"
+        ],
+        "discovery_source": [
+          "seed_graph:citing_works"
+        ],
+        "seed_paper_id": [
+          "openalex:W2123459560"
+        ],
+        "discovered_at": "2026-08-17T03:28:27",
+        "last_considered_at": "2027-01-01T21:05:51+08:00",
+        "recommended_at": "2027-01-01T21:05:51+08:00",
+        "recommendation_count": 4,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-08-17T03:28:27",
+        "openalex_url": "https://openalex.org/W4389352485",
+        "landing_page_url": "https://doi.org/10.1109/tpami.2023.3339515",
+        "open_access_url": null,
+        "pdf_url": null,
+        "research_fit": 28,
+        "video_potential": 41,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "dexterous manipulation",
+          "bimanual manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "dexterous manipulation",
+              "bimanual manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "dexterous manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "dexterous manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, dexterous manipulation"
+          }
+        ],
+        "historical_value_score": 71.9,
+        "historical_score_components": {
+          "research_relevance": 28.0,
+          "recency": 90.0,
+          "normalized_citation": 96.4,
+          "fwci": 100.0,
+          "citation_momentum": 100.0,
+          "seed_provenance": 60.0,
+          "work_signal": 60.0,
+          "metadata_completeness": 100.0
+        },
+        "historical_score_reasons": [
+          "发表于 2023 年",
+          "同领域同年份引用标准化位于前 3.6%",
+          "阅读时效分 90/100（论文年龄 4 年）",
+          "OpenAlex FWCI 4.91",
+          "近 2 年年均引用 18.5；此前 1 年年均 7.0",
+          "由 1 个独立种子论文的单层引用图发现",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 100%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": null,
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "dexterous_multimodal_manipulation"
+      ],
+      "subtopics": [
+        "dexterous_manipulation",
+        "bimanual_manipulation"
+      ],
+      "document_type": "method",
+      "domain_affinity": "preferred",
+      "domain_affinity_adjustment": 6.0,
+      "redundancy_penalty": -4.2,
+      "recommendation_base_score": 71.9,
+      "recommendation_utility": 73.7,
+      "days_since_same_subtopic": 2,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W4389352485",
+        "base_id": "openalex:W4389352485",
+        "version": 1,
+        "title": "Bi-DexHands: Towards Human-Level Bimanual Dexterous Manipulation",
+        "authors": [
+          "Yuanpei Chen",
+          "Yiran Geng",
+          "Fangwei Zhong",
+          "Jiaming Ji",
+          "Jiechuang Jiang",
+          "Zongqing Lu",
+          "Hao Dong",
+          "Yaodong Yang"
+        ],
+        "published": "2023-12-05T00:00:00Z",
+        "updated": "2023-12-05T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "Achieving human-level dexterity in robotics remains a critical open problem. Even simple dexterous manipulation tasks pose significant difficulties due to the high number of degrees of freedom and the need for cooperation among heterogeneous agents (e.g., finger joints). While some researchers have utilized reinforcement learning (RL) to control a single hand in manipulating objects, tasks that require coordinated bimanual cooperation are still under-explored due to the fewer suitable environments, which can result in difficulties and sub-optimal performance. To address these challenges, we introduce Bi-DexHands, a simulator with two dexterous hands featuring 20 bimanual manipulation tasks and thousands of target objects, designed to match various levels of human motor skills based on cognitive science research. We developed Bi-DexHands in Issac Gym, enabling highly efficient RL training at over 30,000 frames per second using a single NVIDIA RTX 3090. Based on Bi-DexHands, we present a comprehensive evaluation of popular RL algorithms in different settings, including single-agent/multi-agent RL, offline RL, multi-task RL, and meta RL. Our findings show that on-policy algorithms, such as PPO, can master simple manipulation tasks that correspond to those of 48-month-old babies, such as catching a flying object or opening a bottle. Furthermore, multi-agent RL can improve the ability to perform manipulations that require skilled bimanual cooperation, such as lifting a pot or stacking blocks. Despite achieving success in individual tasks, current RL algorithms struggle to learn multiple manipulation skills in most multi-task and few-shot learning scenarios. This highlights the need for further research and development within the RL community.",
+        "abs_url": "https://doi.org/10.1109/tpami.2023.3339515",
+        "pdf_url": "",
+        "research_fit": 28,
+        "video_potential": 41,
+        "matched_topics": [
+          "dexterous_multimodal_manipulation"
+        ],
+        "matched_keywords": [
+          "dexterous manipulation",
+          "bimanual manipulation"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "Dexterous & Multimodal Manipulation",
+            "keywords": [
+              "dexterous manipulation",
+              "bimanual manipulation"
+            ],
+            "location": "title",
+            "points": 28.0
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "dexterous manipulation"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotics",
+              "manipulation",
+              "dexterous manipulation"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotics, manipulation, dexterous manipulation"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
