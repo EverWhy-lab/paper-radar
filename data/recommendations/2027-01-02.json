@@ -1,0 +1,410 @@
+{
+  "schema_version": 4,
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T19:42:12+08:00",
+  "mode": "incremental",
+  "candidate_count": 3333,
+  "historical_candidate_count": 943,
+  "recommendation_count": 1,
+  "category_counts": {
+    "frontier_recent": 0,
+    "high_impact_historical": 1,
+    "journal_recent": 0,
+    "model_based_recent": 0,
+    "review_knowledge_map": 0,
+    "rising_recent": 0
+  },
+  "selection_config": {
+    "max_total": 5,
+    "max_recent_total": 3,
+    "selection_order": [
+      "frontier_recent",
+      "journal_recent",
+      "model_based_recent",
+      "rising_recent",
+      "review_knowledge_map",
+      "high_impact_historical"
+    ],
+    "journal_recent": {
+      "max_count": 2,
+      "min_research_fit": 35,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "recency_days": 60,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 32,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "frontier_recent": {
+      "max_count": 2,
+      "min_research_fit": 40,
+      "min_core_topic_matches": 1,
+      "min_non_generic_keyword_matches": 1,
+      "cooldown_days": 14,
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "model_based_recent": {
+      "max_count": 1,
+      "min_research_fit": 28,
+      "min_journal_research_fit": 12,
+      "journal_source_adjustment": 20,
+      "max_age_days": 14,
+      "cooldown_days": 14,
+      "min_recommendation_utility": 32,
+      "min_redundant_utility": 44,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "method_subtopics": [
+        "motion_planning",
+        "kinodynamic_planning",
+        "model_predictive_control",
+        "whole_body_control",
+        "trajectory_optimization",
+        "safety_critical_control",
+        "robot_state_estimation"
+      ]
+    },
+    "rising_recent": {
+      "max_count": 1,
+      "max_count_per_7_days": 2,
+      "min_rising_score": 55,
+      "min_research_fit": 12,
+      "max_age_days": 540,
+      "cooldown_days": 45,
+      "min_recommendation_utility": 55,
+      "min_redundant_utility": 65,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ]
+    },
+    "high_impact_historical": {
+      "max_count": 1,
+      "min_historical_value_score": 42,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "max_same_primary_topic": 1,
+      "max_topic_overlap": 0.66,
+      "min_recommendation_utility": 36,
+      "min_redundant_utility": 70
+    },
+    "review_knowledge_map": {
+      "max_count": 1,
+      "min_historical_value_score": 50,
+      "cooldown_days": 45,
+      "eligible_statuses": [
+        "unread",
+        "queued"
+      ],
+      "document_signals": [
+        "review",
+        "survey",
+        "tutorial",
+        "taxonomy",
+        "benchmark"
+      ],
+      "min_recommendation_utility": 70,
+      "min_redundant_utility": 70
+    }
+  },
+  "llm_analysis": [
+    {
+      "canonical_paper_id": "openalex:W4414050442",
+      "title": "NaVILA: Legged Robot Vision-Language-Action Model for Navigation",
+      "takeaway": "NaVILA addresses legged robot navigation by framing it as a vision-language-action problem, but the supplied abstract is only a project URL and provides no method details, evaluation protocol, or reported results. The title indicates a VLA model for navigation on legged platforms, so the key points to inspect are how visual and language inputs are grounded into locomotion actions and how navigation behavior is evaluated. Because no quantitative evidence is available in the supplied text, any performance claim would need to be checked in the full paper rather than inferred from the title.",
+      "generated_at": "2027-01-02T11:49:21",
+      "model": "deepseek-chat"
+    }
+  ],
+  "recommendations": [
+    {
+      "category": "high_impact_historical",
+      "reasons": [
+        "机器人语境：robot, robotic, robotics, vision-language-action",
+        "research_fit 42 ≥ 18",
+        "核心方向：vla_robot_foundation, humanoid_loco_manipulation",
+        "特定关键词：vision-language-action",
+        "historical_value_score 76.2 ≥ 42.0",
+        "发表于 2025 年",
+        "同领域同年份引用标准化位于前 0.1%",
+        "阅读时效分 100/100（论文年龄 2 年）",
+        "OpenAlex FWCI 39.09",
+        "近年年均 OpenAlex 引用 16.5（无更早窗口可比较）",
+        "标题或摘要命中可配置的方法类信号",
+        "元数据完整度 88%",
+        "影响力元数据更新于 2026-08-24T03:31:56",
+        "Detected subtopics: none",
+        "Personal domain affinity: neutral (+0; matched navigation)",
+        "recommendation_utility 76.2 = base 76.2 + affinity +0 + redundancy -0"
+      ],
+      "pool_reason": null,
+      "canonical_paper_id": "openalex:W4414050442",
+      "historical_paper": {
+        "canonical_paper_id": "openalex:W4414050442",
+        "openalex_id": "W4414050442",
+        "base_arxiv_id": null,
+        "doi": "10.15607/rss.2025.xxi.018",
+        "title": "NaVILA: Legged Robot Vision-Language-Action Model for Navigation",
+        "authors": [
+          "An‐Chieh Cheng",
+          "Yandong Ji",
+          "Zhaojing Yang",
+          "Zaitian Gongye",
+          "Xueyan Zou",
+          "Jan Kautz",
+          "Erdem Bıyık",
+          "Hongxu Yin",
+          "Sifei Liu",
+          "Xiaolong Wang"
+        ],
+        "abstract": "https://navila-bot.github",
+        "publication_date": "2025-06-21",
+        "publication_year": 2025,
+        "source_name": null,
+        "source_type": "conference-paper",
+        "topics": [
+          {
+            "id": "https://openalex.org/T10586",
+            "display_name": "Robotic Path Planning Algorithms",
+            "score": 0.9955000281333923
+          },
+          {
+            "id": "https://openalex.org/T10191",
+            "display_name": "Robotics and Sensor-Based Localization",
+            "score": 0.9887999892234802
+          },
+          {
+            "id": "https://openalex.org/T13382",
+            "display_name": "Robotics and Automated Systems",
+            "score": 0.98580002784729
+          }
+        ],
+        "cited_by_count": 33,
+        "counts_by_year": [
+          {
+            "year": 2026,
+            "cited_by_count": 24
+          },
+          {
+            "year": 2025,
+            "cited_by_count": 9
+          }
+        ],
+        "fwci": 39.0865,
+        "citation_normalized_percentile": 0.99866982,
+        "referenced_works": [],
+        "related_works": [
+          "W2083994890",
+          "W2093507260",
+          "W2122871747",
+          "W2360994936",
+          "W2369541203",
+          "W2378318959",
+          "W2523265608",
+          "W2562628082",
+          "W3081536868",
+          "W3114279067"
+        ],
+        "discovery_source": [
+          "topic_search:vision language action robotics"
+        ],
+        "seed_paper_id": [],
+        "discovered_at": "2026-08-17T03:28:09",
+        "last_considered_at": "2027-01-02T19:42:12+08:00",
+        "recommended_at": "2027-01-02T19:42:12+08:00",
+        "recommendation_count": 4,
+        "reading_status": "unread",
+        "dismissed": false,
+        "metadata_updated_at": "2026-08-24T03:31:56",
+        "openalex_url": "https://openalex.org/W4414050442",
+        "landing_page_url": "https://doi.org/10.15607/rss.2025.xxi.018",
+        "open_access_url": "https://doi.org/10.15607/rss.2025.xxi.018",
+        "pdf_url": "https://doi.org/10.15607/rss.2025.xxi.018",
+        "research_fit": 42,
+        "video_potential": 48,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "humanoid_loco_manipulation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "legged robot"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "legged robot"
+            ],
+            "location": "title",
+            "points": 9.9
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, vision-language-action"
+          }
+        ],
+        "historical_value_score": 76.2,
+        "historical_score_components": {
+          "research_relevance": 42.0,
+          "recency": 100.0,
+          "normalized_citation": 99.9,
+          "fwci": 100.0,
+          "citation_momentum": 82.5,
+          "seed_provenance": null,
+          "work_signal": 60.0,
+          "metadata_completeness": 87.5
+        },
+        "historical_score_reasons": [
+          "发表于 2025 年",
+          "同领域同年份引用标准化位于前 0.1%",
+          "阅读时效分 100/100（论文年龄 2 年）",
+          "OpenAlex FWCI 39.09",
+          "近年年均 OpenAlex 引用 16.5（无更早窗口可比较）",
+          "标题或摘要命中可配置的方法类信号",
+          "元数据完整度 88%"
+        ],
+        "is_knowledge_map": false,
+        "source_id": null,
+        "is_retracted": false,
+        "rising_score": null,
+        "rising_score_components": {},
+        "rising_score_reasons": [],
+        "rising_updated_at": null,
+        "rising_age_days": null,
+        "rising_citation_velocity": null,
+        "rising_observed_growth": {}
+      },
+      "core_topics": [
+        "vla_robot_foundation",
+        "humanoid_loco_manipulation"
+      ],
+      "subtopics": [],
+      "document_type": "method",
+      "domain_affinity": "neutral",
+      "domain_affinity_adjustment": 0.0,
+      "redundancy_penalty": -0.0,
+      "recommendation_base_score": 76.2,
+      "recommendation_utility": 76.2,
+      "days_since_same_subtopic": null,
+      "semantic_suppressed": false,
+      "paper": {
+        "arxiv_id": "openalex:W4414050442",
+        "base_id": "openalex:W4414050442",
+        "version": 1,
+        "title": "NaVILA: Legged Robot Vision-Language-Action Model for Navigation",
+        "authors": [
+          "An‐Chieh Cheng",
+          "Yandong Ji",
+          "Zhaojing Yang",
+          "Zaitian Gongye",
+          "Xueyan Zou",
+          "Jan Kautz",
+          "Erdem Bıyık",
+          "Hongxu Yin",
+          "Sifei Liu",
+          "Xiaolong Wang"
+        ],
+        "published": "2025-06-21T00:00:00Z",
+        "updated": "2025-06-21T00:00:00Z",
+        "primary_category": "",
+        "categories": [],
+        "summary": "https://navila-bot.github",
+        "abs_url": "https://doi.org/10.15607/rss.2025.xxi.018",
+        "pdf_url": "https://doi.org/10.15607/rss.2025.xxi.018",
+        "research_fit": 42,
+        "video_potential": 48,
+        "matched_topics": [
+          "vla_robot_foundation",
+          "humanoid_loco_manipulation"
+        ],
+        "matched_keywords": [
+          "vision-language-action",
+          "legged robot"
+        ],
+        "research_reasons": [
+          {
+            "kind": "topic",
+            "label": "VLA & Robot Foundation Models",
+            "keywords": [
+              "vision-language-action"
+            ],
+            "location": "title",
+            "points": 32.0
+          },
+          {
+            "kind": "topic",
+            "label": "Humanoid & Whole-Body Loco-Manipulation",
+            "keywords": [
+              "legged robot"
+            ],
+            "location": "title",
+            "points": 9.9
+          },
+          {
+            "kind": "robotics_context",
+            "label": "Robotics context gate",
+            "keywords": [
+              "robot",
+              "robotic",
+              "robotics",
+              "vision-language-action"
+            ],
+            "location": "title/abstract/topics",
+            "points": 0.0,
+            "eligible": true,
+            "positive_matches": [
+              "robot",
+              "robotic",
+              "robotics",
+              "vision-language-action"
+            ],
+            "negative_matches": [],
+            "reason": "Explicit robotics context: robot, robotic, robotics, vision-language-action"
+          }
+        ],
+        "video_reasons": []
+      }
+    }
+  ]
+}
